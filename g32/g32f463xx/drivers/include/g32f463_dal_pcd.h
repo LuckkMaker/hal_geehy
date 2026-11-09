@@ -355,7 +355,6 @@ DAL_StatusTypeDef DAL_PCD_UnRegisterDmaErrorCallback(PCD_HandleTypeDef *hpcd);
 DAL_StatusTypeDef DAL_PCD_Start(PCD_HandleTypeDef *hpcd);
 DAL_StatusTypeDef DAL_PCD_Stop(PCD_HandleTypeDef *hpcd);
 void DAL_PCD_IRQHandler(PCD_HandleTypeDef *hpcd);
-void DAL_PCD_PollOut(PCD_HandleTypeDef *hpcd);
 void DAL_PCD_WKUP_IRQHandler(PCD_HandleTypeDef *hpcd);
 void DAL_PCD_DMA_IRQHandler(PCD_HandleTypeDef *hpcd);
 
