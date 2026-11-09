@@ -642,7 +642,25 @@ DAL_StatusTypeDef DAL_HCD_HC_SubmitRequest(HCD_HandleTypeDef *hhcd,
   }
   else if (hhcd->hc[ch_num].ep_type == EP_TYPE_ISOC)
   {
-    //TODO
+    DDL_USB_SetAddress(USBx, hhcd->hc[ch_num].dev_addr);
+
+    if (hhcd->hc[ch_num].data_pid == HC_PID_IN)
+    {
+      DDL_USB_EPRX_SetProtocol(USBx, DDL_USB_EP_TYPE_ISOC);
+      DDL_USB_EPRX_SetTargetEndpoint(USBx, hhcd->hc[ch_num].ep_num);
+      DDL_USB_EPRX_EnableInPacketRequest(USBx);
+    }
+    else if (hhcd->hc[ch_num].data_pid == HC_PID_OUT)
+    {
+      DDL_USB_EPTX_SetProtocol(USBx, DDL_USB_EP_TYPE_ISOC);
+      DDL_USB_EPTX_SetTargetEndpoint(USBx, hhcd->hc[ch_num].ep_num);
+      DDL_USB_EPTX_FlushFIFO(USBx);
+
+      len = hhcd->hc[ch_num].xfer_len > hhcd->hc[ch_num].max_packet ? \
+            hhcd->hc[ch_num].max_packet : hhcd->hc[ch_num].xfer_len;
+      DDL_USB_WritePacket(USBx, hhcd->hc[ch_num].xfer_buff, hhcd->hc[ch_num].ep_num, len);
+      DDL_USB_EPTX_SetActiveFlag_TXPKTRDY(USBx);
+    }
   }
 
   /* Restore the old endpoint index */

@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_dma.h
   * @brief   Header file of DMA DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -1254,6 +1254,25 @@ __STATIC_INLINE void DDL_DMA_DisableDoubleBufferMode(DMA_TypeDef *DMAx, uint32_t
 }
 
 /**
+  * @brief Check if double buffer mode is enabled.
+  * @param  DMAx DMAx Instance
+  * @param  Stream This parameter can be one of the following values:
+  *         @arg @ref DDL_DMA_STREAM_0
+  *         @arg @ref DDL_DMA_STREAM_1
+  *         @arg @ref DDL_DMA_STREAM_2
+  *         @arg @ref DDL_DMA_STREAM_3
+  *         @arg @ref DDL_DMA_STREAM_4
+  *         @arg @ref DDL_DMA_STREAM_5
+  *         @arg @ref DDL_DMA_STREAM_6
+  *         @arg @ref DDL_DMA_STREAM_7
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_DMA_IsEnabledDoubleBufferMode(DMA_TypeDef *DMAx, uint32_t Stream)
+{
+  return (READ_BIT(((DMA_Stream_TypeDef *)((uint32_t)((uint32_t)DMAx + STREAM_OFFSET_TAB[Stream])))->SCFG, DMA_SCFGx_DBM) == (DMA_SCFGx_DBM));
+}
+
+/**
   * @brief Get FIFO status.
   * @param  DMAx DMAx Instance
   * @param  Stream This parameter can be one of the following values:
@@ -1314,6 +1333,26 @@ __STATIC_INLINE void DDL_DMA_DisableFifoMode(DMA_TypeDef *DMAx, uint32_t Stream)
 __STATIC_INLINE void DDL_DMA_EnableFifoMode(DMA_TypeDef *DMAx, uint32_t Stream)
 {
   SET_BIT(((DMA_Stream_TypeDef *)((uint32_t)((uint32_t)DMAx + STREAM_OFFSET_TAB[Stream])))->FCTRL, DMA_FCTRLx_DMDEN);
+}
+
+/**
+  * @brief Check if FIFO mode is enabled (direct mode disabled).
+  * @note  Functional enable means DMDEN bit is set (1 = FIFO mode / direct mode disabled).
+  * @param  DMAx DMAx Instance
+  * @param  Stream This parameter can be one of the following values:
+  *         @arg @ref DDL_DMA_STREAM_0
+  *         @arg @ref DDL_DMA_STREAM_1
+  *         @arg @ref DDL_DMA_STREAM_2
+  *         @arg @ref DDL_DMA_STREAM_3
+  *         @arg @ref DDL_DMA_STREAM_4
+  *         @arg @ref DDL_DMA_STREAM_5
+  *         @arg @ref DDL_DMA_STREAM_6
+  *         @arg @ref DDL_DMA_STREAM_7
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_DMA_IsEnabledFifoMode(DMA_TypeDef *DMAx, uint32_t Stream)
+{
+  return (READ_BIT(((DMA_Stream_TypeDef *)((uint32_t)((uint32_t)DMAx + STREAM_OFFSET_TAB[Stream])))->FCTRL, DMA_FCTRLx_DMDEN) == (DMA_FCTRLx_DMDEN));
 }
 
 /**

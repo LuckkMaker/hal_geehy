@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_bus.h
   * @brief   Header file of BUS DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
 
   @verbatim
                       ##### RCM Limitations #####
@@ -414,6 +414,31 @@ __STATIC_INLINE void DDL_AHB1_GRP1_EnableClockLowPower(uint32_t Periphs)
 }
 
 /**
+  * @brief  Check if AHB1 peripheral clock in low-power mode is enabled or not
+  * @param  Periphs This parameter can be a combination of the following values:
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_GPIOA
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_GPIOB
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_GPIOC
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_GPIOD
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_GPIOH
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_CRC
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_BKPSRAM
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_FLITF
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_SRAM1
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_SRAM2
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_DMA1
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_DMA2
+  *         @arg @ref DDL_AHB1_GRP1_PERIPH_OTGHS
+  *
+  *         (*) value not defined in all devices.
+  * @retval State of Periphs (1 or 0).
+*/
+__STATIC_INLINE uint32_t DDL_AHB1_GRP1_IsEnabledClockLowPower(uint32_t Periphs)
+{
+  return (READ_BIT(RCM->LPAHB1CLKEN, Periphs) == Periphs);
+}
+
+/**
   * @brief  Disable AHB1 peripheral clocks in low-power mode
   * @param  Periphs This parameter can be a combination of the following values:
   *         @arg @ref DDL_AHB1_GRP1_PERIPH_GPIOA
@@ -549,6 +574,21 @@ __STATIC_INLINE void DDL_AHB2_GRP1_EnableClockLowPower(uint32_t Periphs)
   /* Delay after an RCM peripheral clock enabling */
   tmpreg = READ_BIT(RCM->LPAHB2CLKEN, Periphs);
   (void)tmpreg;
+}
+
+/**
+  * @brief  Check if AHB2 peripheral clock in low-power mode is enabled or not
+  * @param  Periphs This parameter can be a combination of the following values:
+  *         @arg @ref DDL_AHB2_GRP1_PERIPH_LCDC
+  *         @arg @ref DDL_AHB2_GRP1_PERIPH_QSPI1
+  *         @arg @ref DDL_AHB2_GRP1_PERIPH_QSPI2
+  *
+  *         (*) value not defined in all devices.
+  * @retval State of Periphs (1 or 0).
+*/
+__STATIC_INLINE uint32_t DDL_AHB2_GRP1_IsEnabledClockLowPower(uint32_t Periphs)
+{
+  return (READ_BIT(RCM->LPAHB2CLKEN, Periphs) == Periphs);
 }
 
 /**
@@ -762,6 +802,35 @@ __STATIC_INLINE void DDL_APB1_GRP1_EnableClockLowPower(uint32_t Periphs)
 }
 
 /**
+  * @brief  Check if APB1 peripheral clock in low-power mode is enabled or not
+  * @param  Periphs This parameter can be a combination of the following values:
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_TMR2
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_TMR3
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_TMR4
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_TMR5
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_TMR6
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_TMR7
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_WWDT
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_SPI2
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_SPI3
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_USART2
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_USART3
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_UART4
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_I2C1
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_I2C2
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_FDCAN
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_PMU
+  *         @arg @ref DDL_APB1_GRP1_PERIPH_DAC1
+  *
+  *         (*) value not defined in all devices.
+  * @retval State of Periphs (1 or 0).
+*/
+__STATIC_INLINE uint32_t DDL_APB1_GRP1_IsEnabledClockLowPower(uint32_t Periphs)
+{
+  return (READ_BIT(RCM->LPAPB1CLKEN, Periphs) == Periphs);
+}
+
+/**
   * @brief  Disable APB1 peripheral clocks in low-power mode
   * @param  Periphs This parameter can be a combination of the following values:
   *         @arg @ref DDL_APB1_GRP1_PERIPH_TMR2
@@ -921,6 +990,24 @@ __STATIC_INLINE void DDL_APB2_GRP1_EnableClockLowPower(uint32_t Periphs)
 }
 
 /**
+  * @brief  Check if APB2 peripheral clock in low-power mode is enabled or not
+  * @param  Periphs This parameter can be a combination of the following values:
+  *         @arg @ref DDL_APB2_GRP1_PERIPH_TMR1
+  *         @arg @ref DDL_APB2_GRP1_PERIPH_TMR8
+  *         @arg @ref DDL_APB2_GRP1_PERIPH_USART1
+  *         @arg @ref DDL_APB2_GRP1_PERIPH_SPI1
+  *         @arg @ref DDL_APB2_GRP1_PERIPH_SYSCFG
+  *         @arg @ref DDL_APB2_GRP1_PERIPH_BZTMR
+  *
+  *         (*) value not defined in all devices.
+  * @retval State of Periphs (1 or 0).
+*/
+__STATIC_INLINE uint32_t DDL_APB2_GRP1_IsEnabledClockLowPower(uint32_t Periphs)
+{
+  return (READ_BIT(RCM->LPAPB2CLKEN, Periphs) == Periphs);
+}
+
+/**
   * @brief  Disable APB2 peripheral clocks in low-power mode
   * @param  Periphs This parameter can be a combination of the following values:
   *         @arg @ref DDL_APB2_GRP1_PERIPH_TMR1
@@ -1050,6 +1137,22 @@ __STATIC_INLINE void DDL_APB3_GRP1_EnableClockLowPower(uint32_t Periphs)
   /* Delay after an RCM peripheral clock enabling */
   tmpreg = READ_BIT(RCM->LPAPB3CLKEN, Periphs);
   (void)tmpreg;
+}
+
+/**
+  * @brief  Check if APB3 peripheral clock in low-power mode is enabled or not
+  * @param  Periphs This parameter can be a combination of the following values:
+  *         @arg @ref DDL_APB3_GRP1_PERIPH_ADC1
+  *         @arg @ref DDL_APB3_GRP1_PERIPH_ADC2
+  *         @arg @ref DDL_APB3_GRP1_PERIPH_ADC3
+  *         @arg @ref DDL_APB3_GRP1_PERIPH_I2C3
+  *
+  *         (*) value not defined in all devices.
+  * @retval State of Periphs (1 or 0).
+*/
+__STATIC_INLINE uint32_t DDL_APB3_GRP1_IsEnabledClockLowPower(uint32_t Periphs)
+{
+  return (READ_BIT(RCM->LPAPB3CLKEN, Periphs) == Periphs);
 }
 
 /**

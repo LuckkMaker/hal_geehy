@@ -2419,28 +2419,100 @@ uint8_t DAL_PCD_EP_ReadStallStatus(PCD_HandleTypeDef *hpcd, uint8_t epAddr)
 }
 
 /**
-   * @brief  Abort an USB EP transaction.
-   * @param  hpcd PCD handle
-   * @param  ep_addr endpoint address
-   * @retval DAL status
-   */
+  * @brief  Abort an USB EP transaction.
+  * @param  hpcd PCD handle
+  * @param  ep_addr endpoint address
+  * @retval DAL status
+  */
 DAL_StatusTypeDef DAL_PCD_EP_Abort(PCD_HandleTypeDef *hpcd, uint8_t ep_addr)
 {
-//  DAL_StatusTypeDef ret;
-//  PCD_EPTypeDef *ep;
+  USB_OTG_TypeDef *USBx = hpcd->Instance;
+  PCD_EPTypeDef *ep;
+  uint8_t old_ep_index;
+  uint8_t flush_cnt;
 
-//  if ((0x80U & ep_addr) == 0x80U)
-//  {
-//    ep = &hpcd->IN_ep[ep_addr & EP_ADDR_MSK];
-//  }
-//  else
-//  {
-//    ep = &hpcd->OUT_ep[ep_addr & EP_ADDR_MSK];
-//  }
+  if ((0x80U & ep_addr) == 0x80U)
+  {
+    ep = &hpcd->IN_ep[ep_addr & EP_ADDR_MSK];
+    ep->is_in = 1U;
+  }
+  else
+  {
+    ep = &hpcd->OUT_ep[ep_addr & EP_ADDR_MSK];
+    ep->is_in = 0U;
+  }
 
-  /* Stop Xfer */
-  // ret = USB_EPStopXfer(hpcd->Instance, ep);
-  //TODO: Add ISO abort support
+  ep->num = ep_addr & EP_ADDR_MSK;
+
+  __DAL_LOCK(hpcd);
+
+  /* Save the old endpoint index */
+  old_ep_index = DDL_USB_GetEpIndex(USBx);
+
+  /* Set the new endpoint index */
+  DDL_USB_SetEpIndex(USBx, ep->num);
+
+  if (ep->num == 0U)
+  {
+    /* EP0 CSR0.FlushFIFO: only when TxPktRdy or RxPktRdy is set */
+    if ((DDL_USB_EP0_IsActiveFlag_TXPKTRDY(USBx) != 0U) ||
+        (DDL_USB_EP0_IsActiveFlag_RXPKTRDY(USBx) != 0U))
+    {
+      DDL_USB_EP0_FlushFIFO(USBx);
+    }
+
+    hpcd->EP0_State = DAL_PCD_EP0_SETUP;
+  }
+  else if (ep->is_in != 0U)
+  {
+    /* Disable IRQ first: FlushFIFO can raise Tx IRQ; ISR masks by INTRTXE.
+       If IRQ remains enabled, ISR may restart xfer or fire DataInStageCallback. */
+    DDL_USB_DisableEpTxInterrupt(USBx, (uint16_t)(1UL << ep->num));
+
+    if (hpcd->Init.dma_enable != 0U)
+    {
+      DDL_USB_EPTX_DisableDmaRequest(USBx);
+    }
+
+    /* TxCSR.FlushFIFO: only when TxPktRdy=1; DPB may need twice */
+    for (flush_cnt = 0U; flush_cnt < 2U; flush_cnt++)
+    {
+      if (DDL_USB_EPTX_IsActiveFlag_TXPKTRDY(USBx) == 0U)
+      {
+        break;
+      }
+      DDL_USB_EPTX_FlushFIFO(USBx);
+    }
+  }
+  else
+  {
+    DDL_USB_DisableEpRxInterrupt(USBx, (uint16_t)(1UL << ep->num));
+
+    if (hpcd->Init.dma_enable != 0U)
+    {
+      DDL_USB_EPRX_DisableDmaRequest(USBx);
+    }
+
+    /* RxCSR.FlushFIFO: only when RxPktRdy=1; DPB may need twice */
+    for (flush_cnt = 0U; flush_cnt < 2U; flush_cnt++)
+    {
+      if (DDL_USB_EPRX_IsActiveFlag_RXPKTRDY(USBx) == 0U)
+      {
+        break;
+      }
+      DDL_USB_EPRX_FlushFIFO(USBx);
+    }
+  }
+
+  /* Clear software transfer context */
+  ep->xfer_buff = 0U;
+  ep->xfer_len = 0U;
+  ep->xfer_count = 0U;
+
+  /* Restore the old endpoint index */
+  DDL_USB_SetEpIndex(USBx, old_ep_index);
+
+  __DAL_UNLOCK(hpcd);
 
   return DAL_OK;
 }

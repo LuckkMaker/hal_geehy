@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_bztmr.h
   * @brief   Header file of BZTMR DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -379,6 +379,16 @@ __STATIC_INLINE void DDL_BZTMR_Disable(BZTMR_TypeDef *BZTMRx)
 }
 
 /**
+  * @brief  Check if BZTMR is enabled.
+  * @param  BZTMRx BZTMR instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_BZTMR_IsEnabled(BZTMR_TypeDef *BZTMRx)
+{
+  return ((READ_BIT(BZTMRx->CR, BZTMR_CR_BZTMREN) == (BZTMR_CR_BZTMREN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable BZTMR DMA request.
   * @param  BZTMRx BZTMR instance
   * @retval None
@@ -396,6 +406,16 @@ __STATIC_INLINE void DDL_BZTMR_EnableDMAReq(BZTMR_TypeDef *BZTMRx)
 __STATIC_INLINE void DDL_BZTMR_DisableDMAReq(BZTMR_TypeDef *BZTMRx)
 {
   CLEAR_BIT(BZTMRx->CR, BZTMR_CR_DMAEN);
+}
+
+/**
+  * @brief  Check if BZTMR DMA request is enabled.
+  * @param  BZTMRx BZTMR instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_BZTMR_IsEnabledDMAReq(BZTMR_TypeDef *BZTMRx)
+{
+  return ((READ_BIT(BZTMRx->CR, BZTMR_CR_DMAEN) == (BZTMR_CR_DMAEN)) ? 1UL : 0UL);
 }
 
 /**
@@ -466,6 +486,16 @@ __STATIC_INLINE void DDL_BZTMR_EnableOutputReverse(BZTMR_TypeDef *BZTMRx)
 __STATIC_INLINE void DDL_BZTMR_DisableOutputReverse(BZTMR_TypeDef *BZTMRx)
 {
   CLEAR_BIT(BZTMRx->CR, BZTMR_CR_OUTPUT_REVERSAL);
+}
+
+/**
+  * @brief  Check if output reverse is enabled.
+  * @param  BZTMRx BZTMR instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_BZTMR_IsEnabledOutputReverse(BZTMR_TypeDef *BZTMRx)
+{
+  return ((READ_BIT(BZTMRx->CR, BZTMR_CR_OUTPUT_REVERSAL) == (BZTMR_CR_OUTPUT_REVERSAL)) ? 1UL : 0UL);
 }
 
 /**
@@ -631,6 +661,16 @@ __STATIC_INLINE void DDL_BZTMR_DisableResetOutput(BZTMR_TypeDef *BZTMRx)
 }
 
 /**
+  * @brief  Check if reset output is enabled.
+  * @param  BZTMRx BZTMR instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_BZTMR_IsEnabledResetOutput(BZTMR_TypeDef *BZTMRx)
+{
+  return ((READ_BIT(BZTMRx->RFR, BZTMR_RFR_RSTEN) == (BZTMR_RFR_RSTEN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Configure reset level selection.
   * @param  BZTMRx BZTMR instance
   * @param  Level This parameter can be one of the following values:
@@ -717,7 +757,7 @@ __STATIC_INLINE uint32_t DDL_BZTMR_GetData(BZTMR_TypeDef *BZTMRx)
 __STATIC_INLINE void DDL_BZTMR_SetPackageLength(BZTMR_TypeDef *BZTMRx, uint32_t Channel, uint32_t Length)
 {
   __IO uint32_t* reg = (__IO uint32_t *)((uint32_t)(&BZTMRx->OFR1) + OFFSET_TAB_OFRx[Channel]);
-  MODIFY_REG(*reg, (BZTMR_OFR1_CH1_DATA_LENGTH << SHIFT_TAB_DL[Channel]), (Length << SHIFT_TAB_DL[Channel]));
+  MODIFY_REG(*reg, (BZTMR_OFR1_CH0_DATA_LENGTH << SHIFT_TAB_DL[Channel]), (Length << SHIFT_TAB_DL[Channel]));
 }
 
 /**
@@ -739,7 +779,7 @@ __STATIC_INLINE void DDL_BZTMR_SetPackageLength(BZTMR_TypeDef *BZTMRx, uint32_t 
 __STATIC_INLINE uint32_t DDL_BZTMR_GetPackageLength(BZTMR_TypeDef *BZTMRx, uint32_t Channel)
 {
   __IO uint32_t* reg = (__IO uint32_t *)((uint32_t)(&BZTMRx->OFR1) + OFFSET_TAB_OFRx[Channel]);
-  return (READ_BIT(*reg, (BZTMR_OFR1_CH1_DATA_LENGTH << SHIFT_TAB_DL[Channel])) >> SHIFT_TAB_DL[Channel]);
+  return (READ_BIT(*reg, (BZTMR_OFR1_CH0_DATA_LENGTH << SHIFT_TAB_DL[Channel])) >> SHIFT_TAB_DL[Channel]);
 }
 
 /**
@@ -762,7 +802,7 @@ __STATIC_INLINE uint32_t DDL_BZTMR_GetPackageLength(BZTMR_TypeDef *BZTMRx, uint3
 __STATIC_INLINE void DDL_BZTMR_SetEndPackageLength(BZTMR_TypeDef *BZTMRx, uint32_t Channel, uint32_t Length)
 {
   __IO uint32_t* reg = (__IO uint32_t *)((uint32_t)(&BZTMRx->OFR1) + OFFSET_TAB_OFRx[Channel]);
-  MODIFY_REG(*reg, (BZTMR_OFR1_CH1_END_LENGTH << (SHIFT_TAB_EL[Channel] - BZTMR_OFR1_CH1_END_LENGTH_Pos)), (Length << SHIFT_TAB_EL[Channel]));
+  MODIFY_REG(*reg, (BZTMR_OFR1_CH0_END_LENGTH << (SHIFT_TAB_EL[Channel] - BZTMR_OFR1_CH0_END_LENGTH_Pos)), (Length << SHIFT_TAB_EL[Channel]));
 }
 
 /**
@@ -784,7 +824,7 @@ __STATIC_INLINE void DDL_BZTMR_SetEndPackageLength(BZTMR_TypeDef *BZTMRx, uint32
 __STATIC_INLINE uint32_t DDL_BZTMR_GetEndPackageLength(BZTMR_TypeDef *BZTMRx, uint32_t Channel)
 {
   __IO uint32_t* reg = (__IO uint32_t *)((uint32_t)(&BZTMRx->OFR1) + OFFSET_TAB_OFRx[Channel]);
-  return (READ_BIT(*reg, (BZTMR_OFR1_CH1_END_LENGTH << (SHIFT_TAB_EL[Channel] - BZTMR_OFR1_CH1_END_LENGTH_Pos))) >> SHIFT_TAB_EL[Channel]);
+  return (READ_BIT(*reg, (BZTMR_OFR1_CH0_END_LENGTH << (SHIFT_TAB_EL[Channel] - BZTMR_OFR1_CH0_END_LENGTH_Pos))) >> SHIFT_TAB_EL[Channel]);
 }
 
 /**

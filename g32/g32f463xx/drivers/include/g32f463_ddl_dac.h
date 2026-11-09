@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_dac.h
   * @brief   Header file of DAC DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -1034,6 +1034,26 @@ __STATIC_INLINE void DDL_DAC_ConvertData12RightAligned(DAC_TypeDef *DACx, uint32
 }
 
 /**
+  * @brief  Retrieve data from the data holding register
+  *         in format 12 bits right alignment (LSB aligned on bit 0),
+  *         for the selected DAC channel.
+  * @param  DACx DAC instance
+  * @param  DAC_Channel This parameter can be one of the following values:
+  *         @arg @ref DDL_DAC_CHANNEL_1
+  *
+  *         (1) On this G32 serie, parameter not available on all devices.
+  *             Refer to device datasheet for channels availability.
+  * @retval Value between Min_Data=0x000 and Max_Data=0xFFF
+  */
+__STATIC_INLINE uint32_t DDL_DAC_RetrieveData12RightAligned(DAC_TypeDef *DACx, uint32_t DAC_Channel)
+{
+  __IO uint32_t const *preg = __DAC_PTR_REG_OFFSET(DACx->DH12R1, (DAC_Channel >> DAC_REG_DHR12RX_REGOFFSET_BITOFFSET_POS)
+                                                   & DAC_REG_DHR_REGOFFSET_MASK_POSBIT0);
+
+  return (uint32_t)(READ_BIT(*preg, DAC_DH12R1_DATA));
+}
+
+/**
   * @brief  Set the data to be loaded in the data holding register
   *         in format 12 bits left alignment (MSB aligned on bit 15),
   *         for the selected DAC channel.
@@ -1055,6 +1075,26 @@ __STATIC_INLINE void DDL_DAC_ConvertData12LeftAligned(DAC_TypeDef *DACx, uint32_
 }
 
 /**
+  * @brief  Retrieve data from the data holding register
+  *         in format 12 bits left alignment (MSB aligned on bit 15),
+  *         for the selected DAC channel.
+  * @param  DACx DAC instance
+  * @param  DAC_Channel This parameter can be one of the following values:
+  *         @arg @ref DDL_DAC_CHANNEL_1
+  *
+  *         (1) On this G32 serie, parameter not available on all devices.
+  *             Refer to device datasheet for channels availability.
+  * @retval Value between Min_Data=0x000 and Max_Data=0xFFF
+  */
+__STATIC_INLINE uint32_t DDL_DAC_RetrieveData12LeftAligned(DAC_TypeDef *DACx, uint32_t DAC_Channel)
+{
+  __IO uint32_t const *preg = __DAC_PTR_REG_OFFSET(DACx->DH12R1, (DAC_Channel >> DAC_REG_DHR12LX_REGOFFSET_BITOFFSET_POS)
+                                                   & DAC_REG_DHR_REGOFFSET_MASK_POSBIT0);
+
+  return (uint32_t)(READ_BIT(*preg, DAC_DH12L1_DATA) >> DAC_DH12L1_DATA_Pos);
+}
+
+/**
   * @brief  Set the data to be loaded in the data holding register
   *         in format 8 bits right alignment (LSB aligned on bit 0),
   *         for the selected DAC channel.
@@ -1073,6 +1113,26 @@ __STATIC_INLINE void DDL_DAC_ConvertData8RightAligned(DAC_TypeDef *DACx, uint32_
                                              & DAC_REG_DHR_REGOFFSET_MASK_POSBIT0);
 
   MODIFY_REG(*preg, DAC_DH8R1_DATA, Data);
+}
+
+/**
+  * @brief  Retrieve data from the data holding register
+  *         in format 8 bits right alignment (LSB aligned on bit 0),
+  *         for the selected DAC channel.
+  * @param  DACx DAC instance
+  * @param  DAC_Channel This parameter can be one of the following values:
+  *         @arg @ref DDL_DAC_CHANNEL_1
+  *
+  *         (1) On this G32 serie, parameter not available on all devices.
+  *             Refer to device datasheet for channels availability.
+  * @retval Value between Min_Data=0x00 and Max_Data=0xFF
+  */
+__STATIC_INLINE uint32_t DDL_DAC_RetrieveData8RightAligned(DAC_TypeDef *DACx, uint32_t DAC_Channel)
+{
+  __IO uint32_t const *preg = __DAC_PTR_REG_OFFSET(DACx->DH12R1, (DAC_Channel >> DAC_REG_DHR8RX_REGOFFSET_BITOFFSET_POS)
+                                                   & DAC_REG_DHR_REGOFFSET_MASK_POSBIT0);
+
+  return (uint32_t)(READ_BIT(*preg, DAC_DH8R1_DATA));
 }
 
 /**

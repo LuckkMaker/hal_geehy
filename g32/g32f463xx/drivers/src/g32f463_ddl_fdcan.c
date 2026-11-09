@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_fdcan.c
   * @brief   FDCAN DDL module driver.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *

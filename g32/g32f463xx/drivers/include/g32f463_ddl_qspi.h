@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_qspi.h
   * @brief   Header file of QSPI DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -1135,6 +1135,16 @@ __STATIC_INLINE void DDL_QSPI_DisableRxDMA(QSPI_TypeDef *QSPIx)
 }
 
 /**
+  * @brief  Check if RX DMA is enabled or not
+  * @param  QSPIx QSPI Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_QSPI_IsEnabledRxDMA(QSPI_TypeDef *QSPIx)
+{
+    return ((READ_BIT(QSPIx->DMACTRL, QSPI_DMACTRL_RDMAEN) == (QSPI_DMACTRL_RDMAEN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable TX DMA
   * @param  QSPIx QSPI Instance
   * @retval None
@@ -1152,6 +1162,16 @@ __STATIC_INLINE void DDL_QSPI_EnableTxDMA(QSPI_TypeDef *QSPIx)
 __STATIC_INLINE void DDL_QSPI_DisableTxDMA(QSPI_TypeDef *QSPIx)
 {
     CLEAR_BIT(QSPIx->DMACTRL, QSPI_DMACTRL_TDMAEN);
+}
+
+/**
+  * @brief  Check if TX DMA is enabled or not
+  * @param  QSPIx QSPI Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_QSPI_IsEnabledTxDMA(QSPI_TypeDef *QSPIx)
+{
+    return ((READ_BIT(QSPIx->DMACTRL, QSPI_DMACTRL_TDMAEN) == (QSPI_DMACTRL_TDMAEN)) ? 1UL : 0UL);
 }
 
 

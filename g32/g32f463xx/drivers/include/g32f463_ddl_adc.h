@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_adc.h
   * @brief   Header file of ADC DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -3647,6 +3647,16 @@ __STATIC_INLINE void DDL_ADC_DisableOverSampling(ADC_TypeDef *ADCx)
 }
 
 /**
+  * @brief  Get ADC oversampling enable state on the selected ADC instance.
+  * @param  ADCx ADC instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_ADC_IsEnabledOverSampling(const ADC_TypeDef *ADCx)
+{
+  return ((READ_BIT(ADCx->OSAMPCTRL, ADC_OSAMPCTRL_OVSEN) == (ADC_OSAMPCTRL_OVSEN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Set ADC oversampling discontinuous mode (triggered mode)
   *         on the selected ADC group.
   * @note   Configure TOS only while ADCEN=0.
@@ -3802,6 +3812,16 @@ __STATIC_INLINE void DDL_ADC_EnableOverSamplingAddSMP(ADC_TypeDef *ADCx)
 __STATIC_INLINE void DDL_ADC_DisableOverSamplingAddSMP(ADC_TypeDef *ADCx)
 {
   CLEAR_BIT(ADCx->OSAMPCTRL, ADC_OSAMPCTRL_ADDRATE_EN);
+}
+
+/**
+  * @brief  Get ADC oversampling Accumulated Sampling enable state.
+  * @param  ADCx ADC instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_ADC_IsEnabledOverSamplingAddSMP(const ADC_TypeDef *ADCx)
+{
+  return ((READ_BIT(ADCx->OSAMPCTRL, ADC_OSAMPCTRL_ADDRATE_EN) == (ADC_OSAMPCTRL_ADDRATE_EN)) ? 1UL : 0UL);
 }
 
 /**
@@ -5034,6 +5054,16 @@ __STATIC_INLINE void DDL_ADC_DisableDualPulseTRG(ADC_Common_TypeDef *ADCxy_COMMO
 }
 
 /**
+  * @brief  Get Double Pulse Trigger enable state.
+  * @param  ADCxy_COMMON ADC common Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_ADC_IsEnabledDualPulseTRG(const ADC_Common_TypeDef *ADCxy_COMMON)
+{
+    return ((READ_BIT(ADCxy_COMMON->DUAL_TRG, ADC_DUAL_TRG_ON) == (ADC_DUAL_TRG_ON)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Set Pulse Polarity Configuration for Output IO.
   * @param  ADCxy_COMMON ADC common Instance
   * @param  polarity This parameter can be one of the following delays:
@@ -5079,6 +5109,16 @@ __STATIC_INLINE void DDL_ADC_DisableDualPulseTRGSwitch(ADC_Common_TypeDef *ADCxy
 }
 
 /**
+  * @brief  Get Double Pulse Trigger switching signal enable state.
+  * @param  ADCxy_COMMON ADC common Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_ADC_IsEnabledDualPulseTRGSwitch(const ADC_Common_TypeDef *ADCxy_COMMON)
+{
+    return ((READ_BIT(ADCxy_COMMON->DUAL_TRG, ADC_DUAL_TRG_CHANGE) == (ADC_DUAL_TRG_CHANGE)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable dual-pulse signal output to I/O.
   * @param  ADCxy_COMMON ADC common Instance
   * @retval None
@@ -5096,6 +5136,17 @@ __STATIC_INLINE void DDL_ADC_EnableDualPulseOutput(ADC_Common_TypeDef *ADCxy_COM
 __STATIC_INLINE void DDL_ADC_DisableDualPulseOutput(ADC_Common_TypeDef *ADCxy_COMMON)
 {
     SET_BIT(ADCxy_COMMON->DUAL_TRG, ADC_DUAL_TRG_MASK);
+}
+
+/**
+  * @brief  Get dual-pulse signal output to I/O enable state.
+  * @note   Output is enabled when MASK is cleared; disabled when MASK is set.
+  * @param  ADCxy_COMMON ADC common Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_ADC_IsEnabledDualPulseOutput(const ADC_Common_TypeDef *ADCxy_COMMON)
+{
+    return ((READ_BIT(ADCxy_COMMON->DUAL_TRG, ADC_DUAL_TRG_MASK) == 0U) ? 1UL : 0UL);
 }
 
 /**

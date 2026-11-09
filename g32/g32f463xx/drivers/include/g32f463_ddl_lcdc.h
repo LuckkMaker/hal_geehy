@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_lcdc.h
   * @brief   Header file of LCDC DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -258,6 +258,16 @@ __STATIC_INLINE void DDL_LCDC_DisableWriteOperation(LCDC_TypeDef *LCDCx)
 }
 
 /**
+  * @brief  Check if LCDC write is enabled or disabled.
+  * @param  LCDCx LCDC Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_LCDC_IsEnabledWriteOperation(const LCDC_TypeDef *LCDCx)
+{
+  return ((READ_BIT(LCDCx->CTRL, LCDC_CTRL_WREN) == (LCDC_CTRL_WREN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable LCDC extended mode.
   * @param  LCDCx LCDC Instance.
   * @retval None
@@ -275,6 +285,16 @@ __STATIC_INLINE void DDL_LCDC_EnableExtendedMode(LCDC_TypeDef *LCDCx)
 __STATIC_INLINE void DDL_LCDC_DisableExtendedMode(LCDC_TypeDef *LCDCx)
 {
   CLEAR_BIT(LCDCx->CTRL, LCDC_CTRL_EXTMODEEN);
+}
+
+/**
+  * @brief  Check if LCDC extended mode is enabled or disabled.
+  * @param  LCDCx LCDC Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_LCDC_IsEnabledExtendedMode(const LCDC_TypeDef *LCDCx)
+{
+  return ((READ_BIT(LCDCx->CTRL, LCDC_CTRL_EXTMODEEN) == (LCDC_CTRL_EXTMODEEN)) ? 1UL : 0UL);
 }
 
 /**

@@ -4,9 +4,9 @@
  *
  * @brief       CMSIS Device Peripheral Access Layer Header File.
  *
- * @version     V1.0.0
+ * @version     V1.0.1
  *
- * @date        2025-08-08
+ * @date        2026-10-13
  *
  * @attention
  *
@@ -105,8 +105,8 @@ typedef enum
   DMA1_Stream5_IRQn           = 16,     /*!< DMA1 Stream 5 global Interrupt                                    */
   DMA1_Stream6_IRQn           = 17,     /*!< DMA1 Stream 6 global Interrupt                                    */
   ADC_IRQn                    = 18,     /*!< ADC1, ADC2 and ADC3 global Interrupts                             */
-  FDCAN_INT0_IRQn             = 19,     /*!< FDCAN INT0 global Interrupt                                       */
-  FDCAN_INT1_IRQn             = 20,     /*!< FDCAN INT1 global Interrupt                                       */
+  FDCAN_INT0_IRQn             = 19,     /*!< FDCAN Line 0 Interrupt                                            */
+  FDCAN_INT1_IRQn             = 20,     /*!< FDCAN Line 1 Interrupt                                            */
   EINT9_5_IRQn                = 23,     /*!< External Line[9:5] Interrupts                                     */
   TMR1_BRK_IRQn               = 24,     /*!< TMR1 Break interrupt                                              */
   TMR1_UP_IRQn                = 25,     /*!< TMR1 Update Interrupt                                             */
@@ -152,7 +152,7 @@ typedef enum
   OTG_HS_IRQn                 = 86,     /*!< USB OTG HS global Interrupt                                       */
   QSPI1_IRQn                  = 87,     /*!< QSPI1 global Interrupt                                            */
   QSPI2_IRQn                  = 88,     /*!< QSPI2 global Interrupt                                            */
-  BZTIMER_IRQn                = 89,     /*!< BZ Timer global Interrupt                                         */
+  BZTMR_IRQn                  = 89,     /*!< BZ Timer global Interrupt                                         */
 } IRQn_Type;
 
 /**
@@ -4401,8 +4401,8 @@ typedef struct
 #define I2C3_MDMR_MATCH0_Pos                           (0U)                                                       /*!< Match number 0 */
 #define I2C3_MDMR_MATCH0_Msk                           (0xFFUL << I2C3_MDMR_MATCH0_Pos)                           /*!< 0x000000FF */
 #define I2C3_MDMR_MATCH0                               I2C3_MDMR_MATCH0_Msk
-#define I2C3_MDMR_MATCH1_Pos                           (8U)                                                       /*!< Match number 1 */
-#define I2C3_MDMR_MATCH1_Msk                           (0xFFFUL << I2C3_MDMR_MATCH1_Pos)                          /*!< 0x000FFF00 */
+#define I2C3_MDMR_MATCH1_Pos                           (16U)                                                      /*!< Match number 1 (manual bits 23:16) */
+#define I2C3_MDMR_MATCH1_Msk                           (0xFFUL << I2C3_MDMR_MATCH1_Pos)                           /*!< 0x00FF0000 */
 #define I2C3_MDMR_MATCH1                               I2C3_MDMR_MATCH1_Msk
 
 /*******************  Bit definition for I2C3_MCCR0 register  *****************/
@@ -5820,12 +5820,7 @@ typedef struct
 #define RTC_STS_WUTWFLG_Pos                            (2U)
 #define RTC_STS_WUTWFLG_Msk                            (0x1UL << RTC_STS_WUTWFLG_Pos)                             /*!< 0x00000004 */
 #define RTC_STS_WUTWFLG                                RTC_STS_WUTWFLG_Msk
-#define RTC_STS_ALRBWFLG_Pos                           (1U)
-#define RTC_STS_ALRBWFLG_Msk                           (0x1UL << RTC_STS_ALRBWFLG_Pos)                            /*!< 0x00000002 */
-#define RTC_STS_ALRBWFLG                               RTC_STS_ALRBWFLG_Msk
-#define RTC_STS_ALRAWFLG_Pos                           (0U)
-#define RTC_STS_ALRAWFLG_Msk                           (0x1UL << RTC_STS_ALRAWFLG_Pos)                            /*!< 0x00000001 */
-#define RTC_STS_ALRAWFLG                               RTC_STS_ALRAWFLG_Msk
+/* RTC_STS[1:0] reserved (manual V0.8); silicon reads 1 but not functional write flags */
 
 /********************  Bits definition for RTC_PSC register  ******************/
 #define RTC_PSC_APSC_Pos                               (16U)
@@ -6464,16 +6459,16 @@ typedef struct
 
 /*****************  Bit definition for SYSCFG_EINTCFG1 register  ***************/
 #define SYSCFG_EINTCFG1_EINT0_Pos                      (0U)
-#define SYSCFG_EINTCFG1_EINT0_Msk                      (0xFUL << SYSCFG_EINTCFG1_EINT0_Pos)                       /*!< 0x0000000F */
+#define SYSCFG_EINTCFG1_EINT0_Msk                      (0x3UL << SYSCFG_EINTCFG1_EINT0_Pos)                       /*!< 0x00000003 */
 #define SYSCFG_EINTCFG1_EINT0                          SYSCFG_EINTCFG1_EINT0_Msk                                  /*!<EINT 0 configuration */
 #define SYSCFG_EINTCFG1_EINT1_Pos                      (4U)
-#define SYSCFG_EINTCFG1_EINT1_Msk                      (0xFUL << SYSCFG_EINTCFG1_EINT1_Pos)                       /*!< 0x000000F0 */
+#define SYSCFG_EINTCFG1_EINT1_Msk                      (0x3UL << SYSCFG_EINTCFG1_EINT1_Pos)                       /*!< 0x00000030 */
 #define SYSCFG_EINTCFG1_EINT1                          SYSCFG_EINTCFG1_EINT1_Msk                                  /*!<EINT 1 configuration */
 #define SYSCFG_EINTCFG1_EINT2_Pos                      (8U)
-#define SYSCFG_EINTCFG1_EINT2_Msk                      (0xFUL << SYSCFG_EINTCFG1_EINT2_Pos)                       /*!< 0x00000F00 */
+#define SYSCFG_EINTCFG1_EINT2_Msk                      (0x3UL << SYSCFG_EINTCFG1_EINT2_Pos)                       /*!< 0x00000300 */
 #define SYSCFG_EINTCFG1_EINT2                          SYSCFG_EINTCFG1_EINT2_Msk                                  /*!<EINT 2 configuration */
 #define SYSCFG_EINTCFG1_EINT3_Pos                      (12U)
-#define SYSCFG_EINTCFG1_EINT3_Msk                      (0xFUL << SYSCFG_EINTCFG1_EINT3_Pos)                       /*!< 0x0000F000 */
+#define SYSCFG_EINTCFG1_EINT3_Msk                      (0x3UL << SYSCFG_EINTCFG1_EINT3_Pos)                       /*!< 0x00003000 */
 #define SYSCFG_EINTCFG1_EINT3                          SYSCFG_EINTCFG1_EINT3_Msk                                  /*!<EINT 3 configuration */
 /**
   * @brief   EINT0 configuration
@@ -6482,11 +6477,6 @@ typedef struct
 #define SYSCFG_EINTCFG1_EINT0_PB                       0x0001U                                                    /*!<PB[0] pin */
 #define SYSCFG_EINTCFG1_EINT0_PC                       0x0002U                                                    /*!<PC[0] pin */
 #define SYSCFG_EINTCFG1_EINT0_PD                       0x0003U                                                    /*!<PD[0] pin */
-#define SYSCFG_EINTCFG1_EINT0_PE                       0x0004U                                                    /*!<PE[0] pin */
-#define SYSCFG_EINTCFG1_EINT0_PF                       0x0005U                                                    /*!<PF[0] pin */
-#define SYSCFG_EINTCFG1_EINT0_PG                       0x0006U                                                    /*!<PG[0] pin */
-#define SYSCFG_EINTCFG1_EINT0_PH                       0x0007U                                                    /*!<PH[0] pin */
-#define SYSCFG_EINTCFG1_EINT0_PI                       0x0008U                                                    /*!<PI[0] pin */
 
 /**
   * @brief   EINT1 configuration
@@ -6495,11 +6485,6 @@ typedef struct
 #define SYSCFG_EINTCFG1_EINT1_PB                       0x0010U                                                    /*!<PB[1] pin */
 #define SYSCFG_EINTCFG1_EINT1_PC                       0x0020U                                                    /*!<PC[1] pin */
 #define SYSCFG_EINTCFG1_EINT1_PD                       0x0030U                                                    /*!<PD[1] pin */
-#define SYSCFG_EINTCFG1_EINT1_PE                       0x0040U                                                    /*!<PE[1] pin */
-#define SYSCFG_EINTCFG1_EINT1_PF                       0x0050U                                                    /*!<PF[1] pin */
-#define SYSCFG_EINTCFG1_EINT1_PG                       0x0060U                                                    /*!<PG[1] pin */
-#define SYSCFG_EINTCFG1_EINT1_PH                       0x0070U                                                    /*!<PH[1] pin */
-#define SYSCFG_EINTCFG1_EINT1_PI                       0x0080U                                                    /*!<PI[1] pin */
 
 /**
   * @brief   EINT2 configuration
@@ -6508,11 +6493,6 @@ typedef struct
 #define SYSCFG_EINTCFG1_EINT2_PB                       0x0100U                                                    /*!<PB[2] pin */
 #define SYSCFG_EINTCFG1_EINT2_PC                       0x0200U                                                    /*!<PC[2] pin */
 #define SYSCFG_EINTCFG1_EINT2_PD                       0x0300U                                                    /*!<PD[2] pin */
-#define SYSCFG_EINTCFG1_EINT2_PE                       0x0400U                                                    /*!<PE[2] pin */
-#define SYSCFG_EINTCFG1_EINT2_PF                       0x0500U                                                    /*!<PF[2] pin */
-#define SYSCFG_EINTCFG1_EINT2_PG                       0x0600U                                                    /*!<PG[2] pin */
-#define SYSCFG_EINTCFG1_EINT2_PH                       0x0700U                                                    /*!<PH[2] pin */
-#define SYSCFG_EINTCFG1_EINT2_PI                       0x0800U                                                    /*!<PI[2] pin */
 
 /**
   * @brief   EINT3 configuration
@@ -6521,24 +6501,19 @@ typedef struct
 #define SYSCFG_EINTCFG1_EINT3_PB                       0x1000U                                                    /*!<PB[3] pin */
 #define SYSCFG_EINTCFG1_EINT3_PC                       0x2000U                                                    /*!<PC[3] pin */
 #define SYSCFG_EINTCFG1_EINT3_PD                       0x3000U                                                    /*!<PD[3] pin */
-#define SYSCFG_EINTCFG1_EINT3_PE                       0x4000U                                                    /*!<PE[3] pin */
-#define SYSCFG_EINTCFG1_EINT3_PF                       0x5000U                                                    /*!<PF[3] pin */
-#define SYSCFG_EINTCFG1_EINT3_PG                       0x6000U                                                    /*!<PG[3] pin */
-#define SYSCFG_EINTCFG1_EINT3_PH                       0x7000U                                                    /*!<PH[3] pin */
-#define SYSCFG_EINTCFG1_EINT3_PI                       0x8000U                                                    /*!<PI[3] pin */
 
 /*****************  Bit definition for SYSCFG_EINTCFG2 register  ***************/
 #define SYSCFG_EINTCFG2_EINT4_Pos                      (0U)
-#define SYSCFG_EINTCFG2_EINT4_Msk                      (0xFUL << SYSCFG_EINTCFG2_EINT4_Pos)                       /*!< 0x0000000F */
+#define SYSCFG_EINTCFG2_EINT4_Msk                      (0x3UL << SYSCFG_EINTCFG2_EINT4_Pos)                       /*!< 0x00000003 */
 #define SYSCFG_EINTCFG2_EINT4                          SYSCFG_EINTCFG2_EINT4_Msk                                  /*!<EINT 4 configuration */
 #define SYSCFG_EINTCFG2_EINT5_Pos                      (4U)
-#define SYSCFG_EINTCFG2_EINT5_Msk                      (0xFUL << SYSCFG_EINTCFG2_EINT5_Pos)                       /*!< 0x000000F0 */
+#define SYSCFG_EINTCFG2_EINT5_Msk                      (0x3UL << SYSCFG_EINTCFG2_EINT5_Pos)                       /*!< 0x00000030 */
 #define SYSCFG_EINTCFG2_EINT5                          SYSCFG_EINTCFG2_EINT5_Msk                                  /*!<EINT 5 configuration */
 #define SYSCFG_EINTCFG2_EINT6_Pos                      (8U)
-#define SYSCFG_EINTCFG2_EINT6_Msk                      (0xFUL << SYSCFG_EINTCFG2_EINT6_Pos)                       /*!< 0x00000F00 */
+#define SYSCFG_EINTCFG2_EINT6_Msk                      (0x3UL << SYSCFG_EINTCFG2_EINT6_Pos)                       /*!< 0x00000300 */
 #define SYSCFG_EINTCFG2_EINT6                          SYSCFG_EINTCFG2_EINT6_Msk                                  /*!<EINT 6 configuration */
 #define SYSCFG_EINTCFG2_EINT7_Pos                      (12U)
-#define SYSCFG_EINTCFG2_EINT7_Msk                      (0xFUL << SYSCFG_EINTCFG2_EINT7_Pos)                       /*!< 0x0000F000 */
+#define SYSCFG_EINTCFG2_EINT7_Msk                      (0x3UL << SYSCFG_EINTCFG2_EINT7_Pos)                       /*!< 0x00003000 */
 #define SYSCFG_EINTCFG2_EINT7                          SYSCFG_EINTCFG2_EINT7_Msk                                  /*!<EINT 7 configuration */
 
 /**
@@ -6548,11 +6523,6 @@ typedef struct
 #define SYSCFG_EINTCFG2_EINT4_PB                       0x0001U                                                    /*!<PB[4] pin */
 #define SYSCFG_EINTCFG2_EINT4_PC                       0x0002U                                                    /*!<PC[4] pin */
 #define SYSCFG_EINTCFG2_EINT4_PD                       0x0003U                                                    /*!<PD[4] pin */
-#define SYSCFG_EINTCFG2_EINT4_PE                       0x0004U                                                    /*!<PE[4] pin */
-#define SYSCFG_EINTCFG2_EINT4_PF                       0x0005U                                                    /*!<PF[4] pin */
-#define SYSCFG_EINTCFG2_EINT4_PG                       0x0006U                                                    /*!<PG[4] pin */
-#define SYSCFG_EINTCFG2_EINT4_PH                       0x0007U                                                    /*!<PH[4] pin */
-#define SYSCFG_EINTCFG2_EINT4_PI                       0x0008U                                                    /*!<PI[4] pin */
 
 /**
   * @brief   EINT5 configuration
@@ -6561,11 +6531,6 @@ typedef struct
 #define SYSCFG_EINTCFG2_EINT5_PB                       0x0010U                                                    /*!<PB[5] pin */
 #define SYSCFG_EINTCFG2_EINT5_PC                       0x0020U                                                    /*!<PC[5] pin */
 #define SYSCFG_EINTCFG2_EINT5_PD                       0x0030U                                                    /*!<PD[5] pin */
-#define SYSCFG_EINTCFG2_EINT5_PE                       0x0040U                                                    /*!<PE[5] pin */
-#define SYSCFG_EINTCFG2_EINT5_PF                       0x0050U                                                    /*!<PF[5] pin */
-#define SYSCFG_EINTCFG2_EINT5_PG                       0x0060U                                                    /*!<PG[5] pin */
-#define SYSCFG_EINTCFG2_EINT5_PH                       0x0070U                                                    /*!<PH[5] pin */
-#define SYSCFG_EINTCFG2_EINT5_PI                       0x0080U                                                    /*!<PI[5] pin */
 
 /**
   * @brief   EINT6 configuration
@@ -6574,11 +6539,6 @@ typedef struct
 #define SYSCFG_EINTCFG2_EINT6_PB                       0x0100U                                                    /*!<PB[6] pin */
 #define SYSCFG_EINTCFG2_EINT6_PC                       0x0200U                                                    /*!<PC[6] pin */
 #define SYSCFG_EINTCFG2_EINT6_PD                       0x0300U                                                    /*!<PD[6] pin */
-#define SYSCFG_EINTCFG2_EINT6_PE                       0x0400U                                                    /*!<PE[6] pin */
-#define SYSCFG_EINTCFG2_EINT6_PF                       0x0500U                                                    /*!<PF[6] pin */
-#define SYSCFG_EINTCFG2_EINT6_PG                       0x0600U                                                    /*!<PG[6] pin */
-#define SYSCFG_EINTCFG2_EINT6_PH                       0x0700U                                                    /*!<PH[6] pin */
-#define SYSCFG_EINTCFG2_EINT6_PI                       0x0800U                                                    /*!<PI[6] pin */
 
 /**
   * @brief   EINT7 configuration
@@ -6587,24 +6547,19 @@ typedef struct
 #define SYSCFG_EINTCFG2_EINT7_PB                       0x1000U                                                    /*!<PB[7] pin */
 #define SYSCFG_EINTCFG2_EINT7_PC                       0x2000U                                                    /*!<PC[7] pin */
 #define SYSCFG_EINTCFG2_EINT7_PD                       0x3000U                                                    /*!<PD[7] pin */
-#define SYSCFG_EINTCFG2_EINT7_PE                       0x4000U                                                    /*!<PE[7] pin */
-#define SYSCFG_EINTCFG2_EINT7_PF                       0x5000U                                                    /*!<PF[7] pin */
-#define SYSCFG_EINTCFG2_EINT7_PG                       0x6000U                                                    /*!<PG[7] pin */
-#define SYSCFG_EINTCFG2_EINT7_PH                       0x7000U                                                    /*!<PH[7] pin */
-#define SYSCFG_EINTCFG2_EINT7_PI                       0x8000U                                                    /*!<PI[7] pin */
 
 /*****************  Bit definition for SYSCFG_EINTCFG3 register  ***************/
 #define SYSCFG_EINTCFG3_EINT8_Pos                      (0U)
-#define SYSCFG_EINTCFG3_EINT8_Msk                      (0xFUL << SYSCFG_EINTCFG3_EINT8_Pos)                       /*!< 0x0000000F */
+#define SYSCFG_EINTCFG3_EINT8_Msk                      (0x3UL << SYSCFG_EINTCFG3_EINT8_Pos)                       /*!< 0x00000003 */
 #define SYSCFG_EINTCFG3_EINT8                          SYSCFG_EINTCFG3_EINT8_Msk                                  /*!<EINT 8 configuration */
 #define SYSCFG_EINTCFG3_EINT9_Pos                      (4U)
-#define SYSCFG_EINTCFG3_EINT9_Msk                      (0xFUL << SYSCFG_EINTCFG3_EINT9_Pos)                       /*!< 0x000000F0 */
+#define SYSCFG_EINTCFG3_EINT9_Msk                      (0x3UL << SYSCFG_EINTCFG3_EINT9_Pos)                       /*!< 0x00000030 */
 #define SYSCFG_EINTCFG3_EINT9                          SYSCFG_EINTCFG3_EINT9_Msk                                  /*!<EINT 9 configuration */
 #define SYSCFG_EINTCFG3_EINT10_Pos                     (8U)
-#define SYSCFG_EINTCFG3_EINT10_Msk                     (0xFUL << SYSCFG_EINTCFG3_EINT10_Pos)                      /*!< 0x00000F00 */
+#define SYSCFG_EINTCFG3_EINT10_Msk                     (0x3UL << SYSCFG_EINTCFG3_EINT10_Pos)                      /*!< 0x00000300 */
 #define SYSCFG_EINTCFG3_EINT10                         SYSCFG_EINTCFG3_EINT10_Msk                                 /*!<EINT 10 configuration */
 #define SYSCFG_EINTCFG3_EINT11_Pos                     (12U)
-#define SYSCFG_EINTCFG3_EINT11_Msk                     (0xFUL << SYSCFG_EINTCFG3_EINT11_Pos)                      /*!< 0x0000F000 */
+#define SYSCFG_EINTCFG3_EINT11_Msk                     (0x3UL << SYSCFG_EINTCFG3_EINT11_Pos)                      /*!< 0x00003000 */
 #define SYSCFG_EINTCFG3_EINT11                         SYSCFG_EINTCFG3_EINT11_Msk                                 /*!<EINT 11 configuration */
 
 /**
@@ -6614,11 +6569,6 @@ typedef struct
 #define SYSCFG_EINTCFG3_EINT8_PB                       0x0001U                                                    /*!<PB[8] pin */
 #define SYSCFG_EINTCFG3_EINT8_PC                       0x0002U                                                    /*!<PC[8] pin */
 #define SYSCFG_EINTCFG3_EINT8_PD                       0x0003U                                                    /*!<PD[8] pin */
-#define SYSCFG_EINTCFG3_EINT8_PE                       0x0004U                                                    /*!<PE[8] pin */
-#define SYSCFG_EINTCFG3_EINT8_PF                       0x0005U                                                    /*!<PF[8] pin */
-#define SYSCFG_EINTCFG3_EINT8_PG                       0x0006U                                                    /*!<PG[8] pin */
-#define SYSCFG_EINTCFG3_EINT8_PH                       0x0007U                                                    /*!<PH[8] pin */
-#define SYSCFG_EINTCFG3_EINT8_PI                       0x0008U                                                    /*!<PI[8] pin */
 
 /**
   * @brief   EINT9 configuration
@@ -6627,11 +6577,6 @@ typedef struct
 #define SYSCFG_EINTCFG3_EINT9_PB                       0x0010U                                                    /*!<PB[9] pin */
 #define SYSCFG_EINTCFG3_EINT9_PC                       0x0020U                                                    /*!<PC[9] pin */
 #define SYSCFG_EINTCFG3_EINT9_PD                       0x0030U                                                    /*!<PD[9] pin */
-#define SYSCFG_EINTCFG3_EINT9_PE                       0x0040U                                                    /*!<PE[9] pin */
-#define SYSCFG_EINTCFG3_EINT9_PF                       0x0050U                                                    /*!<PF[9] pin */
-#define SYSCFG_EINTCFG3_EINT9_PG                       0x0060U                                                    /*!<PG[9] pin */
-#define SYSCFG_EINTCFG3_EINT9_PH                       0x0070U                                                    /*!<PH[9] pin */
-#define SYSCFG_EINTCFG3_EINT9_PI                       0x0080U                                                    /*!<PI[9] pin */
 
 /**
   * @brief   EINT10 configuration
@@ -6640,11 +6585,6 @@ typedef struct
 #define SYSCFG_EINTCFG3_EINT10_PB                      0x0100U                                                    /*!<PB[10] pin */
 #define SYSCFG_EINTCFG3_EINT10_PC                      0x0200U                                                    /*!<PC[10] pin */
 #define SYSCFG_EINTCFG3_EINT10_PD                      0x0300U                                                    /*!<PD[10] pin */
-#define SYSCFG_EINTCFG3_EINT10_PE                      0x0400U                                                    /*!<PE[10] pin */
-#define SYSCFG_EINTCFG3_EINT10_PF                      0x0500U                                                    /*!<PF[10] pin */
-#define SYSCFG_EINTCFG3_EINT10_PG                      0x0600U                                                    /*!<PG[10] pin */
-#define SYSCFG_EINTCFG3_EINT10_PH                      0x0700U                                                    /*!<PH[10] pin */
-#define SYSCFG_EINTCFG3_EINT10_PI                      0x0800U                                                    /*!<PI[10] pin */
 
 /**
   * @brief   EINT11 configuration
@@ -6653,24 +6593,19 @@ typedef struct
 #define SYSCFG_EINTCFG3_EINT11_PB                      0x1000U                                                    /*!<PB[11] pin */
 #define SYSCFG_EINTCFG3_EINT11_PC                      0x2000U                                                    /*!<PC[11] pin */
 #define SYSCFG_EINTCFG3_EINT11_PD                      0x3000U                                                    /*!<PD[11] pin */
-#define SYSCFG_EINTCFG3_EINT11_PE                      0x4000U                                                    /*!<PE[11] pin */
-#define SYSCFG_EINTCFG3_EINT11_PF                      0x5000U                                                    /*!<PF[11] pin */
-#define SYSCFG_EINTCFG3_EINT11_PG                      0x6000U                                                    /*!<PG[11] pin */
-#define SYSCFG_EINTCFG3_EINT11_PH                      0x7000U                                                    /*!<PH[11] pin */
-#define SYSCFG_EINTCFG3_EINT11_PI                      0x8000U                                                    /*!<PI[11] pin */
 
 /*****************  Bit definition for SYSCFG_EINTCFG4 register  ***************/
 #define SYSCFG_EINTCFG4_EINT12_Pos                     (0U)
-#define SYSCFG_EINTCFG4_EINT12_Msk                     (0xFUL << SYSCFG_EINTCFG4_EINT12_Pos)                      /*!< 0x0000000F */
+#define SYSCFG_EINTCFG4_EINT12_Msk                     (0x3UL << SYSCFG_EINTCFG4_EINT12_Pos)                      /*!< 0x00000003 */
 #define SYSCFG_EINTCFG4_EINT12                         SYSCFG_EINTCFG4_EINT12_Msk                                 /*!<EINT 12 configuration */
 #define SYSCFG_EINTCFG4_EINT13_Pos                     (4U)
-#define SYSCFG_EINTCFG4_EINT13_Msk                     (0xFUL << SYSCFG_EINTCFG4_EINT13_Pos)                      /*!< 0x000000F0 */
+#define SYSCFG_EINTCFG4_EINT13_Msk                     (0x3UL << SYSCFG_EINTCFG4_EINT13_Pos)                      /*!< 0x00000030 */
 #define SYSCFG_EINTCFG4_EINT13                         SYSCFG_EINTCFG4_EINT13_Msk                                 /*!<EINT 13 configuration */
 #define SYSCFG_EINTCFG4_EINT14_Pos                     (8U)
-#define SYSCFG_EINTCFG4_EINT14_Msk                     (0xFUL << SYSCFG_EINTCFG4_EINT14_Pos)                      /*!< 0x00000F00 */
+#define SYSCFG_EINTCFG4_EINT14_Msk                     (0x3UL << SYSCFG_EINTCFG4_EINT14_Pos)                      /*!< 0x00000300 */
 #define SYSCFG_EINTCFG4_EINT14                         SYSCFG_EINTCFG4_EINT14_Msk                                 /*!<EINT 14 configuration */
 #define SYSCFG_EINTCFG4_EINT15_Pos                     (12U)
-#define SYSCFG_EINTCFG4_EINT15_Msk                     (0xFUL << SYSCFG_EINTCFG4_EINT15_Pos)                      /*!< 0x0000F000 */
+#define SYSCFG_EINTCFG4_EINT15_Msk                     (0x3UL << SYSCFG_EINTCFG4_EINT15_Pos)                      /*!< 0x00003000 */
 #define SYSCFG_EINTCFG4_EINT15                         SYSCFG_EINTCFG4_EINT15_Msk                                 /*!<EINT 15 configuration */
 
 /**
@@ -6680,10 +6615,6 @@ typedef struct
 #define SYSCFG_EINTCFG4_EINT12_PB                      0x0001U                                                    /*!<PB[12] pin */
 #define SYSCFG_EINTCFG4_EINT12_PC                      0x0002U                                                    /*!<PC[12] pin */
 #define SYSCFG_EINTCFG4_EINT12_PD                      0x0003U                                                    /*!<PD[12] pin */
-#define SYSCFG_EINTCFG4_EINT12_PE                      0x0004U                                                    /*!<PE[12] pin */
-#define SYSCFG_EINTCFG4_EINT12_PF                      0x0005U                                                    /*!<PF[12] pin */
-#define SYSCFG_EINTCFG4_EINT12_PG                      0x0006U                                                    /*!<PG[12] pin */
-#define SYSCFG_EINTCFG4_EINT12_PH                      0x0007U                                                    /*!<PH[12] pin */
 
 /**
   * @brief   EINT13 configuration
@@ -6692,10 +6623,6 @@ typedef struct
 #define SYSCFG_EINTCFG4_EINT13_PB                      0x0010U                                                    /*!<PB[13] pin */
 #define SYSCFG_EINTCFG4_EINT13_PC                      0x0020U                                                    /*!<PC[13] pin */
 #define SYSCFG_EINTCFG4_EINT13_PD                      0x0030U                                                    /*!<PD[13] pin */
-#define SYSCFG_EINTCFG4_EINT13_PE                      0x0040U                                                    /*!<PE[13] pin */
-#define SYSCFG_EINTCFG4_EINT13_PF                      0x0050U                                                    /*!<PF[13] pin */
-#define SYSCFG_EINTCFG4_EINT13_PG                      0x0060U                                                    /*!<PG[13] pin */
-#define SYSCFG_EINTCFG4_EINT13_PH                      0x0070U                                                    /*!<PH[13] pin */
 
 /**
   * @brief   EINT14 configuration
@@ -6704,10 +6631,6 @@ typedef struct
 #define SYSCFG_EINTCFG4_EINT14_PB                      0x0100U                                                    /*!<PB[14] pin */
 #define SYSCFG_EINTCFG4_EINT14_PC                      0x0200U                                                    /*!<PC[14] pin */
 #define SYSCFG_EINTCFG4_EINT14_PD                      0x0300U                                                    /*!<PD[14] pin */
-#define SYSCFG_EINTCFG4_EINT14_PE                      0x0400U                                                    /*!<PE[14] pin */
-#define SYSCFG_EINTCFG4_EINT14_PF                      0x0500U                                                    /*!<PF[14] pin */
-#define SYSCFG_EINTCFG4_EINT14_PG                      0x0600U                                                    /*!<PG[14] pin */
-#define SYSCFG_EINTCFG4_EINT14_PH                      0x0700U                                                    /*!<PH[14] pin */
 
 /**
   * @brief   EINT15 configuration
@@ -6716,10 +6639,6 @@ typedef struct
 #define SYSCFG_EINTCFG4_EINT15_PB                      0x1000U                                                    /*!<PB[15] pin */
 #define SYSCFG_EINTCFG4_EINT15_PC                      0x2000U                                                    /*!<PC[15] pin */
 #define SYSCFG_EINTCFG4_EINT15_PD                      0x3000U                                                    /*!<PD[15] pin */
-#define SYSCFG_EINTCFG4_EINT15_PE                      0x4000U                                                    /*!<PE[15] pin */
-#define SYSCFG_EINTCFG4_EINT15_PF                      0x5000U                                                    /*!<PF[15] pin */
-#define SYSCFG_EINTCFG4_EINT15_PG                      0x6000U                                                    /*!<PG[15] pin */
-#define SYSCFG_EINTCFG4_EINT15_PH                      0x7000U                                                    /*!<PH[15] pin */
 
 /******************  Bit definition for SYSCFG_CCCTRL register  ****************/
 #define SYSCFG_CCCTRL_CCPD_Pos                         (0U)
@@ -6759,23 +6678,23 @@ typedef struct
 #define SYSCFG_I2C3_FILTER_PB3_FILTER_0                (0x1UL << SYSCFG_I2C3_FILTER_PB3_FILTER_Pos)               /*!< 0x00000010 */
 #define SYSCFG_I2C3_FILTER_PB3_FILTER_1                (0x2UL << SYSCFG_I2C3_FILTER_PB3_FILTER_Pos)               /*!< 0x00000020 */
 
-#define SYSCFG_I2C3_FILTER_PB4_FILTER_Pos              (4U)                                                       /*!< PB4_FILTER */
-#define SYSCFG_I2C3_FILTER_PB4_FILTER_Msk              (0x3UL << SYSCFG_I2C3_FILTER_PB4_FILTER_Pos)               /*!< 0x00000030 */
+#define SYSCFG_I2C3_FILTER_PB4_FILTER_Pos              (6U)                                                       /*!< PB4_FILTER */
+#define SYSCFG_I2C3_FILTER_PB4_FILTER_Msk              (0x3UL << SYSCFG_I2C3_FILTER_PB4_FILTER_Pos)               /*!< 0x000000C0 */
 #define SYSCFG_I2C3_FILTER_PB4_FILTER                  SYSCFG_I2C3_FILTER_PB4_FILTER_Msk
-#define SYSCFG_I2C3_FILTER_PB4_FILTER_0                (0x1UL << SYSCFG_I2C3_FILTER_PB4_FILTER_Pos)               /*!< 0x00000010 */
-#define SYSCFG_I2C3_FILTER_PB4_FILTER_1                (0x2UL << SYSCFG_I2C3_FILTER_PB4_FILTER_Pos)               /*!< 0x00000020 */
+#define SYSCFG_I2C3_FILTER_PB4_FILTER_0                (0x1UL << SYSCFG_I2C3_FILTER_PB4_FILTER_Pos)               /*!< 0x00000040 */
+#define SYSCFG_I2C3_FILTER_PB4_FILTER_1                (0x2UL << SYSCFG_I2C3_FILTER_PB4_FILTER_Pos)               /*!< 0x00000080 */
 
-#define SYSCFG_I2C3_FILTER_PB10_FILTER_Pos              (4U)                                                      /*!< PB10_FILTER */
-#define SYSCFG_I2C3_FILTER_PB10_FILTER_Msk              (0x3UL << SYSCFG_I2C3_FILTER_PB10_FILTER_Pos)             /*!< 0x00000030 */
-#define SYSCFG_I2C3_FILTER_PB10_FILTER                  SYSCFG_I2C3_FILTER_PB10_FILTER_Msk
-#define SYSCFG_I2C3_FILTER_PB10_FILTER_0                (0x1UL << SYSCFG_I2C3_FILTER_PB10_FILTER_Pos)             /*!< 0x00000010 */
-#define SYSCFG_I2C3_FILTER_PB10_FILTER_1                (0x2UL << SYSCFG_I2C3_FILTER_PB10_FILTER_Pos)             /*!< 0x00000020 */
+#define SYSCFG_I2C3_FILTER_PB10_FILTER_Pos             (8U)                                                       /*!< PB10_FILTER */
+#define SYSCFG_I2C3_FILTER_PB10_FILTER_Msk             (0x3UL << SYSCFG_I2C3_FILTER_PB10_FILTER_Pos)              /*!< 0x00000300 */
+#define SYSCFG_I2C3_FILTER_PB10_FILTER                 SYSCFG_I2C3_FILTER_PB10_FILTER_Msk
+#define SYSCFG_I2C3_FILTER_PB10_FILTER_0               (0x1UL << SYSCFG_I2C3_FILTER_PB10_FILTER_Pos)              /*!< 0x00000100 */
+#define SYSCFG_I2C3_FILTER_PB10_FILTER_1               (0x2UL << SYSCFG_I2C3_FILTER_PB10_FILTER_Pos)              /*!< 0x00000200 */
 
-#define SYSCFG_I2C3_FILTER_PB11_FILTER_Pos              (4U)                                                      /*!< PB11_FILTER */
-#define SYSCFG_I2C3_FILTER_PB11_FILTER_Msk              (0x3UL << SYSCFG_I2C3_FILTER_PB11_FILTER_Pos)             /*!< 0x00000030 */
-#define SYSCFG_I2C3_FILTER_PB11_FILTER                  SYSCFG_I2C3_FILTER_PB11_FILTER_Msk
-#define SYSCFG_I2C3_FILTER_PB11_FILTER_0                (0x1UL << SYSCFG_I2C3_FILTER_PB11_FILTER_Pos)             /*!< 0x00000010 */
-#define SYSCFG_I2C3_FILTER_PB11_FILTER_1                (0x2UL << SYSCFG_I2C3_FILTER_PB11_FILTER_Pos)             /*!< 0x00000020 */
+#define SYSCFG_I2C3_FILTER_PB11_FILTER_Pos             (10U)                                                      /*!< PB11_FILTER */
+#define SYSCFG_I2C3_FILTER_PB11_FILTER_Msk             (0x3UL << SYSCFG_I2C3_FILTER_PB11_FILTER_Pos)              /*!< 0x00000C00 */
+#define SYSCFG_I2C3_FILTER_PB11_FILTER                 SYSCFG_I2C3_FILTER_PB11_FILTER_Msk
+#define SYSCFG_I2C3_FILTER_PB11_FILTER_0               (0x1UL << SYSCFG_I2C3_FILTER_PB11_FILTER_Pos)              /*!< 0x00000400 */
+#define SYSCFG_I2C3_FILTER_PB11_FILTER_1               (0x2UL << SYSCFG_I2C3_FILTER_PB11_FILTER_Pos)              /*!< 0x00000800 */
 
 /* ==========================================  Bit definition for SYSCFG_CCM_EN register  =========================================== */
 #define SYSCFG_CCM_EN_CCM_EN_Pos                       (0U)                                                       /*!< CCM_EN */
@@ -7605,6 +7524,8 @@ typedef struct
 /*                                                                            */
 /******************************************************************************/
 /********************  Bit definition for DBGMCU_IDCODE register  *************/
+/*!< G32F463: WVR=0x1000, EQR=0x421 (silicon-verified) */
+#define DBGMCU_IDCODE_RESET_VALUE                      0x10000421UL
 #define DBGMCU_IDCODE_EQR_Pos                          (0U)
 #define DBGMCU_IDCODE_EQR_Msk                          (0xFFFUL << DBGMCU_IDCODE_EQR_Pos)                         /*!< 0x00000FFF */
 #define DBGMCU_IDCODE_EQR                              DBGMCU_IDCODE_EQR_Msk
@@ -10145,74 +10066,74 @@ typedef struct
 #define BZTMR_DR_DATA                                  BZTMR_DR_DATA_Msk
 
 /* ============================================  Bit definition for BZTMR_OFR1 register  ============================================ */
-#define BZTMR_OFR1_CH1_DATA_LENGTH_Pos                 (0U)                                                       /*!< CH1_DATA_LENGTH */
-#define BZTMR_OFR1_CH1_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR1_CH1_DATA_LENGTH_Pos)                /*!< 0x000001FF */
+#define BZTMR_OFR1_CH0_DATA_LENGTH_Pos                 (0U)                                                       /*!< CH0_DATA_LENGTH */
+#define BZTMR_OFR1_CH0_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR1_CH0_DATA_LENGTH_Pos)                /*!< 0x000001FF */
+#define BZTMR_OFR1_CH0_DATA_LENGTH                     BZTMR_OFR1_CH0_DATA_LENGTH_Msk
+#define BZTMR_OFR1_CH0_END_LENGTH_Pos                  (9U)                                                       /*!< CH0_END_LENGTH */
+#define BZTMR_OFR1_CH0_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR1_CH0_END_LENGTH_Pos)                  /*!< 0x00003E00 */
+#define BZTMR_OFR1_CH0_END_LENGTH                      BZTMR_OFR1_CH0_END_LENGTH_Msk
+#define BZTMR_OFR1_CH1_DATA_LENGTH_Pos                 (16U)                                                      /*!< CH1_DATA_LENGTH */
+#define BZTMR_OFR1_CH1_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR1_CH1_DATA_LENGTH_Pos)                /*!< 0x01FF0000 */
 #define BZTMR_OFR1_CH1_DATA_LENGTH                     BZTMR_OFR1_CH1_DATA_LENGTH_Msk
-#define BZTMR_OFR1_CH1_END_LENGTH_Pos                  (9U)                                                       /*!< CH1_END_LENGTH */
-#define BZTMR_OFR1_CH1_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR1_CH1_END_LENGTH_Pos)                  /*!< 0x00003E00 */
+#define BZTMR_OFR1_CH1_END_LENGTH_Pos                  (25U)                                                      /*!< CH1_END_LENGTH */
+#define BZTMR_OFR1_CH1_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR1_CH1_END_LENGTH_Pos)                  /*!< 0x3E000000 */
 #define BZTMR_OFR1_CH1_END_LENGTH                      BZTMR_OFR1_CH1_END_LENGTH_Msk
-#define BZTMR_OFR1_CH2_DATA_LENGTH_Pos                 (16U)                                                      /*!< CH2_DATA_LENGTH */
-#define BZTMR_OFR1_CH2_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR1_CH2_DATA_LENGTH_Pos)                /*!< 0x01FF0000 */
-#define BZTMR_OFR1_CH2_DATA_LENGTH                     BZTMR_OFR1_CH2_DATA_LENGTH_Msk
-#define BZTMR_OFR1_CH2_END_LENGTH_Pos                  (25U)                                                      /*!< CH2_END_LENGTH */
-#define BZTMR_OFR1_CH2_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR1_CH2_END_LENGTH_Pos)                  /*!< 0x3E000000 */
-#define BZTMR_OFR1_CH2_END_LENGTH                      BZTMR_OFR1_CH2_END_LENGTH_Msk
 
 /* ============================================  Bit definition for BZTMR_OFR2 register  ============================================ */
-#define BZTMR_OFR2_CH3_DATA_LENGTH_Pos                 (0U)                                                       /*!< CH3_DATA_LENGTH */
-#define BZTMR_OFR2_CH3_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR2_CH3_DATA_LENGTH_Pos)                /*!< 0x000001FF */
+#define BZTMR_OFR2_CH2_DATA_LENGTH_Pos                 (0U)                                                       /*!< CH2_DATA_LENGTH */
+#define BZTMR_OFR2_CH2_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR2_CH2_DATA_LENGTH_Pos)                /*!< 0x000001FF */
+#define BZTMR_OFR2_CH2_DATA_LENGTH                     BZTMR_OFR2_CH2_DATA_LENGTH_Msk
+#define BZTMR_OFR2_CH2_END_LENGTH_Pos                  (9U)                                                       /*!< CH2_END_LENGTH */
+#define BZTMR_OFR2_CH2_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR2_CH2_END_LENGTH_Pos)                  /*!< 0x00003E00 */
+#define BZTMR_OFR2_CH2_END_LENGTH                      BZTMR_OFR2_CH2_END_LENGTH_Msk
+#define BZTMR_OFR2_CH3_DATA_LENGTH_Pos                 (16U)                                                      /*!< CH3_DATA_LENGTH */
+#define BZTMR_OFR2_CH3_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR2_CH3_DATA_LENGTH_Pos)                /*!< 0x01FF0000 */
 #define BZTMR_OFR2_CH3_DATA_LENGTH                     BZTMR_OFR2_CH3_DATA_LENGTH_Msk
-#define BZTMR_OFR2_CH3_END_LENGTH_Pos                  (9U)                                                       /*!< CH3_END_LENGTH */
-#define BZTMR_OFR2_CH3_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR2_CH3_END_LENGTH_Pos)                  /*!< 0x00003E00 */
+#define BZTMR_OFR2_CH3_END_LENGTH_Pos                  (25U)                                                      /*!< CH3_END_LENGTH */
+#define BZTMR_OFR2_CH3_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR2_CH3_END_LENGTH_Pos)                  /*!< 0x3E000000 */
 #define BZTMR_OFR2_CH3_END_LENGTH                      BZTMR_OFR2_CH3_END_LENGTH_Msk
-#define BZTMR_OFR2_CH4_DATA_LENGTH_Pos                 (16U)                                                      /*!< CH4_DATA_LENGTH */
-#define BZTMR_OFR2_CH4_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR2_CH4_DATA_LENGTH_Pos)                /*!< 0x01FF0000 */
-#define BZTMR_OFR2_CH4_DATA_LENGTH                     BZTMR_OFR2_CH4_DATA_LENGTH_Msk
-#define BZTMR_OFR2_CH4_END_LENGTH_Pos                  (25U)                                                      /*!< CH4_END_LENGTH */
-#define BZTMR_OFR2_CH4_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR2_CH4_END_LENGTH_Pos)                  /*!< 0x3E000000 */
-#define BZTMR_OFR2_CH4_END_LENGTH                      BZTMR_OFR2_CH4_END_LENGTH_Msk
 
 /* ============================================  Bit definition for BZTMR_OFR3 register  ============================================ */
-#define BZTMR_OFR3_CH5_DATA_LENGTH_Pos                 (0U)                                                       /*!< CH5_DATA_LENGTH */
-#define BZTMR_OFR3_CH5_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR3_CH5_DATA_LENGTH_Pos)                /*!< 0x000001FF */
+#define BZTMR_OFR3_CH4_DATA_LENGTH_Pos                 (0U)                                                       /*!< CH4_DATA_LENGTH */
+#define BZTMR_OFR3_CH4_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR3_CH4_DATA_LENGTH_Pos)                /*!< 0x000001FF */
+#define BZTMR_OFR3_CH4_DATA_LENGTH                     BZTMR_OFR3_CH4_DATA_LENGTH_Msk
+#define BZTMR_OFR3_CH4_END_LENGTH_Pos                  (9U)                                                       /*!< CH4_END_LENGTH */
+#define BZTMR_OFR3_CH4_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR3_CH4_END_LENGTH_Pos)                  /*!< 0x00003E00 */
+#define BZTMR_OFR3_CH4_END_LENGTH                      BZTMR_OFR3_CH4_END_LENGTH_Msk
+#define BZTMR_OFR3_CH5_DATA_LENGTH_Pos                 (16U)                                                      /*!< CH5_DATA_LENGTH */
+#define BZTMR_OFR3_CH5_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR3_CH5_DATA_LENGTH_Pos)                /*!< 0x01FF0000 */
 #define BZTMR_OFR3_CH5_DATA_LENGTH                     BZTMR_OFR3_CH5_DATA_LENGTH_Msk
-#define BZTMR_OFR3_CH5_END_LENGTH_Pos                  (9U)                                                       /*!< CH5_END_LENGTH */
-#define BZTMR_OFR3_CH5_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR3_CH5_END_LENGTH_Pos)                  /*!< 0x00003E00 */
+#define BZTMR_OFR3_CH5_END_LENGTH_Pos                  (25U)                                                      /*!< CH5_END_LENGTH */
+#define BZTMR_OFR3_CH5_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR3_CH5_END_LENGTH_Pos)                  /*!< 0x3E000000 */
 #define BZTMR_OFR3_CH5_END_LENGTH                      BZTMR_OFR3_CH5_END_LENGTH_Msk
-#define BZTMR_OFR3_CH6_DATA_LENGTH_Pos                 (16U)                                                      /*!< CH6_DATA_LENGTH */
-#define BZTMR_OFR3_CH6_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR3_CH6_DATA_LENGTH_Pos)                /*!< 0x01FF0000 */
-#define BZTMR_OFR3_CH6_DATA_LENGTH                     BZTMR_OFR3_CH6_DATA_LENGTH_Msk
-#define BZTMR_OFR3_CH6_END_LENGTH_Pos                  (25U)                                                      /*!< CH6_END_LENGTH */
-#define BZTMR_OFR3_CH6_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR3_CH6_END_LENGTH_Pos)                  /*!< 0x3E000000 */
-#define BZTMR_OFR3_CH6_END_LENGTH                      BZTMR_OFR3_CH6_END_LENGTH_Msk
 
 /* ============================================  Bit definition for BZTMR_OFR4 register  ============================================ */
-#define BZTMR_OFR4_CH7_DATA_LENGTH_Pos                 (0U)                                                       /*!< CH7_DATA_LENGTH */
-#define BZTMR_OFR4_CH7_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR4_CH7_DATA_LENGTH_Pos)                /*!< 0x000001FF */
+#define BZTMR_OFR4_CH6_DATA_LENGTH_Pos                 (0U)                                                       /*!< CH6_DATA_LENGTH */
+#define BZTMR_OFR4_CH6_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR4_CH6_DATA_LENGTH_Pos)                /*!< 0x000001FF */
+#define BZTMR_OFR4_CH6_DATA_LENGTH                     BZTMR_OFR4_CH6_DATA_LENGTH_Msk
+#define BZTMR_OFR4_CH6_END_LENGTH_Pos                  (9U)                                                       /*!< CH6_END_LENGTH */
+#define BZTMR_OFR4_CH6_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR4_CH6_END_LENGTH_Pos)                  /*!< 0x00003E00 */
+#define BZTMR_OFR4_CH6_END_LENGTH                      BZTMR_OFR4_CH6_END_LENGTH_Msk
+#define BZTMR_OFR4_CH7_DATA_LENGTH_Pos                 (16U)                                                      /*!< CH7_DATA_LENGTH */
+#define BZTMR_OFR4_CH7_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR4_CH7_DATA_LENGTH_Pos)                /*!< 0x01FF0000 */
 #define BZTMR_OFR4_CH7_DATA_LENGTH                     BZTMR_OFR4_CH7_DATA_LENGTH_Msk
-#define BZTMR_OFR4_CH7_END_LENGTH_Pos                  (9U)                                                       /*!< CH7_END_LENGTH */
-#define BZTMR_OFR4_CH7_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR4_CH7_END_LENGTH_Pos)                  /*!< 0x00003E00 */
+#define BZTMR_OFR4_CH7_END_LENGTH_Pos                  (25U)                                                      /*!< CH7_END_LENGTH */
+#define BZTMR_OFR4_CH7_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR4_CH7_END_LENGTH_Pos)                  /*!< 0x3E000000 */
 #define BZTMR_OFR4_CH7_END_LENGTH                      BZTMR_OFR4_CH7_END_LENGTH_Msk
-#define BZTMR_OFR4_CH8_DATA_LENGTH_Pos                 (16U)                                                      /*!< CH8_DATA_LENGTH */
-#define BZTMR_OFR4_CH8_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR4_CH8_DATA_LENGTH_Pos)                /*!< 0x01FF0000 */
-#define BZTMR_OFR4_CH8_DATA_LENGTH                     BZTMR_OFR4_CH8_DATA_LENGTH_Msk
-#define BZTMR_OFR4_CH8_END_LENGTH_Pos                  (25U)                                                      /*!< CH8_END_LENGTH */
-#define BZTMR_OFR4_CH8_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR4_CH8_END_LENGTH_Pos)                  /*!< 0x3E000000 */
-#define BZTMR_OFR4_CH8_END_LENGTH                      BZTMR_OFR4_CH8_END_LENGTH_Msk
 
 /* ============================================  Bit definition for BZTMR_OFR5 register  ============================================ */
-#define BZTMR_OFR5_CH9_DATA_LENGTH_Pos                 (0U)                                                       /*!< CH9_DATA_LENGTH */
-#define BZTMR_OFR5_CH9_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR5_CH9_DATA_LENGTH_Pos)                /*!< 0x000001FF */
-#define BZTMR_OFR5_CH9_DATA_LENGTH                     BZTMR_OFR5_CH9_DATA_LENGTH_Msk
-#define BZTMR_OFR5_CH9_END_LENGTH_Pos                  (9U)                                                       /*!< CH9_END_LENGTH */
-#define BZTMR_OFR5_CH9_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR5_CH9_END_LENGTH_Pos)                  /*!< 0x00003E00 */
-#define BZTMR_OFR5_CH9_END_LENGTH                      BZTMR_OFR5_CH9_END_LENGTH_Msk
-#define BZTMR_OFR5_CH10_DATA_LENGTH_Pos                (16U)                                                      /*!< CH10_DATA_LENGTH */
-#define BZTMR_OFR5_CH10_DATA_LENGTH_Msk                (0x1FFUL << BZTMR_OFR5_CH10_DATA_LENGTH_Pos)               /*!< 0x01FF0000 */
-#define BZTMR_OFR5_CH10_DATA_LENGTH                    BZTMR_OFR5_CH10_DATA_LENGTH_Msk
-#define BZTMR_OFR5_CH10_END_LENGTH_Pos                 (25U)                                                      /*!< CH10_END_LENGTH */
-#define BZTMR_OFR5_CH10_END_LENGTH_Msk                 (0x1FUL << BZTMR_OFR5_CH10_END_LENGTH_Pos)                 /*!< 0x3E000000 */
-#define BZTMR_OFR5_CH10_END_LENGTH                     BZTMR_OFR5_CH10_END_LENGTH_Msk
+#define BZTMR_OFR5_CH8_DATA_LENGTH_Pos                 (0U)                                                       /*!< CH8_DATA_LENGTH */
+#define BZTMR_OFR5_CH8_DATA_LENGTH_Msk                 (0x1FFUL << BZTMR_OFR5_CH8_DATA_LENGTH_Pos)                /*!< 0x000001FF */
+#define BZTMR_OFR5_CH8_DATA_LENGTH                     BZTMR_OFR5_CH8_DATA_LENGTH_Msk
+#define BZTMR_OFR5_CH8_END_LENGTH_Pos                  (9U)                                                       /*!< CH8_END_LENGTH */
+#define BZTMR_OFR5_CH8_END_LENGTH_Msk                  (0x1FUL << BZTMR_OFR5_CH8_END_LENGTH_Pos)                  /*!< 0x00003E00 */
+#define BZTMR_OFR5_CH8_END_LENGTH                      BZTMR_OFR5_CH8_END_LENGTH_Msk
+#define BZTMR_OFR5_CH9_DATA_LENGTH_Pos                (16U)                                                      /*!< CH9_DATA_LENGTH */
+#define BZTMR_OFR5_CH9_DATA_LENGTH_Msk                (0x1FFUL << BZTMR_OFR5_CH9_DATA_LENGTH_Pos)               /*!< 0x01FF0000 */
+#define BZTMR_OFR5_CH9_DATA_LENGTH                    BZTMR_OFR5_CH9_DATA_LENGTH_Msk
+#define BZTMR_OFR5_CH9_END_LENGTH_Pos                 (25U)                                                      /*!< CH9_END_LENGTH */
+#define BZTMR_OFR5_CH9_END_LENGTH_Msk                 (0x1FUL << BZTMR_OFR5_CH9_END_LENGTH_Pos)                 /*!< 0x3E000000 */
+#define BZTMR_OFR5_CH9_END_LENGTH                     BZTMR_OFR5_CH9_END_LENGTH_Msk
 
 /* =============================================  Bit definition for BZTMR_IR register  ============================================= */
 #define BZTMR_IR_TC_Pos                                (0U)                                                       /*!< TC */

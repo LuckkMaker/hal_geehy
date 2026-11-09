@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_i2c.h
   * @brief   Header file of I2C DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   * 
   * @attention
   *
@@ -729,6 +729,28 @@ __STATIC_INLINE void DDL_I2C_SetOwnAddress1(I2C_TypeDef *I2Cx, uint32_t OwnAddre
 }
 
 /**
+  * @brief  Get the Own Address1 value.
+  * @param  I2Cx I2C Instance.
+  * @retval Value between Min_Data=0 and Max_Data=0x3FF
+  */
+__STATIC_INLINE uint32_t DDL_I2C_GetOwnAddress1(const I2C_TypeDef *I2Cx)
+{
+  return (uint32_t)(READ_BIT(I2Cx->ADDR1, I2C_ADDR1_ADDR1) >> I2C_ADDR1_ADDR1_Pos);
+}
+
+/**
+  * @brief  Get the Own Address1 size (7-bit or 10-bit).
+  * @param  I2Cx I2C Instance.
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_I2C_OWNADDRESS1_7BIT
+  *         @arg @ref DDL_I2C_OWNADDRESS1_10BIT
+  */
+__STATIC_INLINE uint32_t DDL_I2C_GetOwnAddress1Size(const I2C_TypeDef *I2Cx)
+{
+  return (uint32_t)(READ_BIT(I2Cx->ADDR1, I2C_ADDR1_ADDR1LEN));
+}
+
+/**
   * @brief  Enable acknowledge on Own Address1 match address.
   * @param  I2Cx I2C Instance.
   * @retval None
@@ -777,6 +799,34 @@ __STATIC_INLINE uint32_t DDL_I2C_IsEnabledOwnAddress1(const I2C_TypeDef *I2Cx)
 __STATIC_INLINE void DDL_I2C_SetOwnAddress2(I2C_TypeDef *I2Cx, uint32_t OwnAddress2, uint32_t OwnAddrMask)
 {
   MODIFY_REG(I2Cx->ADDR2, I2C_ADDR2_ADDR2 | I2C_ADDR2_ADDR2MSK, (OwnAddress2 << I2C_ADDR2_ADDR2_Pos) | OwnAddrMask);
+}
+
+/**
+  * @brief  Get the 7bits Own Address2 value.
+  * @param  I2Cx I2C Instance.
+  * @retval Value between Min_Data=0 and Max_Data=0x7F
+  */
+__STATIC_INLINE uint32_t DDL_I2C_GetOwnAddress2(const I2C_TypeDef *I2Cx)
+{
+  return (uint32_t)(READ_BIT(I2Cx->ADDR2, I2C_ADDR2_ADDR2) >> I2C_ADDR2_ADDR2_Pos);
+}
+
+/**
+  * @brief  Get the Own Address2 mask.
+  * @param  I2Cx I2C Instance.
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_I2C_OWNADDRESS2_NOMASK
+  *         @arg @ref DDL_I2C_OWNADDRESS2_MASK01
+  *         @arg @ref DDL_I2C_OWNADDRESS2_MASK02
+  *         @arg @ref DDL_I2C_OWNADDRESS2_MASK03
+  *         @arg @ref DDL_I2C_OWNADDRESS2_MASK04
+  *         @arg @ref DDL_I2C_OWNADDRESS2_MASK05
+  *         @arg @ref DDL_I2C_OWNADDRESS2_MASK06
+  *         @arg @ref DDL_I2C_OWNADDRESS2_MASK07
+  */
+__STATIC_INLINE uint32_t DDL_I2C_GetOwnAddress2Mask(const I2C_TypeDef *I2Cx)
+{
+  return (uint32_t)(READ_BIT(I2Cx->ADDR2, I2C_ADDR2_ADDR2MSK));
 }
 
 /**
@@ -1467,6 +1517,17 @@ __STATIC_INLINE uint32_t DDL_I2C_IsActiveFlag_TXIS(const I2C_TypeDef *I2Cx)
 }
 
 /**
+  * @brief  Request TXIS flag set by software (when clock stretching is enabled).
+  * @note   TXINTFLG is R/S: software may set it to generate a TX interrupt when CLKSTRETCHD=1.
+  * @param  I2Cx I2C Instance.
+  * @retval None
+  */
+__STATIC_INLINE void DDL_I2C_RequestTxIS(I2C_TypeDef *I2Cx)
+{
+  SET_BIT(I2Cx->STS, I2C_STS_TXINTFLG);
+}
+
+/**
   * @brief  Indicate the status of Receive data register not empty flag.
   * @note   RESET: When Receive data register is read.
   *         SET: When the received data is copied in Receive data register.
@@ -1836,6 +1897,18 @@ __STATIC_INLINE void DDL_I2C_AcknowledgeNextData(I2C_TypeDef *I2Cx, uint32_t Typ
 }
 
 /**
+  * @brief  Get the programmed ACKnowledge or Non ACKnowledge condition.
+  * @param  I2Cx I2C Instance.
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_I2C_ACK
+  *         @arg @ref DDL_I2C_NACK
+  */
+__STATIC_INLINE uint32_t DDL_I2C_GetAcknowledgeNextData(const I2C_TypeDef *I2Cx)
+{
+  return (uint32_t)(READ_BIT(I2Cx->CTRL2, I2C_CTRL2_NACKEN));
+}
+
+/**
   * @brief  Generate a START or RESTART condition
   * @note   The START bit can be set even if bus is BUSY or I2C is in slave mode.
   *         This action has no effect when RELOAD is set.
@@ -2068,6 +2141,16 @@ __STATIC_INLINE uint8_t DDL_I2C_ReceiveData8(const I2C_TypeDef *I2Cx)
 __STATIC_INLINE void DDL_I2C_TransmitData8(I2C_TypeDef *I2Cx, uint8_t Data)
 {
   WRITE_REG(I2Cx->TXDATA, Data);
+}
+
+/**
+  * @brief  Read Transmit Data Register.
+  * @param  I2Cx I2C Instance.
+  * @retval Value between Min_Data=0x00 and Max_Data=0xFF
+  */
+__STATIC_INLINE uint8_t DDL_I2C_ReadTransmitData8(const I2C_TypeDef *I2Cx)
+{
+  return (uint8_t)(READ_BIT(I2Cx->TXDATA, I2C_TXDATA_TXDATA));
 }
 
 /**

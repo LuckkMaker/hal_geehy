@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_system.h
   * @brief   Header file of SYSTEM DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -108,29 +108,11 @@ extern "C" {
 /** @defgroup SYSTEM_DDL_EC_EINT_PORT SYSCFG EINT PORT
   * @{
   */
+/* Manual V0.8: EINTx is 2-bit, only PA..PD (0..3) are valid sources */
 #define DDL_SYSCFG_EINT_PORTA               (uint32_t)0               /*!< EINT PORT A                        */
 #define DDL_SYSCFG_EINT_PORTB               (uint32_t)1               /*!< EINT PORT B                        */
 #define DDL_SYSCFG_EINT_PORTC               (uint32_t)2               /*!< EINT PORT C                        */
 #define DDL_SYSCFG_EINT_PORTD               (uint32_t)3               /*!< EINT PORT D                        */
-#if defined(GPIOE)
-#define DDL_SYSCFG_EINT_PORTE               (uint32_t)4               /*!< EINT PORT E                        */
-#endif /* GPIOE */
-#if defined(GPIOF)
-#define DDL_SYSCFG_EINT_PORTF               (uint32_t)5               /*!< EINT PORT F                        */
-#endif /* GPIOF */
-#if defined(GPIOG)
-#define DDL_SYSCFG_EINT_PORTG               (uint32_t)6               /*!< EINT PORT G                        */
-#endif /* GPIOG */
-#define DDL_SYSCFG_EINT_PORTH               (uint32_t)7               /*!< EINT PORT H                        */
-#if defined(GPIOI)
-#define DDL_SYSCFG_EINT_PORTI               (uint32_t)8               /*!< EINT PORT I                        */
-#endif /* GPIOI */
-#if defined(GPIOJ)
-#define DDL_SYSCFG_EINT_PORTJ               (uint32_t)9               /*!< EINT PORT J                        */
-#endif /* GPIOJ */
-#if defined(GPIOK)
-#define DDL_SYSCFG_EINT_PORTK               (uint32_t)10              /*!< EINT PORT k                        */
-#endif /* GPIOK */
 /**
   * @}
   */
@@ -138,22 +120,22 @@ extern "C" {
 /** @defgroup SYSTEM_DDL_EC_EINT_LINE SYSCFG EINT LINE
   * @{
   */
-#define DDL_SYSCFG_EINT_LINE0               (uint32_t)(0x000FU << 16 | 0)  /*!< EINT_POSITION_0  | EINTCFG[0] */
-#define DDL_SYSCFG_EINT_LINE1               (uint32_t)(0x00F0U << 16 | 0)  /*!< EINT_POSITION_4  | EINTCFG[0] */
-#define DDL_SYSCFG_EINT_LINE2               (uint32_t)(0x0F00U << 16 | 0)  /*!< EINT_POSITION_8  | EINTCFG[0] */
-#define DDL_SYSCFG_EINT_LINE3               (uint32_t)(0xF000U << 16 | 0)  /*!< EINT_POSITION_12 | EINTCFG[0] */
-#define DDL_SYSCFG_EINT_LINE4               (uint32_t)(0x000FU << 16 | 1)  /*!< EINT_POSITION_0  | EINTCFG[1] */
-#define DDL_SYSCFG_EINT_LINE5               (uint32_t)(0x00F0U << 16 | 1)  /*!< EINT_POSITION_4  | EINTCFG[1] */
-#define DDL_SYSCFG_EINT_LINE6               (uint32_t)(0x0F00U << 16 | 1)  /*!< EINT_POSITION_8  | EINTCFG[1] */
-#define DDL_SYSCFG_EINT_LINE7               (uint32_t)(0xF000U << 16 | 1)  /*!< EINT_POSITION_12 | EINTCFG[1] */
-#define DDL_SYSCFG_EINT_LINE8               (uint32_t)(0x000FU << 16 | 2)  /*!< EINT_POSITION_0  | EINTCFG[2] */
-#define DDL_SYSCFG_EINT_LINE9               (uint32_t)(0x00F0U << 16 | 2)  /*!< EINT_POSITION_4  | EINTCFG[2] */
-#define DDL_SYSCFG_EINT_LINE10              (uint32_t)(0x0F00U << 16 | 2)  /*!< EINT_POSITION_8  | EINTCFG[2] */
-#define DDL_SYSCFG_EINT_LINE11              (uint32_t)(0xF000U << 16 | 2)  /*!< EINT_POSITION_12 | EINTCFG[2] */
-#define DDL_SYSCFG_EINT_LINE12              (uint32_t)(0x000FU << 16 | 3)  /*!< EINT_POSITION_0  | EINTCFG[3] */
-#define DDL_SYSCFG_EINT_LINE13              (uint32_t)(0x00F0U << 16 | 3)  /*!< EINT_POSITION_4  | EINTCFG[3] */
-#define DDL_SYSCFG_EINT_LINE14              (uint32_t)(0x0F00U << 16 | 3)  /*!< EINT_POSITION_8  | EINTCFG[3] */
-#define DDL_SYSCFG_EINT_LINE15              (uint32_t)(0xF000U << 16 | 3)  /*!< EINT_POSITION_12 | EINTCFG[3] */
+#define DDL_SYSCFG_EINT_LINE0               (uint32_t)(0x0003U << 16 | 0)  /*!< EINT_POSITION_0  | EINTCFG[0] */
+#define DDL_SYSCFG_EINT_LINE1               (uint32_t)(0x0030U << 16 | 0)  /*!< EINT_POSITION_4  | EINTCFG[0] */
+#define DDL_SYSCFG_EINT_LINE2               (uint32_t)(0x0300U << 16 | 0)  /*!< EINT_POSITION_8  | EINTCFG[0] */
+#define DDL_SYSCFG_EINT_LINE3               (uint32_t)(0x3000U << 16 | 0)  /*!< EINT_POSITION_12 | EINTCFG[0] */
+#define DDL_SYSCFG_EINT_LINE4               (uint32_t)(0x0003U << 16 | 1)  /*!< EINT_POSITION_0  | EINTCFG[1] */
+#define DDL_SYSCFG_EINT_LINE5               (uint32_t)(0x0030U << 16 | 1)  /*!< EINT_POSITION_4  | EINTCFG[1] */
+#define DDL_SYSCFG_EINT_LINE6               (uint32_t)(0x0300U << 16 | 1)  /*!< EINT_POSITION_8  | EINTCFG[1] */
+#define DDL_SYSCFG_EINT_LINE7               (uint32_t)(0x3000U << 16 | 1)  /*!< EINT_POSITION_12 | EINTCFG[1] */
+#define DDL_SYSCFG_EINT_LINE8               (uint32_t)(0x0003U << 16 | 2)  /*!< EINT_POSITION_0  | EINTCFG[2] */
+#define DDL_SYSCFG_EINT_LINE9               (uint32_t)(0x0030U << 16 | 2)  /*!< EINT_POSITION_4  | EINTCFG[2] */
+#define DDL_SYSCFG_EINT_LINE10              (uint32_t)(0x0300U << 16 | 2)  /*!< EINT_POSITION_8  | EINTCFG[2] */
+#define DDL_SYSCFG_EINT_LINE11              (uint32_t)(0x3000U << 16 | 2)  /*!< EINT_POSITION_12 | EINTCFG[2] */
+#define DDL_SYSCFG_EINT_LINE12              (uint32_t)(0x0003U << 16 | 3)  /*!< EINT_POSITION_0  | EINTCFG[3] */
+#define DDL_SYSCFG_EINT_LINE13              (uint32_t)(0x0030U << 16 | 3)  /*!< EINT_POSITION_4  | EINTCFG[3] */
+#define DDL_SYSCFG_EINT_LINE14              (uint32_t)(0x0300U << 16 | 3)  /*!< EINT_POSITION_8  | EINTCFG[3] */
+#define DDL_SYSCFG_EINT_LINE15              (uint32_t)(0x3000U << 16 | 3)  /*!< EINT_POSITION_12 | EINTCFG[3] */
 /**
   * @}
   */
@@ -328,6 +310,15 @@ __STATIC_INLINE void DDL_SYSCFG_DisableCompensationCell(void)
 }
 
 /**
+  * @brief  Check if I/O compensation cell is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_SYSCFG_IsEnabledCompensationCell(void)
+{
+  return (READ_BIT(SYSCFG->CCCTRL, SYSCFG_CCCTRL_CCPD) == (SYSCFG_CCCTRL_CCPD));
+}
+
+/**
   * @brief  Get Compensation Cell ready Flag
   * @retval State of bit (1 or 0).
   */
@@ -343,9 +334,6 @@ __STATIC_INLINE uint32_t DDL_SYSCFG_IsActiveFlag_CMPCR(void)
   *         @arg @ref DDL_SYSCFG_EINT_PORTB
   *         @arg @ref DDL_SYSCFG_EINT_PORTC
   *         @arg @ref DDL_SYSCFG_EINT_PORTD
-  *         @arg @ref DDL_SYSCFG_EINT_PORTH
-  *
-  *         (*) value not defined in all devices
   * @param  Line This parameter can be one of the following values:
   *         @arg @ref DDL_SYSCFG_EINT_LINE0
   *         @arg @ref DDL_SYSCFG_EINT_LINE1
@@ -367,7 +355,8 @@ __STATIC_INLINE uint32_t DDL_SYSCFG_IsActiveFlag_CMPCR(void)
   */
 __STATIC_INLINE void DDL_SYSCFG_SetEINTSource(uint32_t Port, uint32_t Line)
 {
-  MODIFY_REG(SYSCFG->EINTCFG[Line & 0xFF], (Line >> 16), Port << POSITION_VAL((Line >> 16)));
+  uint32_t mask = (Line >> 16);
+  MODIFY_REG(SYSCFG->EINTCFG[Line & 0xFF], mask, (Port & 0x3UL) << POSITION_VAL(mask));
 }
 
 /**
@@ -394,8 +383,6 @@ __STATIC_INLINE void DDL_SYSCFG_SetEINTSource(uint32_t Port, uint32_t Line)
   *         @arg @ref DDL_SYSCFG_EINT_PORTB
   *         @arg @ref DDL_SYSCFG_EINT_PORTC
   *         @arg @ref DDL_SYSCFG_EINT_PORTD
-  *         @arg @ref DDL_SYSCFG_EINT_PORTH
-  *         (*) value not defined in all devices
   */
 __STATIC_INLINE uint32_t DDL_SYSCFG_GetEINTSource(uint32_t Line)
 {
@@ -596,6 +583,15 @@ __STATIC_INLINE void DDL_DBGMCU_DisableDBGSleepMode(void)
 }
 
 /**
+  * @brief  Check if Debug Module during SLEEP mode is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_DBGMCU_IsEnabledDBGSleepMode(void)
+{
+  return (READ_BIT(DBGMCU->CFG, DBGMCU_CFG_SLEEP_CLK_STS) == (DBGMCU_CFG_SLEEP_CLK_STS));
+}
+
+/**
   * @brief  Enable the Debug Module during STOP mode
   * @retval None
   */
@@ -614,6 +610,15 @@ __STATIC_INLINE void DDL_DBGMCU_DisableDBGStopMode(void)
 }
 
 /**
+  * @brief  Check if Debug Module during STOP mode is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_DBGMCU_IsEnabledDBGStopMode(void)
+{
+  return (READ_BIT(DBGMCU->CFG, DBGMCU_CFG_STOP_CLK_STS) == (DBGMCU_CFG_STOP_CLK_STS));
+}
+
+/**
   * @brief  Enable the Debug Module during STANDBY mode
   * @retval None
   */
@@ -629,6 +634,15 @@ __STATIC_INLINE void DDL_DBGMCU_EnableDBGStandbyMode(void)
 __STATIC_INLINE void DDL_DBGMCU_DisableDBGStandbyMode(void)
 {
   CLEAR_BIT(DBGMCU->CFG, DBGMCU_CFG_STANDBY_CLK_STS);
+}
+
+/**
+  * @brief  Check if Debug Module during STANDBY mode is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_DBGMCU_IsEnabledDBGStandbyMode(void)
+{
+  return (READ_BIT(DBGMCU->CFG, DBGMCU_CFG_STANDBY_CLK_STS) == (DBGMCU_CFG_STANDBY_CLK_STS));
 }
 
 /**
@@ -709,6 +723,30 @@ __STATIC_INLINE void DDL_DBGMCU_APB1_GRP1_UnFreezePeriph(uint32_t Periphs)
 }
 
 /**
+  * @brief  Check if APB1 peripherals (group1) are frozen
+  * @param  Periphs This parameter can be a combination of the following values:
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_TMR2_STOP
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_TMR3_STOP
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_TMR4_STOP
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_TMR5_STOP
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_TMR6_STOP
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_TMR7_STOP
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_RTC_STOP
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_WWDT_STOP
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_IWDT_STOP
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_I2C1_STOP
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_I2C2_STOP
+  *         @arg @ref DDL_DBGMCU_APB1_GRP1_FDCAN_STOP
+  *
+  *         (*) value not defined in all devices.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_DBGMCU_APB1_GRP1_IsFrozenPeriph(uint32_t Periphs)
+{
+  return (READ_BIT(DBGMCU->APB1F, Periphs) == Periphs);
+}
+
+/**
   * @brief  Freeze APB2 peripherals
   * @param  Periphs This parameter can be a combination of the following values:
   *         @arg @ref DDL_DBGMCU_APB2_GRP1_TMR1_STOP
@@ -735,6 +773,21 @@ __STATIC_INLINE void DDL_DBGMCU_APB2_GRP1_UnFreezePeriph(uint32_t Periphs)
 {
   CLEAR_BIT(DBGMCU->APB2F, Periphs);
 }
+
+/**
+  * @brief  Check if APB2 peripherals are frozen
+  * @param  Periphs This parameter can be a combination of the following values:
+  *         @arg @ref DDL_DBGMCU_APB2_GRP1_TMR1_STOP
+  *         @arg @ref DDL_DBGMCU_APB2_GRP1_TMR8_STOP
+  *
+  *         (*) value not defined in all devices.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_DBGMCU_APB2_GRP1_IsFrozenPeriph(uint32_t Periphs)
+{
+  return (READ_BIT(DBGMCU->APB2F, Periphs) == Periphs);
+}
+
 /**
   * @}
   */

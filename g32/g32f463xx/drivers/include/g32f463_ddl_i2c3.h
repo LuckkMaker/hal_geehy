@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_i2c3.h
   * @brief   Header file of I2C3 DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -557,6 +557,16 @@ __STATIC_INLINE void DDL_I2C3_Master_DisableSoftwareReset(I2C3_TypeDef *I2C3x)
 }
 
 /**
+  * @brief  Check if I2C3 master software reset is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Master_IsEnabledSoftwareReset(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->MCR, I2C3_MCR_RST) == (I2C3_MCR_RST)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable I2C3 master peripheral in debug mode.
   * @param  I2C3x I2C3 Instance.
   * @retval None
@@ -574,6 +584,36 @@ __STATIC_INLINE void DDL_I2C3_Master_EnableDebug(I2C3_TypeDef *I2C3x)
 __STATIC_INLINE void DDL_I2C3_Master_DisableDebug(I2C3_TypeDef *I2C3x)
 {
   CLEAR_BIT(I2C3x->MCR, I2C3_MCR_DBGEN);
+}
+
+/**
+  * @brief  Check if I2C3 master debug mode is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Master_IsEnabledDebug(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->MCR, I2C3_MCR_DBGEN) == (I2C3_MCR_DBGEN)) ? 1UL : 0UL);
+}
+
+/**
+  * @brief  Reset I2C3 master transmit FIFO (write-1 pulse).
+  * @param  I2C3x I2C3 Instance.
+  * @retval None
+  */
+__STATIC_INLINE void DDL_I2C3_Master_ResetTxFIFO(I2C3_TypeDef *I2C3x)
+{
+  SET_BIT(I2C3x->MCR, I2C3_MCR_RTF);
+}
+
+/**
+  * @brief  Reset I2C3 master receive FIFO (write-1 pulse).
+  * @param  I2C3x I2C3 Instance.
+  * @retval None
+  */
+__STATIC_INLINE void DDL_I2C3_Master_ResetRxFIFO(I2C3_TypeDef *I2C3x)
+{
+  SET_BIT(I2C3x->MCR, I2C3_MCR_RRF);
 }
 
 /**
@@ -597,6 +637,16 @@ __STATIC_INLINE void DDL_I2C3_Master_DisableCircularFIFO(I2C3_TypeDef *I2C3x)
 }
 
 /**
+  * @brief  Check if I2C3 master circular FIFO is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Master_IsEnabledCircularFIFO(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->MCFGR0, I2C3_MCFGR0_CIRFIFO) == (I2C3_MCFGR0_CIRFIFO)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable I2C3 master only receive match data.
   * @param  I2C3x I2C3 Instance.
   * @retval None
@@ -614,6 +664,16 @@ __STATIC_INLINE void DDL_I2C3_Master_EnableReceiveMatchDataOnly(I2C3_TypeDef *I2
 __STATIC_INLINE void DDL_I2C3_Master_DisableReceiveMatchDataOnly(I2C3_TypeDef *I2C3x)
 {
   CLEAR_BIT(I2C3x->MCFGR0, I2C3_MCFGR0_RDMO);
+}
+
+/**
+  * @brief  Check if I2C3 master receive-match-data-only is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Master_IsEnabledReceiveMatchDataOnly(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->MCFGR0, I2C3_MCFGR0_RDMO) == (I2C3_MCFGR0_RDMO)) ? 1UL : 0UL);
 }
 
 /**
@@ -657,6 +717,16 @@ __STATIC_INLINE void DDL_I2C3_Master_EnableAutoEndMode(I2C3_TypeDef *I2C3x)
 __STATIC_INLINE void DDL_I2C3_Master_DisableAutoEndMode(I2C3_TypeDef *I2C3x)
 {
   CLEAR_BIT(I2C3x->MCFGR1, I2C3_MCFGR1_AUTOSTOP);
+}
+
+/**
+  * @brief  Check if I2C3 master automatic STOP generation is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Master_IsEnabledAutoEndMode(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->MCFGR1, I2C3_MCFGR1_AUTOSTOP) == (I2C3_MCFGR1_AUTOSTOP)) ? 1UL : 0UL);
 }
 
 /**
@@ -1845,6 +1915,16 @@ __STATIC_INLINE void DDL_I2C3_Slave_DisableSoftwareReset(I2C3_TypeDef *I2C3x)
 }
 
 /**
+  * @brief  Check if I2C3 slave software reset is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Slave_IsEnabledSoftwareReset(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->SCR, I2C3_SCR_RST) == (I2C3_SCR_RST)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable I2C3 slave filter.
   * @param  I2C3x I2C3 Instance.
   * @retval None
@@ -1862,6 +1942,36 @@ __STATIC_INLINE void DDL_I2C3_Slave_EnableFilter(I2C3_TypeDef *I2C3x)
 __STATIC_INLINE void DDL_I2C3_Slave_DisableFilter(I2C3_TypeDef *I2C3x)
 {
   CLEAR_BIT(I2C3x->SCR, I2C3_SCR_FILTEN);
+}
+
+/**
+  * @brief  Check if I2C3 slave filter is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Slave_IsEnabledFilter(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->SCR, I2C3_SCR_FILTEN) == (I2C3_SCR_FILTEN)) ? 1UL : 0UL);
+}
+
+/**
+  * @brief  Reset I2C3 slave transmit data register (write-1 pulse).
+  * @param  I2C3x I2C3 Instance.
+  * @retval None
+  */
+__STATIC_INLINE void DDL_I2C3_Slave_ResetTxFIFO(I2C3_TypeDef *I2C3x)
+{
+  SET_BIT(I2C3x->SCR, I2C3_SCR_RTF);
+}
+
+/**
+  * @brief  Reset I2C3 slave receive data register (write-1 pulse).
+  * @param  I2C3x I2C3 Instance.
+  * @retval None
+  */
+__STATIC_INLINE void DDL_I2C3_Slave_ResetRxFIFO(I2C3_TypeDef *I2C3x)
+{
+  SET_BIT(I2C3x->SCR, I2C3_SCR_RRF);
 }
 
 /**
@@ -1885,6 +1995,16 @@ __STATIC_INLINE void DDL_I2C3_Slave_DisableAddressStall(I2C3_TypeDef *I2C3x)
 }
 
 /**
+  * @brief  Check if I2C3 slave address SCL stall is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Slave_IsEnabledAddressStall(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_ADRSTALL) == (I2C3_SCFGR1_ADRSTALL)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable I2C3 slave the SCL to stretch when receive data.
   * @param  I2C3x I2C3 Instance.
   * @retval None
@@ -1902,6 +2022,16 @@ __STATIC_INLINE void DDL_I2C3_Slave_EnableRxStall(I2C3_TypeDef *I2C3x)
 __STATIC_INLINE void DDL_I2C3_Slave_DisableRxStall(I2C3_TypeDef *I2C3x)
 {
   CLEAR_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_RXSTALL);
+}
+
+/**
+  * @brief  Check if I2C3 slave RX SCL stall is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Slave_IsEnabledRxStall(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_RXSTALL) == (I2C3_SCFGR1_RXSTALL)) ? 1UL : 0UL);
 }
 
 /**
@@ -1925,6 +2055,16 @@ __STATIC_INLINE void DDL_I2C3_Slave_DisableTxStall(I2C3_TypeDef *I2C3x)
 }
 
 /**
+  * @brief  Check if I2C3 slave TX data SCL stall is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Slave_IsEnabledTxStall(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_TXDSTALL) == (I2C3_SCFGR1_TXDSTALL)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable I2C3 slave the SCL to stretch before transmit ACK.
   * @param  I2C3x I2C3 Instance.
   * @retval None
@@ -1942,6 +2082,16 @@ __STATIC_INLINE void DDL_I2C3_Slave_EnableACKStall(I2C3_TypeDef *I2C3x)
 __STATIC_INLINE void DDL_I2C3_Slave_DisableACKStall(I2C3_TypeDef *I2C3x)
 {
   CLEAR_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_ACKSTALL);
+}
+
+/**
+  * @brief  Check if I2C3 slave ACK SCL stall is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Slave_IsEnabledACKStall(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_ACKSTALL) == (I2C3_SCFGR1_ACKSTALL)) ? 1UL : 0UL);
 }
 
 /**
@@ -1965,6 +2115,16 @@ __STATIC_INLINE void DDL_I2C3_Slave_DisableGeneralCall(I2C3_TypeDef *I2C3x)
 }
 
 /**
+  * @brief  Check if I2C3 slave general call is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Slave_IsEnabledGeneralCall(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_GCEN) == (I2C3_SCFGR1_GCEN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable I2C3 slave SMBus alarm.
   * @param  I2C3x I2C3 Instance.
   * @retval None
@@ -1982,6 +2142,16 @@ __STATIC_INLINE void DDL_I2C3_Slave_EnableSMBusAlarm(I2C3_TypeDef *I2C3x)
 __STATIC_INLINE void DDL_I2C3_Slave_DisableSMBusAlarm(I2C3_TypeDef *I2C3x)
 {
   CLEAR_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_SAEN);
+}
+
+/**
+  * @brief  Check if I2C3 slave SMBus alarm is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Slave_IsEnabledSMBusAlarm(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_SAEN) == (I2C3_SCFGR1_SAEN)) ? 1UL : 0UL);
 }
 
 /**
@@ -2055,6 +2225,16 @@ __STATIC_INLINE void DDL_I2C3_Slave_DisableIgnoreNACK(I2C3_TypeDef *I2C3x)
 }
 
 /**
+  * @brief  Check if I2C3 slave ignore NACK is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Slave_IsEnabledIgnoreNACK(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_IGNACK) == (I2C3_SCFGR1_IGNACK)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable I2C3 slave high speed mode.
   * @param  I2C3x I2C3 Instance.
   * @retval None
@@ -2072,6 +2252,16 @@ __STATIC_INLINE void DDL_I2C3_Slave_EnableHighSpeedMode(I2C3_TypeDef *I2C3x)
 __STATIC_INLINE void DDL_I2C3_Slave_DisableHighSpeedMode(I2C3_TypeDef *I2C3x)
 {
   CLEAR_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_HSMEN);
+}
+
+/**
+  * @brief  Check if I2C3 slave high speed mode is enabled.
+  * @param  I2C3x I2C3 Instance.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Slave_IsEnabledHighSpeedMode(I2C3_TypeDef *I2C3x)
+{
+  return ((READ_BIT(I2C3x->SCFGR1, I2C3_SCFGR1_HSMEN) == (I2C3_SCFGR1_HSMEN)) ? 1UL : 0UL);
 }
 
 /**
@@ -2277,6 +2467,18 @@ __STATIC_INLINE uint32_t DDL_I2C3_Slave_IsValid_RxAddr(I2C3_TypeDef *I2C3x)
 __STATIC_INLINE void DDL_I2C3_Slave_SetTxACKMode(I2C3_TypeDef *I2C3x, uint32_t ACK)
 {
   MODIFY_REG(I2C3x->STAR, I2C3_STAR_TXNACK, (ACK << I2C3_STAR_TXNACK_Pos));
+}
+
+/**
+  * @brief  Get I2C3 slave transmit ACK mode.
+  * @param  I2C3x I2C3 Instance.
+  * @retval This value can be one of following value:
+  *         @arg @def DDL_I2C3_ACK
+  *         @arg @def DDL_I2C3_NACK
+  */
+__STATIC_INLINE uint32_t DDL_I2C3_Slave_GetTxACKMode(I2C3_TypeDef *I2C3x)
+{
+  return (uint32_t)(READ_BIT(I2C3x->STAR, I2C3_STAR_TXNACK));
 }
 
 /**

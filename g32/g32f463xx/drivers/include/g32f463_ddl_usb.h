@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_usb.h
   * @brief   Header file of USB Low Layer DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -531,6 +531,132 @@ __STATIC_INLINE void DDL_USB_PHY_ReleaseReset(USB_OTG_TypeDef *USBx)
 }
 
 /**
+  * @brief  Check if USB PHY reset is asserted
+  * @param  USBx USB Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_USB_PHY_IsEnabledReset(USB_OTG_TypeDef *USBx)
+{
+  return ((READ_BIT(USBx->USBPHY_RESET, OTG_PHY_RESET_USB_PHY_RESET) == (OTG_PHY_RESET_USB_PHY_RESET)) ? 1UL : 0UL);
+}
+
+/**
+  * @brief  Check if USB Controller NRSTO is active (active-low)
+  * @param  USBx USB Instance
+  * @retval State of flag (1 when NRSTO is low / active, else 0).
+  */
+__STATIC_INLINE uint32_t DDL_USB_PHY_IsActiveFlag_NRSTO(USB_OTG_TypeDef *USBx)
+{
+  return ((READ_BIT(USBx->USB_NRSTO, OTG_PHY_NRSTO_NRSTO) == 0U) ? 1UL : 0UL);
+}
+
+/**
+  * @brief  Enable USB PHY internal PLL1
+  * @param  USBx USB Instance
+  * @retval None
+  */
+__STATIC_INLINE void DDL_USB_PHY_EnablePLL(USB_OTG_TypeDef *USBx)
+{
+  SET_BIT(USBx->PLL_EN, OTG_PHY_PLL1_EN_PLL1_EN);
+}
+
+/**
+  * @brief  Disable USB PHY internal PLL1
+  * @param  USBx USB Instance
+  * @retval None
+  */
+__STATIC_INLINE void DDL_USB_PHY_DisablePLL(USB_OTG_TypeDef *USBx)
+{
+  CLEAR_BIT(USBx->PLL_EN, OTG_PHY_PLL1_EN_PLL1_EN);
+}
+
+/**
+  * @brief  Check if USB PHY internal PLL1 is enabled
+  * @param  USBx USB Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_USB_PHY_IsEnabledPLL(USB_OTG_TypeDef *USBx)
+{
+  return ((READ_BIT(USBx->PLL_EN, OTG_PHY_PLL1_EN_PLL1_EN) == (OTG_PHY_PLL1_EN_PLL1_EN)) ? 1UL : 0UL);
+}
+
+/**
+  * @brief  Enable USB PHY Tx bit stuffing
+  * @param  USBx USB Instance
+  * @retval None
+  */
+__STATIC_INLINE void DDL_USB_PHY_EnableTxBitStuff(USB_OTG_TypeDef *USBx)
+{
+  SET_BIT(USBx->TXBITSTUFF_ENABLE, OTG_PHY_TXBITSTUFF_ENABLE_TXBITSTUFF_ENABLE);
+}
+
+/**
+  * @brief  Disable USB PHY Tx bit stuffing
+  * @param  USBx USB Instance
+  * @retval None
+  */
+__STATIC_INLINE void DDL_USB_PHY_DisableTxBitStuff(USB_OTG_TypeDef *USBx)
+{
+  CLEAR_BIT(USBx->TXBITSTUFF_ENABLE, OTG_PHY_TXBITSTUFF_ENABLE_TXBITSTUFF_ENABLE);
+}
+
+/**
+  * @brief  Check if USB PHY Tx bit stuffing is enabled
+  * @param  USBx USB Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_USB_PHY_IsEnabledTxBitStuff(USB_OTG_TypeDef *USBx)
+{
+  return ((READ_BIT(USBx->TXBITSTUFF_ENABLE, OTG_PHY_TXBITSTUFF_ENABLE_TXBITSTUFF_ENABLE) == (OTG_PHY_TXBITSTUFF_ENABLE_TXBITSTUFF_ENABLE)) ? 1UL : 0UL);
+}
+
+/**
+  * @brief  Set USB PHY reference clock mode
+  * @param  USBx USB Instance
+  * @param  Mode This parameter can be one of the following values:
+  *         @arg 0U: 25 MHz reference clock
+  *         @arg @ref OTG_PHY_REFCLK_MODE_REFCLK_MODE: 12 MHz reference clock
+  * @retval None
+  */
+__STATIC_INLINE void DDL_USB_PHY_SetRefClkMode(USB_OTG_TypeDef *USBx, uint32_t Mode)
+{
+  MODIFY_REG(USBx->REFCLK_MODE, OTG_PHY_REFCLK_MODE_REFCLK_MODE, Mode);
+}
+
+/**
+  * @brief  Get USB PHY reference clock mode
+  * @param  USBx USB Instance
+  * @retval 0U for 25 MHz, OTG_PHY_REFCLK_MODE_REFCLK_MODE for 12 MHz
+  */
+__STATIC_INLINE uint32_t DDL_USB_PHY_GetRefClkMode(USB_OTG_TypeDef *USBx)
+{
+  return (uint32_t)(READ_BIT(USBx->REFCLK_MODE, OTG_PHY_REFCLK_MODE_REFCLK_MODE));
+}
+
+/**
+  * @brief  Set USB PHY DP/DM polarity
+  * @param  USBx USB Instance
+  * @param  Polarity This parameter can be one of the following values:
+  *         @arg 0U: default DP/DM polarity
+  *         @arg @ref OTG_PHY_POLARITY_POLARITY: swapped DP/DM polarity
+  * @retval None
+  */
+__STATIC_INLINE void DDL_USB_PHY_SetPolarity(USB_OTG_TypeDef *USBx, uint32_t Polarity)
+{
+  MODIFY_REG(USBx->POLARITY, OTG_PHY_POLARITY_POLARITY, Polarity);
+}
+
+/**
+  * @brief  Get USB PHY DP/DM polarity
+  * @param  USBx USB Instance
+  * @retval Polarity bit value
+  */
+__STATIC_INLINE uint32_t DDL_USB_PHY_GetPolarity(USB_OTG_TypeDef *USBx)
+{
+  return (uint32_t)(READ_BIT(USBx->POLARITY, OTG_PHY_POLARITY_POLARITY));
+}
+
+/**
   * @brief  Enable USB PHY bypass.
   * @param  USBx USB Instance
   * @retval None
@@ -548,6 +674,16 @@ __STATIC_INLINE void DDL_USB_PHY_EnableBypass(USB_OTG_TypeDef *USBx)
 __STATIC_INLINE void DDL_USB_PHY_DisableBypass(USB_OTG_TypeDef *USBx)
 {
   CLEAR_BIT(USBx->OTG_SUSPENDM, OTG_PHY_OTG_SUSPENDM_USBPHY_BYPASS_EN);
+}
+
+/**
+  * @brief  Check if USB PHY bypass is enabled
+  * @param  USBx USB Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_USB_PHY_IsEnabledBypass(USB_OTG_TypeDef *USBx)
+{
+  return ((READ_BIT(USBx->OTG_SUSPENDM, OTG_PHY_OTG_SUSPENDM_USBPHY_BYPASS_EN) == (OTG_PHY_OTG_SUSPENDM_USBPHY_BYPASS_EN)) ? 1UL : 0UL);
 }
 
 /**
@@ -571,6 +707,16 @@ __STATIC_INLINE void DDL_USB_PHY_DisableVbusDetect(USB_OTG_TypeDef *USBx)
 }
 
 /**
+  * @brief  Check if USB PHY VBUS detection is enabled
+  * @param  USBx USB Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_USB_PHY_IsEnabledVbusDetect(USB_OTG_TypeDef *USBx)
+{
+  return ((READ_BIT(USBx->OTG_SUSPENDM, OTG_PHY_OTG_SUSPENDM_VBUS_CHG_SEL) == (OTG_PHY_OTG_SUSPENDM_VBUS_CHG_SEL)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Enable USB PHY OTG function.
   * @param  USBx USB Instance
   * @retval None
@@ -588,6 +734,16 @@ __STATIC_INLINE void DDL_USB_PHY_EnableOTGFunction(USB_OTG_TypeDef *USBx)
 __STATIC_INLINE void DDL_USB_PHY_DisableOTGFunction(USB_OTG_TypeDef *USBx)
 {
   CLEAR_BIT(USBx->OTG_SUSPENDM, OTG_PHY_OTG_SUSPENDM_OTG_SUSPENDM);
+}
+
+/**
+  * @brief  Check if USB PHY OTG function is enabled
+  * @param  USBx USB Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_USB_PHY_IsEnabledOTGFunction(USB_OTG_TypeDef *USBx)
+{
+  return ((READ_BIT(USBx->OTG_SUSPENDM, OTG_PHY_OTG_SUSPENDM_OTG_SUSPENDM) == (OTG_PHY_OTG_SUSPENDM_OTG_SUSPENDM)) ? 1UL : 0UL);
 }
 
 /**
@@ -662,6 +818,16 @@ __STATIC_INLINE void DDL_USB_Connect(USB_OTG_TypeDef *USBx)
 __STATIC_INLINE void DDL_USB_Disconnect(USB_OTG_TypeDef *USBx)
 {
   CLEAR_BIT(USBx->POWER, OTG_HS_POWER_SOFTCONNECT);
+}
+
+/**
+  * @brief  Check if SoftConnect is enabled
+  * @param  USBx USB Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_USB_IsEnabledSoftConnect(USB_OTG_TypeDef *USBx)
+{
+  return ((READ_BIT(USBx->POWER, OTG_HS_POWER_SOFTCONNECT) == (OTG_HS_POWER_SOFTCONNECT)) ? 1UL : 0UL);
 }
 
 /**

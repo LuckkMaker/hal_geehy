@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_fdcan.h
   * @brief   Header file of FDCAN DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -662,7 +662,7 @@ typedef struct
 /** @defgroup FDCAN_DDL_EC_FRAME_TYPE  FRAME_TYPE
   * @{
   */
-#define DDL_FDCAN_FRAME_DATA           (0x00000000U)
+#define DDL_FDCAN_FRAME_DATA             (0x00000000U)
 #define DDL_FDCAN_FRAME_REMOTE           (0x20000000U)
 /**
   * @}
@@ -1515,6 +1515,17 @@ __STATIC_INLINE uint32_t DDL_FDCAN_GetTDCValue(FDCAN_TypeDef *FDCANx)
 }
 
 /**
+  * @brief  Set Transmitter Delay Compensation SSP Offset.
+  * @param  FDCANx FDCAN instance
+  * @param  Offset between Min_Data=0 and Max_Data=127
+  * @retval None.
+  */
+__STATIC_INLINE void DDL_FDCAN_SetTDCSSPOffset(FDCAN_TypeDef *FDCANx, uint32_t Offset)
+{
+  MODIFY_REG(FDCANx->TDCR, FDCAN_TDCR_TDCO, (Offset << FDCAN_TDCR_TDCO_Pos));
+}
+
+/**
   * @brief  Get Transmitter Delay Compensation SSP Offset.
   * @param  FDCANx FDCAN instance
   * @retval Value (between Min_Data=0 and Max_Data=127)
@@ -1522,6 +1533,17 @@ __STATIC_INLINE uint32_t DDL_FDCAN_GetTDCValue(FDCAN_TypeDef *FDCANx)
 __STATIC_INLINE uint32_t DDL_FDCAN_GetTDCSSPOffset(FDCAN_TypeDef *FDCANx)
 {
   return (uint32_t)(READ_BIT(FDCANx->TDCR, FDCAN_TDCR_TDCO) >> FDCAN_TDCR_TDCO_Pos);
+}
+
+/**
+  * @brief  Set Transmitter Delay Compensation Filter Window Length.
+  * @param  FDCANx FDCAN instance
+  * @param  Length between Min_Data=0 and Max_Data=127
+  * @retval None.
+  */
+__STATIC_INLINE void DDL_FDCAN_SetTDCFilterWindowLength(FDCAN_TypeDef *FDCANx, uint32_t Length)
+{
+  MODIFY_REG(FDCANx->TDCR, FDCAN_TDCR_TDCF, Length);
 }
 
 /**
@@ -1835,6 +1857,36 @@ __STATIC_INLINE void DDL_FDCAN_GlobalFilterConfig(FDCAN_TypeDef *FDCANx, uint32_
 {
   MODIFY_REG(FDCANx->GFC, (FDCAN_GFC_RRFE | FDCAN_GFC_RRFS | FDCAN_GFC_ANFE | FDCAN_GFC_ANFS),
              (NoMatchStd | NoMatchExt | RemoteStd | RemoteExt));
+}
+
+/**
+  * @brief  Get FDCAN filter configuration.
+  * @param  FDCANx FDCAN instance
+  * @param  NoMatchStd This parameter can be one of the following values:
+  *         @arg @ref DDL_FDCAN_NOMATCH_STD_RXFIFO0
+  *         @arg @ref DDL_FDCAN_NOMATCH_STD_RXFIFO1
+  *         @arg @ref DDL_FDCAN_NOMATCH_STD_REJECT
+  * @param  NoMatchExt This parameter can be one of the following values:
+  *         @arg @ref DDL_FDCAN_NOMATCH_EXT_RXFIFO0
+  *         @arg @ref DDL_FDCAN_NOMATCH_EXT_RXFIFO1
+  *         @arg @ref DDL_FDCAN_NOMATCH_EXT_REJECT
+  * @param  RemoteStd This parameter can be one of the following values:
+  *         @arg @ref DDL_FDCAN_REMOTE_STD_FILTER
+  *         @arg @ref DDL_FDCAN_REMOTE_STD_REJECT
+  * @param  RemoteExt This parameter can be one of the following values:
+  *         @arg @ref DDL_FDCAN_REMOTE_EXT_FILTER
+  *         @arg @ref DDL_FDCAN_REMOTE_EXT_REJECT
+  * @retval None.
+  */
+__STATIC_INLINE void DDL_FDCAN_GetGlobalFilterConfig(FDCAN_TypeDef *FDCANx, uint32_t *NoMatchStd,
+                                               uint32_t *NoMatchExt, uint32_t *RemoteStd, uint32_t *RemoteExt)
+{
+  uint32_t gfc = READ_REG(FDCANx->GFC);
+
+  *NoMatchStd = (gfc & FDCAN_GFC_ANFS);
+  *NoMatchExt = (gfc & FDCAN_GFC_ANFE);
+  *RemoteStd  = (gfc & FDCAN_GFC_RRFS);
+  *RemoteExt  = (gfc & FDCAN_GFC_RRFE);
 }
 
 /**
@@ -2961,17 +3013,6 @@ __STATIC_INLINE uint32_t DDL_FDCAN_IsActiveFlag_EFF(FDCAN_TypeDef *FDCANx)
 }
 
 /**
-  * @brief  Set Tx Event FIFO Put Index.
-  * @param  FDCANx FDCAN instance
-  * @param  PutIndex between Min_Data=0 and Max_Data=31.
-  * @retval None.
-  */
-__STATIC_INLINE void DDL_FDCAN_SetTxEventFIFOPutIndex(FDCAN_TypeDef *FDCANx, uint32_t PutIndex)
-{
-  MODIFY_REG(FDCANx->TXEFS, FDCAN_TXEFS_EFPI, (PutIndex << FDCAN_TXEFS_EFPI_Pos));
-}
-
-/**
   * @brief  Get Tx Event FIFO Put Index.
   * @param  FDCANx FDCAN instance
   * @retval PutIndex (between Min_Data=0 and Max_Data=31).
@@ -2982,17 +3023,6 @@ __STATIC_INLINE uint32_t DDL_FDCAN_GetTxEventFIFOPutIndex(FDCAN_TypeDef *FDCANx)
 }
 
 /**
-  * @brief  Set Tx Event FIFO Get Index.
-  * @param  FDCANx FDCAN instance
-  * @param  GetIndex between Min_Data=0 and Max_Data=31.
-  * @retval None.
-  */
-__STATIC_INLINE void DDL_FDCAN_SetTxEventFIFOGetIndex(FDCAN_TypeDef *FDCANx, uint32_t GetIndex)
-{
-  MODIFY_REG(FDCANx->TXEFS, FDCAN_TXEFS_EFGI, (GetIndex << FDCAN_TXEFS_EFGI_Pos));
-}
-
-/**
   * @brief  Get Tx Event FIFO Get Index.
   * @param  FDCANx FDCAN instance
   * @retval GetIndex (between Min_Data=0 and Max_Data=31).
@@ -3000,17 +3030,6 @@ __STATIC_INLINE void DDL_FDCAN_SetTxEventFIFOGetIndex(FDCAN_TypeDef *FDCANx, uin
 __STATIC_INLINE uint32_t DDL_FDCAN_GetTxEventFIFOGetIndex(FDCAN_TypeDef *FDCANx)
 {
   return READ_BIT(FDCANx->TXEFS, FDCAN_TXEFS_EFGI) >> FDCAN_TXEFS_EFGI_Pos;
-}
-
-/**
-  * @brief  Set Tx Event FIFO Fill Level.
-  * @param  FDCANx FDCAN instance
-  * @param  FillLevel between Min_Data=0 and Max_Data=32.
-  * @retval None.
-  */
-__STATIC_INLINE void DDL_FDCAN_SetTxEventFIFOFillLevel(FDCAN_TypeDef *FDCANx, uint32_t FillLevel)
-{
-  MODIFY_REG(FDCANx->TXEFS, FDCAN_TXEFS_EFFL, FillLevel);
 }
 
 /**

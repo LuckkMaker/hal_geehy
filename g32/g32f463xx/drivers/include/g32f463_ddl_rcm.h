@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_rcm.h
   * @brief   Header file of RCM DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -966,6 +966,24 @@ __STATIC_INLINE void DDL_RCM_HSE_EnableCSS(void)
 }
 
 /**
+  * @brief  Disable the Clock Security System.
+  * @retval None
+  */
+__STATIC_INLINE void DDL_RCM_HSE_DisableCSS(void)
+{
+  CLEAR_BIT(RCM->CTRL, RCM_CTRL_CSSEN);
+}
+
+/**
+  * @brief  Check if Clock Security System is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RCM_HSE_IsEnabledCSS(void)
+{
+  return (READ_BIT(RCM->CTRL, RCM_CTRL_CSSEN) == (RCM_CTRL_CSSEN));
+}
+
+/**
   * @brief  Enable HSE external oscillator (HSE Bypass)
   * @retval None
   */
@@ -984,6 +1002,15 @@ __STATIC_INLINE void DDL_RCM_HSE_DisableBypass(void)
 }
 
 /**
+  * @brief  Check if HSE Bypass is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RCM_HSE_IsEnabledBypass(void)
+{
+  return (READ_BIT(RCM->CTRL, RCM_CTRL_HSEBCFG) == (RCM_CTRL_HSEBCFG));
+}
+
+/**
   * @brief  Enable HSE crystal oscillator (HSE ON)
   * @retval None
   */
@@ -999,6 +1026,15 @@ __STATIC_INLINE void DDL_RCM_HSE_Enable(void)
 __STATIC_INLINE void DDL_RCM_HSE_Disable(void)
 {
   CLEAR_BIT(RCM->CTRL, RCM_CTRL_HSEEN);
+}
+
+/**
+  * @brief  Check if HSE oscillator is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RCM_HSE_IsEnabled(void)
+{
+  return (READ_BIT(RCM->CTRL, RCM_CTRL_HSEEN) == (RCM_CTRL_HSEEN));
 }
 
 /**
@@ -1034,6 +1070,15 @@ __STATIC_INLINE void DDL_RCM_HSI_Enable(void)
 __STATIC_INLINE void DDL_RCM_HSI_Disable(void)
 {
   CLEAR_BIT(RCM->CTRL, RCM_CTRL_HSIEN);
+}
+
+/**
+  * @brief  Check if HSI oscillator is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RCM_HSI_IsEnabled(void)
+{
+  return (READ_BIT(RCM->CTRL, RCM_CTRL_HSIEN) == (RCM_CTRL_HSIEN));
 }
 
 /**
@@ -1105,6 +1150,15 @@ __STATIC_INLINE void DDL_RCM_LSE_Disable(void)
 }
 
 /**
+  * @brief  Check if LSE oscillator is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RCM_LSE_IsEnabled(void)
+{
+  return (READ_BIT(RCM->BDCTRL, RCM_BDCTRL_LSEEN) == (RCM_BDCTRL_LSEEN));
+}
+
+/**
   * @brief  Enable external clock source (LSE bypass).
   * @retval None
   */
@@ -1120,6 +1174,15 @@ __STATIC_INLINE void DDL_RCM_LSE_EnableBypass(void)
 __STATIC_INLINE void DDL_RCM_LSE_DisableBypass(void)
 {
   CLEAR_BIT(RCM->BDCTRL, RCM_BDCTRL_LSEBCFG);
+}
+
+/**
+  * @brief  Check if LSE Bypass is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RCM_LSE_IsEnabledBypass(void)
+{
+  return (READ_BIT(RCM->BDCTRL, RCM_BDCTRL_LSEBCFG) == (RCM_BDCTRL_LSEBCFG));
 }
 
 /**
@@ -1150,6 +1213,15 @@ __STATIC_INLINE void DDL_RCM_LSE_DisableDrive(void)
 }
 
 /**
+  * @brief  Check if LSE Drive Capability is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RCM_LSE_IsEnabledDrive(void)
+{
+  return (READ_BIT(RCM->BDCTRL, RCM_BDCTRL_LSEDRV) == (RCM_BDCTRL_LSEDRV));
+}
+
+/**
   * @}
   */
 
@@ -1173,6 +1245,15 @@ __STATIC_INLINE void DDL_RCM_LSI_Enable(void)
 __STATIC_INLINE void DDL_RCM_LSI_Disable(void)
 {
   CLEAR_BIT(RCM->CSTS, RCM_CSTS_LSIEN);
+}
+
+/**
+  * @brief  Check if LSI oscillator is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RCM_LSI_IsEnabled(void)
+{
+  return (READ_BIT(RCM->CSTS, RCM_CSTS_LSIEN) == (RCM_CSTS_LSIEN));
 }
 
 /**
@@ -1383,6 +1464,43 @@ __STATIC_INLINE uint32_t DDL_RCM_GetAPB3Prescaler(void)
 __STATIC_INLINE void DDL_RCM_ConfigMCO(uint32_t MCOxSource, uint32_t MCOxPrescaler)
 {
   MODIFY_REG(RCM->CFG, (MCOxSource & 0xFFFF0000U) | (MCOxPrescaler & 0xFFFF0000U),  (MCOxSource << 16U) | (MCOxPrescaler << 16U));
+}
+
+/**
+  * @brief  Get MCOx clock source
+  * @param  MCOxSource Any DDL_RCM_MCOxSOURCE_* of the target MCO channel (mask bits select channel)
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_RCM_MCO1SOURCE_HSI
+  *         @arg @ref DDL_RCM_MCO1SOURCE_LSE
+  *         @arg @ref DDL_RCM_MCO1SOURCE_HSE
+  *         @arg @ref DDL_RCM_MCO1SOURCE_PLLCLK
+  *         @arg @ref DDL_RCM_MCO2SOURCE_SYSCLK
+  *         @arg @ref DDL_RCM_MCO2SOURCE_HSE
+  *         @arg @ref DDL_RCM_MCO2SOURCE_PLLCLK
+  */
+__STATIC_INLINE uint32_t DDL_RCM_GetMCOSource(uint32_t MCOxSource)
+{
+  return ((uint32_t)(READ_BIT(RCM->CFG, (MCOxSource & 0xFFFF0000U)) >> 16U) | (MCOxSource & 0xFFFF0000U));
+}
+
+/**
+  * @brief  Get MCOx clock prescaler
+  * @param  MCOxPrescaler Any DDL_RCM_MCOx_DIV_* of the target MCO channel (mask bits select channel)
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_RCM_MCO1_DIV_1
+  *         @arg @ref DDL_RCM_MCO1_DIV_2
+  *         @arg @ref DDL_RCM_MCO1_DIV_3
+  *         @arg @ref DDL_RCM_MCO1_DIV_4
+  *         @arg @ref DDL_RCM_MCO1_DIV_5
+  *         @arg @ref DDL_RCM_MCO2_DIV_1
+  *         @arg @ref DDL_RCM_MCO2_DIV_2
+  *         @arg @ref DDL_RCM_MCO2_DIV_3
+  *         @arg @ref DDL_RCM_MCO2_DIV_4
+  *         @arg @ref DDL_RCM_MCO2_DIV_5
+  */
+__STATIC_INLINE uint32_t DDL_RCM_GetMCOPrescaler(uint32_t MCOxPrescaler)
+{
+  return ((uint32_t)(READ_BIT(RCM->CFG, (MCOxPrescaler & 0xFFFF0000U)) >> 16U) | (MCOxPrescaler & 0xFFFF0000U));
 }
 
 /**
@@ -1690,7 +1808,16 @@ __STATIC_INLINE void DDL_RCM_DisableLeakageDetection(void)
 }
 
 /**
-  * @brief  Check if leakage detection has been enabled or not
+  * @brief  Check if leakage detection is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RCM_IsEnabledLeakageDetection(void)
+{
+  return (READ_BIT(RCM->BDCTRL, RCM_BDCTRL_LEAKDET_EN) == (RCM_BDCTRL_LEAKDET_EN));
+}
+
+/**
+  * @brief  Check if leakage detection flag is set
   * @retval State of bit (1 or 0).
   */
 __STATIC_INLINE uint32_t DDL_RCM_IsActiveFlag_LEAKDET(void)
@@ -1842,6 +1969,15 @@ __STATIC_INLINE void DDL_RCM_PLL_Enable(void)
 __STATIC_INLINE void DDL_RCM_PLL_Disable(void)
 {
   CLEAR_BIT(RCM->CTRL, RCM_CTRL_PLL1EN);
+}
+
+/**
+  * @brief  Check if PLL is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RCM_PLL_IsEnabled(void)
+{
+  return (READ_BIT(RCM->CTRL, RCM_CTRL_PLL1EN) == (RCM_CTRL_PLL1EN));
 }
 
 /**
@@ -2128,7 +2264,7 @@ __STATIC_INLINE void DDL_RCM_PLL_ConfigDomain_48M(uint32_t Source, uint32_t PLLB
 __STATIC_INLINE void DDL_RCM_PLL_ConfigDomain_I2S(uint32_t Source, uint32_t PLLB, uint32_t PLL1A, uint32_t PLLE)
 {
   MODIFY_REG(RCM->PLL1CFG, RCM_PLL1CFG_PLL1CLKS | RCM_PLL1CFG_PLL1B | RCM_PLL1CFG_PLL1A | RCM_PLL1CFG_PLL1E,
-             Source | PLLB | PLL1A << RCM_PLL1CFG_PLL1A_Pos | PLLE << RCM_PLL1CFG_PLL1E_Pos);
+             Source | PLLB | PLL1A << RCM_PLL1CFG_PLL1A_Pos | PLLE);
 }
 
 /**
@@ -2350,6 +2486,15 @@ __STATIC_INLINE void DDL_RCM_PLL_SpreadSpectrum_Enable(void)
 __STATIC_INLINE void DDL_RCM_PLL_SpreadSpectrum_Disable(void)
 {
   CLEAR_BIT(RCM->SSCCFG, RCM_SSCCFG_SSEN);
+}
+
+/**
+  * @brief  Check if Spread Spectrum for PLL is enabled
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RCM_PLL_IsEnabledSpreadSpectrum(void)
+{
+  return (READ_BIT(RCM->SSCCFG, RCM_SSCCFG_SSEN) == (RCM_SSCCFG_SSEN));
 }
 
 /**
@@ -2703,6 +2848,7 @@ ErrorStatus DDL_RCM_DeInit(void);
   */
 void        DDL_RCM_GetSystemClocksFreq(DDL_RCM_ClocksTypeDef *RCM_Clocks);
 uint32_t    DDL_RCM_GetPLL1ClockFreq(void);
+uint32_t    DDL_RCM_GetPLL48ClockFreq(void);
 uint32_t    DDL_RCM_GetI2C3ClockFreq(void);
 uint32_t    DDL_RCM_GetI2SClockFreq(uint32_t I2SxSource);
 #if defined(USB_OTG_HS)

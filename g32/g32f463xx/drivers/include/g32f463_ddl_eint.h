@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_eint.h
   * @brief   Header file of EINT DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -799,6 +799,42 @@ __STATIC_INLINE uint32_t DDL_EINT_IsEnabledFallingTrig_0_31(uint32_t EintLine)
 __STATIC_INLINE void DDL_EINT_GenerateSWI_0_31(uint32_t EintLine)
 {
   SET_BIT(EINT->SWINTE, EintLine);
+}
+
+/**
+  * @brief  Check if software interrupt on ExtLine is active for Lines in range 0 to 31
+  * @note   SWINTE bit is set by GenerateSWI; cleared when writing 1 to corresponding IPEND bit.
+  * @param  EintLine This parameter can be a combination of the following values:
+  *         @arg @ref DDL_EINT_LINE_0
+  *         @arg @ref DDL_EINT_LINE_1
+  *         @arg @ref DDL_EINT_LINE_2
+  *         @arg @ref DDL_EINT_LINE_3
+  *         @arg @ref DDL_EINT_LINE_4
+  *         @arg @ref DDL_EINT_LINE_5
+  *         @arg @ref DDL_EINT_LINE_6
+  *         @arg @ref DDL_EINT_LINE_7
+  *         @arg @ref DDL_EINT_LINE_8
+  *         @arg @ref DDL_EINT_LINE_9
+  *         @arg @ref DDL_EINT_LINE_10
+  *         @arg @ref DDL_EINT_LINE_11
+  *         @arg @ref DDL_EINT_LINE_12
+  *         @arg @ref DDL_EINT_LINE_13
+  *         @arg @ref DDL_EINT_LINE_14
+  *         @arg @ref DDL_EINT_LINE_15
+  *         @arg @ref DDL_EINT_LINE_16
+  *         @arg @ref DDL_EINT_LINE_17
+  *         @arg @ref DDL_EINT_LINE_18
+  *         @arg @ref DDL_EINT_LINE_19
+  *         @arg @ref DDL_EINT_LINE_20
+  *         @arg @ref DDL_EINT_LINE_21
+  *         @arg @ref DDL_EINT_LINE_22
+  * @note   (*): Available in some devices
+  * @note   Please check each device line mapping for EINT Line availability
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_EINT_IsActiveSWI_0_31(uint32_t EintLine)
+{
+  return (READ_BIT(EINT->SWINTE, EintLine) == (EintLine));
 }
 
 

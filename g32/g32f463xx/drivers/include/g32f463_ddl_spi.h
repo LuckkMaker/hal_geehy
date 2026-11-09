@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_spi.h
   * @brief   Header file of SPI DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -617,6 +617,16 @@ __STATIC_INLINE uint32_t DDL_SPI_IsEnabledCRC(SPI_TypeDef *SPIx)
 __STATIC_INLINE void DDL_SPI_SetCRCNext(SPI_TypeDef *SPIx)
 {
   SET_BIT(SPIx->CTRL1, SPI_CTRL1_CRCNXT);
+}
+
+/**
+  * @brief  Check if CRCNext is set (next transfer is CRC)
+  * @param  SPIx SPI Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_SPI_IsActiveFlag_CRCNext(SPI_TypeDef *SPIx)
+{
+  return ((READ_BIT(SPIx->CTRL1, SPI_CTRL1_CRCNXT) == (SPI_CTRL1_CRCNXT)) ? 1UL : 0UL);
 }
 
 /**

@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_tmr.h
   * @brief   Header file of TMR DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -1485,6 +1485,16 @@ __STATIC_INLINE void DDL_TMR_CC_DisablePreload(TMR_TypeDef *TMRx)
 }
 
 /**
+  * @brief  Indicate whether the capture/compare control bits (CCxE, CCxNE and OCxM) preload is enabled.
+  * @param  TMRx Timer instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_TMR_CC_IsEnabledPreload(TMR_TypeDef *TMRx)
+{
+  return ((READ_BIT(TMRx->CTRL2, TMR_CTRL2_CCPEN) == (TMR_CTRL2_CCPEN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Set the updated source of the capture/compare control bits (CCxE, CCxNE and OCxM).
   * @note Macro IS_TMR_COMMUTATION_EVENT_INSTANCE(TMRx) can be used to check
   *       whether or not a timer instance is able to generate a commutation event.
@@ -1497,6 +1507,18 @@ __STATIC_INLINE void DDL_TMR_CC_DisablePreload(TMR_TypeDef *TMRx)
 __STATIC_INLINE void DDL_TMR_CC_SetUpdate(TMR_TypeDef *TMRx, uint32_t CCUpdateSource)
 {
   MODIFY_REG(TMRx->CTRL2, TMR_CTRL2_CCUSEL, CCUpdateSource);
+}
+
+/**
+  * @brief  Get the updated source of the capture/compare control bits (CCxE, CCxNE and OCxM).
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_CCUPDATESOURCE_COMG_ONLY
+  *         @arg @ref DDL_TMR_CCUPDATESOURCE_COMG_AND_TRGI
+  */
+__STATIC_INLINE uint32_t DDL_TMR_CC_GetUpdate(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->CTRL2, TMR_CTRL2_CCUSEL));
 }
 
 /**
@@ -1540,6 +1562,20 @@ __STATIC_INLINE uint32_t DDL_TMR_CC_GetDMAReqTrigger(TMR_TypeDef *TMRx)
 __STATIC_INLINE void DDL_TMR_CC_SetLockLevel(TMR_TypeDef *TMRx, uint32_t LockLevel)
 {
   MODIFY_REG(TMRx->BDT, TMR_BDT_LOCKCFG, LockLevel);
+}
+
+/**
+  * @brief  Get the lock level used to freeze the configuration of several capture/compare parameters.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_LOCKLEVEL_OFF
+  *         @arg @ref DDL_TMR_LOCKLEVEL_1
+  *         @arg @ref DDL_TMR_LOCKLEVEL_2
+  *         @arg @ref DDL_TMR_LOCKLEVEL_3
+  */
+__STATIC_INLINE uint32_t DDL_TMR_CC_GetLockLevel(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->BDT, TMR_BDT_LOCKCFG));
 }
 
 /**
@@ -1950,6 +1986,16 @@ __STATIC_INLINE uint32_t DDL_TMR_OC_IsEnabledClear(TMR_TypeDef *TMRx, uint32_t C
 __STATIC_INLINE void DDL_TMR_OC_SetDeadTime(TMR_TypeDef *TMRx, uint32_t DeadTime)
 {
   MODIFY_REG(TMRx->BDT, TMR_BDT_DTS, DeadTime);
+}
+
+/**
+  * @brief  Get the dead-time delay.
+  * @param  TMRx Timer instance
+  * @retval DeadTime between Min_Data=0 and Max_Data=255
+  */
+__STATIC_INLINE uint32_t DDL_TMR_OC_GetDeadTime(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->BDT, TMR_BDT_DTS));
 }
 
 /**
@@ -2432,6 +2478,19 @@ __STATIC_INLINE void DDL_TMR_SetClockSource(TMR_TypeDef *TMRx, uint32_t ClockSou
 }
 
 /**
+  * @brief  Get the clock source.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_CLOCKSOURCE_INTERNAL
+  *         @arg @ref DDL_TMR_CLOCKSOURCE_EXT_MODE1
+  *         @arg @ref DDL_TMR_CLOCKSOURCE_EXT_MODE2
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetClockSource(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->SMCTRL, TMR_SMCTRL_SMFSEL | TMR_SMCTRL_ECEN));
+}
+
+/**
   * @brief  Set the encoder interface mode.
   * @note Macro IS_TMR_ENCODER_INTERFACE_INSTANCE(TMRx) can be used to check
   *       whether or not a timer instance supports the encoder mode.
@@ -2445,6 +2504,19 @@ __STATIC_INLINE void DDL_TMR_SetClockSource(TMR_TypeDef *TMRx, uint32_t ClockSou
 __STATIC_INLINE void DDL_TMR_SetEncoderMode(TMR_TypeDef *TMRx, uint32_t EncoderMode)
 {
   MODIFY_REG(TMRx->SMCTRL, TMR_SMCTRL_SMFSEL, EncoderMode);
+}
+
+/**
+  * @brief  Get the encoder interface mode.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_ENCODERMODE_X2_TI1
+  *         @arg @ref DDL_TMR_ENCODERMODE_X2_TI2
+  *         @arg @ref DDL_TMR_ENCODERMODE_X4_TI12
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetEncoderMode(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->SMCTRL, TMR_SMCTRL_SMFSEL));
 }
 
 /**
@@ -2476,6 +2548,24 @@ __STATIC_INLINE void DDL_TMR_SetTriggerOutput(TMR_TypeDef *TMRx, uint32_t TimerS
 }
 
 /**
+  * @brief  Get the trigger output (TRGO) used for timer synchronization.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_TRGO_RESET
+  *         @arg @ref DDL_TMR_TRGO_ENABLE
+  *         @arg @ref DDL_TMR_TRGO_UPDATE
+  *         @arg @ref DDL_TMR_TRGO_CC1IF
+  *         @arg @ref DDL_TMR_TRGO_OC1REF
+  *         @arg @ref DDL_TMR_TRGO_OC2REF
+  *         @arg @ref DDL_TMR_TRGO_OC3REF
+  *         @arg @ref DDL_TMR_TRGO_OC4REF
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetTriggerOutput(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->CTRL2, TMR_CTRL2_MMSEL));
+}
+
+/**
   * @brief  Set the synchronization mode of a slave timer.
   * @note Macro IS_TMR_SLAVE_INSTANCE(TMRx) can be used to check whether or not
   *       a timer instance can operate as a slave timer.
@@ -2490,6 +2580,20 @@ __STATIC_INLINE void DDL_TMR_SetTriggerOutput(TMR_TypeDef *TMRx, uint32_t TimerS
 __STATIC_INLINE void DDL_TMR_SetSlaveMode(TMR_TypeDef *TMRx, uint32_t SlaveMode)
 {
   MODIFY_REG(TMRx->SMCTRL, TMR_SMCTRL_SMFSEL, SlaveMode);
+}
+
+/**
+  * @brief  Get the synchronization mode of a slave timer.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_SLAVEMODE_DISABLED
+  *         @arg @ref DDL_TMR_SLAVEMODE_RESET
+  *         @arg @ref DDL_TMR_SLAVEMODE_GATED
+  *         @arg @ref DDL_TMR_SLAVEMODE_TRIGGER
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetSlaveMode(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->SMCTRL, TMR_SMCTRL_SMFSEL));
 }
 
 /**
@@ -2511,6 +2615,24 @@ __STATIC_INLINE void DDL_TMR_SetSlaveMode(TMR_TypeDef *TMRx, uint32_t SlaveMode)
 __STATIC_INLINE void DDL_TMR_SetTriggerInput(TMR_TypeDef *TMRx, uint32_t TriggerInput)
 {
   MODIFY_REG(TMRx->SMCTRL, TMR_SMCTRL_TRGSEL, TriggerInput);
+}
+
+/**
+  * @brief  Get the trigger input used to synchronize the counter.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_TS_ITR0
+  *         @arg @ref DDL_TMR_TS_ITR1
+  *         @arg @ref DDL_TMR_TS_ITR2
+  *         @arg @ref DDL_TMR_TS_ITR3
+  *         @arg @ref DDL_TMR_TS_TI1F_ED
+  *         @arg @ref DDL_TMR_TS_TI1FP1
+  *         @arg @ref DDL_TMR_TS_TI2FP2
+  *         @arg @ref DDL_TMR_TS_ETRF
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetTriggerInput(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->SMCTRL, TMR_SMCTRL_TRGSEL));
 }
 
 /**
@@ -2588,6 +2710,58 @@ __STATIC_INLINE void DDL_TMR_ConfigETR(TMR_TypeDef *TMRx, uint32_t ETRPolarity, 
 }
 
 /**
+  * @brief  Get the external trigger (ETR) polarity.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_ETR_POLARITY_NONINVERTED
+  *         @arg @ref DDL_TMR_ETR_POLARITY_INVERTED
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetETRPolarity(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->SMCTRL, TMR_SMCTRL_ETPOL));
+}
+
+/**
+  * @brief  Get the external trigger (ETR) prescaler.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_ETR_PRESCALER_DIV1
+  *         @arg @ref DDL_TMR_ETR_PRESCALER_DIV2
+  *         @arg @ref DDL_TMR_ETR_PRESCALER_DIV4
+  *         @arg @ref DDL_TMR_ETR_PRESCALER_DIV8
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetETRPrescaler(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->SMCTRL, TMR_SMCTRL_ETPCFG));
+}
+
+/**
+  * @brief  Get the external trigger (ETR) filter.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV1
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV1_N2
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV1_N4
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV1_N8
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV2_N6
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV2_N8
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV4_N6
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV4_N8
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV8_N6
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV8_N8
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV16_N5
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV16_N6
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV16_N8
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV32_N5
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV32_N6
+  *         @arg @ref DDL_TMR_ETR_FILTER_FDIV32_N8
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetETRFilter(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->SMCTRL, TMR_SMCTRL_ETFCFG));
+}
+
+/**
   * @}
   */
 
@@ -2627,6 +2801,16 @@ __STATIC_INLINE void DDL_TMR_DisableBRK(TMR_TypeDef *TMRx)
 }
 
 /**
+  * @brief  Indicate whether the break function is enabled.
+  * @param  TMRx Timer instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_TMR_IsEnabledBRK(TMR_TypeDef *TMRx)
+{
+  return ((READ_BIT(TMRx->BDT, TMR_BDT_BRKEN) == (TMR_BDT_BRKEN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Configure the break input.
   * @note Macro IS_TMR_BREAK_INSTANCE(TMRx) can be used to check whether or not
   *       a timer instance provides a break input.
@@ -2646,6 +2830,18 @@ __STATIC_INLINE void DDL_TMR_ConfigBRK(TMR_TypeDef *TMRx, uint32_t BreakPolarity
 }
 
 /**
+  * @brief  Get the break input polarity.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_BREAK_POLARITY_LOW
+  *         @arg @ref DDL_TMR_BREAK_POLARITY_HIGH
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetBreakPolarity(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->BDT, TMR_BDT_BRKPOL));
+}
+
+/**
   * @brief  Select the outputs off state (enabled v.s. disabled) in Idle and Run modes.
   * @note Macro IS_TMR_BREAK_INSTANCE(TMRx) can be used to check whether or not
   *       a timer instance provides a break input.
@@ -2661,6 +2857,18 @@ __STATIC_INLINE void DDL_TMR_ConfigBRK(TMR_TypeDef *TMRx, uint32_t BreakPolarity
 __STATIC_INLINE void DDL_TMR_SetOffStates(TMR_TypeDef *TMRx, uint32_t OffStateIdle, uint32_t OffStateRun)
 {
   MODIFY_REG(TMRx->BDT, TMR_BDT_IMOS | TMR_BDT_RMOS, OffStateIdle | OffStateRun);
+}
+
+/**
+  * @brief  Get the outputs off state in Idle and Run modes.
+  * @param  TMRx Timer instance
+  * @retval Combination of Idle and Run off-state values:
+  *         @arg @ref DDL_TMR_OSSI_DISABLE or @ref DDL_TMR_OSSI_ENABLE
+  *         @arg @ref DDL_TMR_OSSR_DISABLE or @ref DDL_TMR_OSSR_ENABLE
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetOffStates(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->BDT, TMR_BDT_IMOS | TMR_BDT_RMOS));
 }
 
 /**
@@ -2794,6 +3002,62 @@ __STATIC_INLINE uint32_t DDL_TMR_IsEnabledAllOutputs(TMR_TypeDef *TMRx)
 __STATIC_INLINE void DDL_TMR_ConfigDMABurst(TMR_TypeDef *TMRx, uint32_t DMABurstBaseAddress, uint32_t DMABurstLength)
 {
   MODIFY_REG(TMRx->DCTRL, (TMR_DCTRL_DBLEN | TMR_DCTRL_DBADDR), (DMABurstBaseAddress | DMABurstLength));
+}
+
+/**
+  * @brief  Get the DMA burst base address.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_CTRL1
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_CTRL2
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_SMCTRL
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_DIEN
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_STS
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_CEG
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_CCM1
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_CCM2
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_CCEN
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_CNT
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_PSC
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_AUTORLD
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_REPCNT
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_CC1
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_CC2
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_CC3
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_CC4
+  *         @arg @ref DDL_TMR_DMABURST_BASEADDR_BDT
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetDMABurstBaseAddress(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->DCTRL, TMR_DCTRL_DBADDR));
+}
+
+/**
+  * @brief  Get the DMA burst length.
+  * @param  TMRx Timer instance
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_1TRANSFER
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_2TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_3TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_4TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_5TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_6TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_7TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_8TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_9TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_10TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_11TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_12TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_13TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_14TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_15TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_16TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_17TRANSFERS
+  *         @arg @ref DDL_TMR_DMABURST_LENGTH_18TRANSFERS
+  */
+__STATIC_INLINE uint32_t DDL_TMR_GetDMABurstLength(TMR_TypeDef *TMRx)
+{
+  return (uint32_t)(READ_BIT(TMRx->DCTRL, TMR_DCTRL_DBLEN));
 }
 
 /**

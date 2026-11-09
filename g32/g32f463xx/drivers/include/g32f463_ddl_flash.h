@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_flash.h
   * @brief   Header file of FLASH DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -664,6 +664,15 @@ __STATIC_INLINE void DDL_FLASH_DisableInstCache(void)
 }
 
 /**
+ * @brief   Check if FLASH Instruction Cache is enabled
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_IsEnabledInstCache(void)
+{
+    return ((READ_BIT(FLASH->ACCTRL, FLASH_ACCTRL_ICACHEEN) == FLASH_ACCTRL_ICACHEEN) ? 1UL : 0UL);
+}
+
+/**
  * @brief   Enable FLASH Data Cache
  * @retval  None
  */
@@ -679,6 +688,15 @@ __STATIC_INLINE void DDL_FLASH_EnableDataCache(void)
 __STATIC_INLINE void DDL_FLASH_DisableDataCache(void)
 {
     CLEAR_BIT(FLASH->ACCTRL, FLASH_ACCTRL_DCACHEEN);
+}
+
+/**
+ * @brief   Check if FLASH Data Cache is enabled
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_IsEnabledDataCache(void)
+{
+    return ((READ_BIT(FLASH->ACCTRL, FLASH_ACCTRL_DCACHEEN) == FLASH_ACCTRL_DCACHEEN) ? 1UL : 0UL);
 }
 
 /**
@@ -717,6 +735,15 @@ __STATIC_INLINE void DDL_FLASH_EnablePrefetchPolicyCtrl(void)
 __STATIC_INLINE void DDL_FLASH_DisablePrefetchPolicyCtrl(void)
 {
     CLEAR_BIT(FLASH->ACCTRL, FLASH_ACCTRL_PREF_CTRL);
+}
+
+/**
+ * @brief   Check if prefetch policy control is enabled
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_IsEnabledPrefetchPolicyCtrl(void)
+{
+    return ((READ_BIT(FLASH->ACCTRL, FLASH_ACCTRL_PREF_CTRL) == FLASH_ACCTRL_PREF_CTRL) ? 1UL : 0UL);
 }
 
 /**
@@ -774,6 +801,15 @@ __STATIC_INLINE void DDL_FLASH_DisableProgram(void)
 }
 
 /**
+ * @brief   Check if FLASH Programming is enabled
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_IsEnabledProgram(void)
+{
+    return ((READ_BIT(FLASH->CTRL, FLASH_CTRL_PG) == FLASH_CTRL_PG) ? 1UL : 0UL);
+}
+
+/**
  * @brief   Enable FLASH Sector Erase
  * @retval  None
  */
@@ -789,6 +825,15 @@ __STATIC_INLINE void DDL_FLASH_EnableSectorErase(void)
 __STATIC_INLINE void DDL_FLASH_DisableSectorErase(void)
 {
     CLEAR_BIT(FLASH->CTRL, FLASH_CTRL_SERS);
+}
+
+/**
+ * @brief   Check if FLASH Sector Erase is enabled
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_IsEnabledSectorErase(void)
+{
+    return ((READ_BIT(FLASH->CTRL, FLASH_CTRL_SERS) == FLASH_CTRL_SERS) ? 1UL : 0UL);
 }
 
 /**
@@ -810,6 +855,15 @@ __STATIC_INLINE void DDL_FLASH_DisableDataSectorErase(void)
 }
 
 /**
+ * @brief   Check if FLASH Data Sector Erase is enabled
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_IsEnabledDataSectorErase(void)
+{
+    return ((READ_BIT(FLASH->CTRL, FLASH_CTRL_DSERS) == FLASH_CTRL_DSERS) ? 1UL : 0UL);
+}
+
+/**
  * @brief   Enable FLASH Block Erase
  * @retval  None
  */
@@ -828,6 +882,15 @@ __STATIC_INLINE void DDL_FLASH_DisableBlockErase(void)
 }
 
 /**
+ * @brief   Check if FLASH Block Erase is enabled
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_IsEnabledBlockErase(void)
+{
+    return ((READ_BIT(FLASH->CTRL, FLASH_CTRL_BERS) == FLASH_CTRL_BERS) ? 1UL : 0UL);
+}
+
+/**
  * @brief   Enable FLASH Mass Erase
  * @retval  None
  */
@@ -843,6 +906,15 @@ __STATIC_INLINE void DDL_FLASH_EnableMassErase(void)
 __STATIC_INLINE void DDL_FLASH_DisableMassErase(void)
 {
     CLEAR_BIT(FLASH->CTRL, FLASH_CTRL_MERS);
+}
+
+/**
+ * @brief   Check if FLASH Mass Erase is enabled
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_IsEnabledMassErase(void)
+{
+    return ((READ_BIT(FLASH->CTRL, FLASH_CTRL_MERS) == FLASH_CTRL_MERS) ? 1UL : 0UL);
 }
 
 /**
@@ -966,6 +1038,15 @@ __STATIC_INLINE void DDL_FLASH_Lock(void)
 }
 
 /**
+ * @brief   Check if FLASH Control Register is locked
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_IsLocked(void)
+{
+    return ((READ_BIT(FLASH->CTRL, FLASH_CTRL_LOCK) == FLASH_CTRL_LOCK) ? 1UL : 0UL);
+}
+
+/**
  * @brief   Unlock FLASH Control Register
  * @retval  None
  */
@@ -982,6 +1063,15 @@ __STATIC_INLINE void DDL_FLASH_Unlock(void)
 __STATIC_INLINE void DDL_FLASH_OB_Lock(void)
 {
     SET_BIT(FLASH->OPTCTRL1, FLASH_OPTCTRL1_OPTLOCK);
+}
+
+/**
+ * @brief   Check if FLASH Option Control Registers are locked
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_OB_IsLocked(void)
+{
+    return ((READ_BIT(FLASH->OPTCTRL1, FLASH_OPTCTRL1_OPTLOCK) == FLASH_OPTCTRL1_OPTLOCK) ? 1UL : 0UL);
 }
 
 /**
@@ -1073,6 +1163,16 @@ __STATIC_INLINE void DDL_FLASH_OB_DisableStopRST(void)
 }
 
 /**
+ * @brief   Check if reset event when entering STOP mode is enabled
+ * @note    Functional enable means NRSTSTOP bit is cleared (0 = generate reset).
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_OB_IsEnabledStopRST(void)
+{
+    return ((READ_BIT(FLASH->OPTCTRL1, FLASH_OPTCTRL1_NRSTSTOP) == 0U) ? 1UL : 0UL);
+}
+
+/**
  * @brief   Enable reset event when entering Standby mode.
  * @retval  None
  */
@@ -1088,6 +1188,16 @@ __STATIC_INLINE void DDL_FLASH_OB_EnableStandbyRST(void)
 __STATIC_INLINE void DDL_FLASH_OB_DisableStandbyRST(void)
 {
     SET_BIT(FLASH->OPTCTRL1, FLASH_OPTCTRL1_NRSTSTDB);
+}
+
+/**
+ * @brief   Check if reset event when entering Standby mode is enabled
+ * @note    Functional enable means NRSTSTDB bit is cleared (0 = generate reset).
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_OB_IsEnabledStandbyRST(void)
+{
+    return ((READ_BIT(FLASH->OPTCTRL1, FLASH_OPTCTRL1_NRSTSTDB) == 0U) ? 1UL : 0UL);
 }
 
 /**
@@ -1135,6 +1245,16 @@ __STATIC_INLINE void DDL_FLASH_OB_DisableRDP_DS(void)
 }
 
 /**
+ * @brief   Check if FLASH Data Sector Read Protect is enabled
+ * @note    Functional enable means NDSRPROT bit is cleared (0 = protect on).
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_OB_IsEnabledRDP_DS(void)
+{
+    return ((READ_BIT(FLASH->OPTCTRL1, FLASH_OPTCTRL1_NDSRPROT) == 0U) ? 1UL : 0UL);
+}
+
+/**
  * @brief   Enable FLASH Data Sector Write Protect
  * @retval  None
  */
@@ -1150,6 +1270,16 @@ __STATIC_INLINE void DDL_FLASH_OB_EnableWRP_DS(void)
 __STATIC_INLINE void DDL_FLASH_OB_DisableWRP_DS(void)
 {
     SET_BIT(FLASH->OPTCTRL1, FLASH_OPTCTRL1_NDSWPROT);
+}
+
+/**
+ * @brief   Check if FLASH Data Sector Write Protect is enabled
+ * @note    Functional enable means NDSWPROT bit is cleared (0 = protect on).
+ * @retval  State of bit (1 or 0)
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_OB_IsEnabledWRP_DS(void)
+{
+    return ((READ_BIT(FLASH->OPTCTRL1, FLASH_OPTCTRL1_NDSWPROT) == 0U) ? 1UL : 0UL);
 }
 
 /**
@@ -1212,6 +1342,16 @@ __STATIC_INLINE void DDL_FLASH_OB_EnableWRP(uint32_t WRPSector)
 __STATIC_INLINE void DDL_FLASH_OB_DisableWRP(uint32_t WRPSector)
 {
     SET_BIT(FLASH->OPTCTRL2, WRPSector);
+}
+
+/**
+ * @brief   Get FLASH Write Protection Option Bytes value (nWRP)
+ * @note    Bit = 0: sector/block write protected; Bit = 1: not write protected.
+ * @retval  OPTCTRL2 nWRP field value
+ */
+__STATIC_INLINE uint32_t DDL_FLASH_OB_GetWRP(void)
+{
+    return (READ_BIT(FLASH->OPTCTRL2, FLASH_OPTCTRL2_NWPROT));
 }
 
 #if defined(USE_FULL_DDL_DRIVER)

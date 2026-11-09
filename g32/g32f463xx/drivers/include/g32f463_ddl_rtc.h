@@ -2,8 +2,8 @@
   *
   * @file    g32f463_ddl_rtc.h
   * @brief   Header file of RTC DDL module.
-  * @version V1.0.0
-  * @date    2025-08-08
+  * @version V1.0.1
+  * @date    2026-10-13
   *
   * @attention
   *
@@ -813,6 +813,16 @@ __STATIC_INLINE void DDL_RTC_DisableInitMode(RTC_TypeDef *RTCx)
 }
 
 /**
+  * @brief  Check if initialization mode is enabled or not
+  * @param  RTCx RTC Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_IsEnabledInitMode(RTC_TypeDef *RTCx)
+{
+  return ((READ_BIT(RTCx->STS, RTC_STS_INITEN) == (RTC_STS_INITEN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Set Output polarity (pin is low when ALRAF/ALRBF/WUTF is asserted)
   * @note   Bit is write-protected. @ref DDL_RTC_DisableWriteProtection function should be called before.
   * @param  RTCx RTC Instance
@@ -891,6 +901,16 @@ __STATIC_INLINE void DDL_RTC_EnableRefClock(RTC_TypeDef *RTCx)
 __STATIC_INLINE void DDL_RTC_DisableRefClock(RTC_TypeDef *RTCx)
 {
   CLEAR_BIT(RTCx->CTRL, RTC_CTRL_RCLKDEN);
+}
+
+/**
+  * @brief  Check if RTC_REFIN reference clock detection is enabled or not
+  * @param  RTCx RTC Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_IsRefClockEnabled(RTC_TypeDef *RTCx)
+{
+  return ((READ_BIT(RTCx->CTRL, RTC_CTRL_RCLKDEN) == (RTC_CTRL_RCLKDEN)) ? 1UL : 0UL);
 }
 
 /**
@@ -1457,6 +1477,16 @@ __STATIC_INLINE void DDL_RTC_ALMA_Disable(RTC_TypeDef *RTCx)
 }
 
 /**
+  * @brief  Check if Alarm A is enabled or not
+  * @param  RTCx RTC Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_ALMA_IsEnabled(RTC_TypeDef *RTCx)
+{
+  return ((READ_BIT(RTCx->CTRL, RTC_CTRL_ALRAEN) == (RTC_CTRL_ALRAEN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Specify the Alarm A masks.
   * @param  RTCx RTC Instance
   * @param  Mask This parameter can be a combination of the following values:
@@ -1507,6 +1537,16 @@ __STATIC_INLINE void DDL_RTC_ALMA_EnableWeekday(RTC_TypeDef *RTCx)
 __STATIC_INLINE void DDL_RTC_ALMA_DisableWeekday(RTC_TypeDef *RTCx)
 {
   CLEAR_BIT(RTCx->ALRMA, RTC_ALRMA_WEEKSEL);
+}
+
+/**
+  * @brief  Check if Alarm A Week day selection is enabled or not
+  * @param  RTCx RTC Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_ALMA_IsEnabledWeekday(RTC_TypeDef *RTCx)
+{
+  return ((READ_BIT(RTCx->ALRMA, RTC_ALRMA_WEEKSEL) == (RTC_ALRMA_WEEKSEL)) ? 1UL : 0UL);
 }
 
 /**
@@ -1776,6 +1816,16 @@ __STATIC_INLINE void DDL_RTC_ALMB_Disable(RTC_TypeDef *RTCx)
 }
 
 /**
+  * @brief  Check if Alarm B is enabled or not
+  * @param  RTCx RTC Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_ALMB_IsEnabled(RTC_TypeDef *RTCx)
+{
+  return ((READ_BIT(RTCx->CTRL, RTC_CTRL_ALRBEN) == (RTC_CTRL_ALRBEN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Specify the Alarm B masks.
   * @param  RTCx RTC Instance
   * @param  Mask This parameter can be a combination of the following values:
@@ -1826,6 +1876,16 @@ __STATIC_INLINE void DDL_RTC_ALMB_EnableWeekday(RTC_TypeDef *RTCx)
 __STATIC_INLINE void DDL_RTC_ALMB_DisableWeekday(RTC_TypeDef *RTCx)
 {
   CLEAR_BIT(RTCx->ALRMB, RTC_ALRMB_WEEKSEL);
+}
+
+/**
+  * @brief  Check if Alarm B Week day selection is enabled or not
+  * @param  RTCx RTC Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_ALMB_IsEnabledWeekday(RTC_TypeDef *RTCx)
+{
+  return ((READ_BIT(RTCx->ALRMB, RTC_ALRMB_WEEKSEL) == (RTC_ALRMB_WEEKSEL)) ? 1UL : 0UL);
 }
 
 /**
@@ -2095,6 +2155,16 @@ __STATIC_INLINE void DDL_RTC_TS_Disable(RTC_TypeDef *RTCx)
 }
 
 /**
+  * @brief  Check if Timestamp is enabled or not
+  * @param  RTCx RTC Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_TS_IsEnabled(RTC_TypeDef *RTCx)
+{
+  return ((READ_BIT(RTCx->CTRL, RTC_CTRL_TSEN) == (RTC_CTRL_TSEN)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Set Time-stamp event active edge
   * @note   Bit is write-protected. @ref DDL_RTC_DisableWriteProtection function should be called before.
   * @note TSE must be reset when TSEDGE is changed to avoid unwanted TSF setting
@@ -2271,6 +2341,16 @@ __STATIC_INLINE void DDL_RTC_TS_DisableOnTamper(RTC_TypeDef *RTCx)
 {
   CLEAR_BIT(RTCx->TACFG, RTC_TACFG_TPTSEN);
 }
+
+/**
+  * @brief  Check if timestamp on tamper detection event is enabled or not
+  * @param  RTCx RTC Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_TS_IsEnabledOnTamper(RTC_TypeDef *RTCx)
+{
+  return ((READ_BIT(RTCx->TACFG, RTC_TACFG_TPTSEN) == (RTC_TACFG_TPTSEN)) ? 1UL : 0UL);
+}
 #endif /* RTC_TACFG_TPTSEN */
 
 /**
@@ -2340,6 +2420,20 @@ __STATIC_INLINE void DDL_RTC_TAMPER_Disable(RTC_TypeDef *RTCx, uint32_t Tamper)
 }
 
 /**
+  * @brief  Check if RTC_TAMPx input detection is enabled or not
+  * @param  RTCx RTC Instance
+  * @param  Tamper This parameter can be a combination of the following values:
+  *         @arg @ref DDL_RTC_TAMPER_1
+  *
+  *         (*) value not applicable to all devices.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_TAMPER_IsEnabled(RTC_TypeDef *RTCx, uint32_t Tamper)
+{
+  return ((READ_BIT(RTCx->TACFG, Tamper) == (Tamper)) ? 1UL : 0UL);
+}
+
+/**
   * @brief  Disable RTC_TAMPx pull-up disable (Disable precharge of RTC_TAMPx pins)
   * @param  RTCx RTC Instance
   * @retval None
@@ -2357,6 +2451,17 @@ __STATIC_INLINE void DDL_RTC_TAMPER_DisablePullUp(RTC_TypeDef *RTCx)
 __STATIC_INLINE void DDL_RTC_TAMPER_EnablePullUp(RTC_TypeDef *RTCx)
 {
   CLEAR_BIT(RTCx->TACFG, RTC_TACFG_TPPUDIS);
+}
+
+/**
+  * @brief  Check if RTC_TAMPx pull-up is enabled or not
+  * @note   Pull-up is enabled when TPPUDIS is cleared.
+  * @param  RTCx RTC Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_TAMPER_IsEnabledPullUp(RTC_TypeDef *RTCx)
+{
+  return ((READ_BIT(RTCx->TACFG, RTC_TACFG_TPPUDIS) == (RTC_TACFG_TPPUDIS)) ? 0UL : 1UL);
 }
 
 /**
@@ -2480,6 +2585,20 @@ __STATIC_INLINE void DDL_RTC_TAMPER_EnableActiveLevel(RTC_TypeDef *RTCx, uint32_
 __STATIC_INLINE void DDL_RTC_TAMPER_DisableActiveLevel(RTC_TypeDef *RTCx, uint32_t Tamper)
 {
   CLEAR_BIT(RTCx->TACFG, Tamper);
+}
+
+/**
+  * @brief  Check if Active level for Tamper input is enabled or not
+  * @param  RTCx RTC Instance
+  * @param  Tamper This parameter can be a combination of the following values:
+  *         @arg @ref DDL_RTC_TAMPER_ACTIVELEVEL_TAMP1
+  *
+  *         (*) value not applicable to all devices.
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_TAMPER_IsEnabledActiveLevel(RTC_TypeDef *RTCx, uint32_t Tamper)
+{
+  return ((READ_BIT(RTCx->TACFG, Tamper) == (Tamper)) ? 1UL : 0UL);
 }
 
 /**
@@ -2734,6 +2853,16 @@ __STATIC_INLINE void DDL_RTC_CAL_EnableCoarseDigital(RTC_TypeDef *RTCx)
 __STATIC_INLINE void DDL_RTC_CAL_DisableCoarseDigital(RTC_TypeDef  *RTCx)
 {
   CLEAR_BIT(RTCx->CTRL, RTC_CTRL_DCALEN);
+}
+
+/**
+  * @brief  Check if Coarse digital calibration is enabled or not
+  * @param  RTCx RTC Instance
+  * @retval State of bit (1 or 0).
+  */
+__STATIC_INLINE uint32_t DDL_RTC_CAL_IsEnabledCoarseDigital(RTC_TypeDef *RTCx)
+{
+  return ((READ_BIT(RTCx->CTRL, RTC_CTRL_DCALEN) == (RTC_CTRL_DCALEN)) ? 1UL : 0UL);
 }
 
 /**
@@ -3049,26 +3178,6 @@ __STATIC_INLINE uint32_t DDL_RTC_IsActiveFlag_SHP(RTC_TypeDef *RTCx)
 __STATIC_INLINE uint32_t DDL_RTC_IsActiveFlag_WUTW(RTC_TypeDef *RTCx)
 {
   return ((READ_BIT(RTCx->STS, RTC_STS_WUTWFLG) == (RTC_STS_WUTWFLG)) ? 1UL : 0UL);
-}
-
-/**
-  * @brief  Get Alarm B write occur flag
-  * @param  RTCx RTC Instance
-  * @retval State of bit (1 or 0).
-  */
-__STATIC_INLINE uint32_t DDL_RTC_IsActiveFlag_ALRBW(RTC_TypeDef *RTCx)
-{
-  return ((READ_BIT(RTCx->STS, RTC_STS_ALRBWFLG) == (RTC_STS_ALRBWFLG)) ? 1UL : 0UL);
-}
-
-/**
-  * @brief  Get Alarm A write occur flag
-  * @param  RTCx RTC Instance
-  * @retval State of bit (1 or 0).
-  */
-__STATIC_INLINE uint32_t DDL_RTC_IsActiveFlag_ALRAW(RTC_TypeDef *RTCx)
-{
-  return ((READ_BIT(RTCx->STS, RTC_STS_ALRAWFLG) == (RTC_STS_ALRAWFLG)) ? 1UL : 0UL);
 }
 
 /**
