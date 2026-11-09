@@ -1267,12 +1267,24 @@ static void PCD_ServiceOutEndpoint(PCD_HandleTypeDef *hpcd, uint8_t ep_num)
 
     if ((len < hpcd->OUT_ep[ep_num].maxpacket) || (hpcd->OUT_ep[ep_num].xfer_len == 0U))
     {
-      DDL_USB_DisableEpRxInterrupt(USBx, (1U << ep_num));
+      /*
+       * Report first, disable afterwards. The callback normally arms the next
+       * transfer, and arming re-enables this interrupt through
+       * DDL_USB_EPStartXfer(). Disabling before the callback would leave a
+       * window in which a packet is stored with the interrupt off, and the core
+       * does not raise INTRRX again for an endpoint that already holds a packet:
+       * that packet would stay in the FIFO and the endpoint would NAK forever.
+       */
 #if (USE_DAL_PCD_REGISTER_CALLBACKS == 1U)
       hpcd->DataOutStageCallback(hpcd, ep_num);
 #else
       DAL_PCD_DataOutStageCallback(hpcd, ep_num);
 #endif /* USE_DAL_PCD_REGISTER_CALLBACKS */
+
+      if (hpcd->OUT_ep[ep_num].xfer_len == 0U)
+      {
+        DDL_USB_DisableEpRxInterrupt(USBx, (1U << ep_num));
+      }
     }
   }
 }
