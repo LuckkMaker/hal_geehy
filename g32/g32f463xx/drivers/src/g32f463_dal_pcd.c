@@ -1219,6 +1219,103 @@ DAL_StatusTypeDef DAL_PCD_Stop(PCD_HandleTypeDef *hpcd)
 }
 
 /**
+  * @brief  Service one OUT endpoint: move the packet out of the FIFO and, when
+  *         the transfer is complete, report it.
+  * @param  hpcd PCD handle
+  * @param  ep_num Endpoint number
+  * @retval None
+  */
+static void PCD_ServiceOutEndpoint(PCD_HandleTypeDef *hpcd, uint8_t ep_num)
+{
+  USB_OTG_TypeDef *USBx = hpcd->Instance;
+  uint32_t rx_count;
+  uint32_t len;
+
+  DDL_USB_SetEpIndex(USBx, ep_num & EP_ADDR_MSK);
+
+  if (DDL_USB_EPRX_IsActiveFlag_RXPKTRDY(USBx) == RESET)
+  {
+    return;
+  }
+
+  rx_count = DDL_USB_EPRX_GetRxDataCount(USBx);
+  len = rx_count > hpcd->OUT_ep[ep_num].maxpacket ? hpcd->OUT_ep[ep_num].maxpacket : rx_count;
+
+  hpcd->OUT_ep[ep_num].xfer_count += len;
+  hpcd->OUT_ep[ep_num].xfer_len -= len;
+
+  if (hpcd->Init.dma_enable == ENABLE)
+  {
+    if ((len < hpcd->OUT_ep[ep_num].maxpacket) && (hpcd->OUT_ep[ep_num].xfer_len != 0U))
+    {
+#if (USE_DAL_PCD_REGISTER_CALLBACKS == 1U)
+      hpcd->DataOutStageCallback(hpcd, ep_num);
+#else
+      DAL_PCD_DataOutStageCallback(hpcd, ep_num);
+#endif /* USE_DAL_PCD_REGISTER_CALLBACKS */
+
+      DDL_USB_EPRX_ClearActiveFlag_RXPKTRDY(USBx);
+      DDL_USB_DisableEpRxInterrupt(USBx, (1U << ep_num));
+    }
+  }
+  else
+  {
+    DDL_USB_ReadPacket(USBx, hpcd->OUT_ep[ep_num].xfer_buff, ep_num, len);
+    DDL_USB_EPRX_ClearActiveFlag_RXPKTRDY(USBx);
+
+    hpcd->OUT_ep[ep_num].xfer_buff += len;
+
+    if ((len < hpcd->OUT_ep[ep_num].maxpacket) || (hpcd->OUT_ep[ep_num].xfer_len == 0U))
+    {
+      DDL_USB_DisableEpRxInterrupt(USBx, (1U << ep_num));
+#if (USE_DAL_PCD_REGISTER_CALLBACKS == 1U)
+      hpcd->DataOutStageCallback(hpcd, ep_num);
+#else
+      DAL_PCD_DataOutStageCallback(hpcd, ep_num);
+#endif /* USE_DAL_PCD_REGISTER_CALLBACKS */
+    }
+  }
+}
+
+/**
+  * @brief  Service OUT endpoints that hold a packet while their RX interrupt is
+  *         not pending.
+  *
+  * After a completion the endpoint interrupt is masked and the core does not
+  * re-assert INTRRX for a packet that is already stored, so the packet can sit
+  * in the FIFO with the endpoint NAKing every following OUT. Call this from the
+  * application main loop.
+  *
+  * @param  hpcd PCD handle
+  * @retval None
+  */
+void DAL_PCD_PollOut(PCD_HandleTypeDef *hpcd)
+{
+  USB_OTG_TypeDef *USBx;
+  uint8_t old_ep_index;
+  uint32_t i;
+
+  if (hpcd == NULL)
+  {
+    return;
+  }
+
+  USBx = hpcd->Instance;
+  old_ep_index = DDL_USB_GetEpIndex(USBx);
+
+  for (i = 1U; i < hpcd->Init.dev_endpoints; i++)
+  {
+    DDL_USB_SetEpIndex(USBx, i);
+    if (DDL_USB_EPRX_IsActiveFlag_RXPKTRDY(USBx) != RESET)
+    {
+      PCD_ServiceOutEndpoint(hpcd, (uint8_t)i);
+    }
+  }
+
+  DDL_USB_SetEpIndex(USBx, old_ep_index);
+}
+
+/**
   * @brief  Handles PCD interrupt request.
   * @param  hpcd PCD handle
   * @retval DAL status
@@ -1423,59 +1520,14 @@ void DAL_PCD_IRQHandler(PCD_HandleTypeDef *hpcd)
   {
     if ((usb_rx_int_status & (1U << ep_num)) != 0U)
     {
-      /* Set the new endpoint index */
-      DDL_USB_SetEpIndex(USBx, ep_num & EP_ADDR_MSK);
-
-      if (DDL_USB_EPRX_IsActiveFlag_RXPKTRDY(USBx) != RESET)
-      {
-        rx_count = DDL_USB_EPRX_GetRxDataCount(USBx);
-        len = rx_count > hpcd->OUT_ep[ep_num].maxpacket ? hpcd->OUT_ep[ep_num].maxpacket : rx_count;
-
-        hpcd->OUT_ep[ep_num].xfer_count += len;
-        hpcd->OUT_ep[ep_num].xfer_len -= len;
-
-        /* DMA handling */
-        if (hpcd->Init.dma_enable == ENABLE)
-        {
-          if ((len < hpcd->OUT_ep[ep_num].maxpacket) && \
-              (hpcd->OUT_ep[ep_num].xfer_len != 0U))
-          {
-#if (USE_DAL_PCD_REGISTER_CALLBACKS == 1U)
-            hpcd->DataOutStageCallback(hpcd, (uint8_t)ep_num);
-#else
-            DAL_PCD_DataOutStageCallback(hpcd, (uint8_t)ep_num);
-#endif /* USE_DAL_PCD_REGISTER_CALLBACKS */
-
-            DDL_USB_EPRX_ClearActiveFlag_RXPKTRDY(USBx);
-            /* Disable the endpoint RX interrupt */
-            DDL_USB_DisableEpRxInterrupt(USBx, (1U << ep_num));
-          }
-        }
-        else
-        {
-          DDL_USB_ReadPacket(USBx, hpcd->OUT_ep[ep_num].xfer_buff, ep_num, len);
-          DDL_USB_EPRX_ClearActiveFlag_RXPKTRDY(USBx);
-
-          hpcd->OUT_ep[ep_num].xfer_buff += len;
-
-          if ((len < hpcd->OUT_ep[ep_num].maxpacket) || \
-              (hpcd->OUT_ep[ep_num].xfer_len == 0U))
-          {
-            /* Disable the endpoint RX interrupt */
-            DDL_USB_DisableEpRxInterrupt(USBx, (1U << ep_num));
-#if (USE_DAL_PCD_REGISTER_CALLBACKS == 1U)
-            hpcd->DataOutStageCallback(hpcd, (uint8_t)ep_num);
-#else
-            DAL_PCD_DataOutStageCallback(hpcd, (uint8_t)ep_num);
-#endif /* USE_DAL_PCD_REGISTER_CALLBACKS */
-          }
-        }
-      }
-
-      /* Clear the OUT EP interrupt flag */
+      PCD_ServiceOutEndpoint(hpcd, (uint8_t)ep_num);
       usb_rx_int_status &= ~(1U << ep_num);
     }
     ep_num++;
+    if (ep_num >= hpcd->Init.dev_endpoints)
+    {
+      break;
+    }
   }
 
   /* Restore the old endpoint index */
