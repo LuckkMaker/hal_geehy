@@ -149,7 +149,7 @@ typedef enum {
 /** @} */ /* End of group Configuration_of_CMSIS */
 
 #include "core_cm4.h"                           /*!< ARM Cortex-M4 processor and core peripherals                              */
-#include "system_G32F401.h"                     /*!< G32F401 System                                                            */
+#include "system_g32f401.h"                     /*!< G32F401 System                                                            */
 
 
 /* =========================================================================================================================== */
