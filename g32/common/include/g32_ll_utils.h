@@ -26,8 +26,10 @@
 
 /* Includes ------------------------------------------------------------------*/
 
-#if defined(CONFIG_SOC_SERIES_G32F463XX)
-#include "g32f463_ddl_utils.h"
+#if defined(CONFIG_SOC_SERIES_G32F462XX) || defined(CONFIG_SOC_SERIES_G32F463XX) || defined(CONFIG_SOC_SERIES_G32F464XX)
+#include "g32f462_463_464_ddl_utils.h"
+#elif defined(CONFIG_SOC_SERIES_G32F401XX)
+#include "g32f401_ddl_utils.h"
 #endif
 
 #endif /* G32_LL_UTILS_H */

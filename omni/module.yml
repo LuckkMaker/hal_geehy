@@ -3,4 +3,4 @@ build:
   cmake: .
 enable: SOC_FAMILY_G32
 settings:
-  layer: g32/g32f463xx/device.clayer.yml
+  layer: g32/g32f462_463_464xx/device.clayer.yml

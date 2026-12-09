@@ -26,8 +26,14 @@
 
 /* Includes ------------------------------------------------------------------*/
 
-#if defined(CONFIG_SOC_SERIES_G32F463XX)
-#include "g32f463_dal.h"
+#if defined(CONFIG_SOC_SERIES_G32F462XX) || defined(CONFIG_SOC_SERIES_G32F463XX) || defined(CONFIG_SOC_SERIES_G32F464XX)
+#include "g32f462_463_464_dal.h"
+#elif defined(CONFIG_SOC_SERIES_G32F401XX)
+#if defined(__has_include)
+#if __has_include("g32f401_dal.h")
+#include "g32f401_dal.h"
+#endif
+#endif
 #endif
 
 #endif /* G32_HAL_H */

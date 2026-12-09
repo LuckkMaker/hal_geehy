@@ -26,8 +26,8 @@
 
 /* Includes ------------------------------------------------------------------*/
 
-#if defined(CONFIG_SOC_SERIES_G32F463XX)
-#include "g32f463_ddl_bztmr.h"
+#if defined(CONFIG_SOC_SERIES_G32F462XX) || defined(CONFIG_SOC_SERIES_G32F463XX) || defined(CONFIG_SOC_SERIES_G32F464XX)
+#include "g32f462_463_464_ddl_bztmr.h"
 #endif
 
 #endif /* G32_LL_BZTMR_H */

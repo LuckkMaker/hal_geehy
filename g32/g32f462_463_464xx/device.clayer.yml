@@ -1,0 +1,76 @@
+layer:
+# A layer is a collection of pre-configured source files or components
+  type: Device
+  description: G32F462/463/464 device layer
+  
+  packs:
+    - pack: Geehy::G32F463_DFP@1.0.0
+
+  processor:
+    fpu: sp
+
+  define:
+    - USE_DAL_DRIVER
+    - USE_FULL_DDL_DRIVER
+
+  add-path:
+    # device
+    - ./device/src
+    - ../common/include
+    - ./
+    - ./drivers/include
+    - ./drivers/include/Legacy
+    - ./device/include
+
+  linker:
+    - script: ./$ProjectDir()$/boards/$TargetType$/startup/g32f463xc_flash.sct
+      for-compiler: AC6
+      for-context: +g32f463rc
+    - script: ./$ProjectDir()$/boards/$TargetType$/startup/g32f463xc_flash.ld
+      for-compiler: 
+        - GCC
+        - CLANG
+      for-context: +g32f463rc
+
+  # It is recommended to list the packs that contain the components in the cproject.yml file.
+  groups:
+    - group: device/startup
+      files:
+        - file: ./$ProjectDir()$/boards/$TargetType$/startup/system_g32f462_463_464.c
+        - file: ./$ProjectDir()$/boards/$TargetType$/startup/startup_g32f463xx.s
+          for-compiler: AC6
+          for-context: 
+            - +g32f463rc
+        # GCC / Clang sta
+        - file: ./device/src/gcc/startup_g32f463xx.s
+          for-compiler:
+            - GCC
+            - CLANG
+          for-context: +g32f463rc
+    - group: device/driver
+      files:
+        - file: ./drivers/src/g32f462_463_464_dal_cortex.c
+        - file: ./drivers/src/g32f462_463_464_dal_hcd.c
+        - file: ./drivers/src/g32f462_463_464_dal_pcd.c
+        - file: ./drivers/src/g32f462_463_464_dal_pcd_ex.c
+        - file: ./drivers/src/g32f462_463_464_ddl_adc.c
+        - file: ./drivers/src/g32f462_463_464_ddl_bztmr.c
+        - file: ./drivers/src/g32f462_463_464_ddl_crc.c
+        - file: ./drivers/src/g32f462_463_464_ddl_dac.c
+        - file: ./drivers/src/g32f462_463_464_ddl_dma.c
+        - file: ./drivers/src/g32f462_463_464_ddl_eint.c
+        - file: ./drivers/src/g32f462_463_464_ddl_fdcan.c
+        - file: ./drivers/src/g32f462_463_464_ddl_flash.c
+        - file: ./drivers/src/g32f462_463_464_ddl_gpio.c
+        - file: ./drivers/src/g32f462_463_464_ddl_i2c.c
+        - file: ./drivers/src/g32f462_463_464_ddl_i2c3.c
+        - file: ./drivers/src/g32f462_463_464_ddl_lcdc.c
+        - file: ./drivers/src/g32f462_463_464_ddl_pmu.c
+        - file: ./drivers/src/g32f462_463_464_ddl_qspi.c
+        - file: ./drivers/src/g32f462_463_464_ddl_rcm.c
+        - file: ./drivers/src/g32f462_463_464_ddl_rtc.c
+        - file: ./drivers/src/g32f462_463_464_ddl_spi.c
+        - file: ./drivers/src/g32f462_463_464_ddl_tmr.c
+        - file: ./drivers/src/g32f462_463_464_ddl_usart.c
+        - file: ./drivers/src/g32f462_463_464_ddl_usb.c
+        - file: ./drivers/src/g32f462_463_464_ddl_utils.c
