@@ -1461,13 +1461,25 @@ void DAL_PCD_IRQHandler(PCD_HandleTypeDef *hpcd)
           if ((len < hpcd->OUT_ep[ep_num].maxpacket) || \
               (hpcd->OUT_ep[ep_num].xfer_len == 0U))
           {
-            /* Disable the endpoint RX interrupt */
-            DDL_USB_DisableEpRxInterrupt(USBx, (1U << ep_num));
+            /*
+             * Report first, disable afterwards: the callback normally arms the
+             * next transfer and arming re-enables this interrupt. Disabling it
+             * before the callback leaves a window in which a packet is stored
+             * with the interrupt off, and the core does not raise INTRRX again
+             * for an endpoint that already holds a packet: the packet stays in
+             * the FIFO and every following OUT is NAKed.
+             */
 #if (USE_DAL_PCD_REGISTER_CALLBACKS == 1U)
             hpcd->DataOutStageCallback(hpcd, (uint8_t)ep_num);
 #else
             DAL_PCD_DataOutStageCallback(hpcd, (uint8_t)ep_num);
 #endif /* USE_DAL_PCD_REGISTER_CALLBACKS */
+
+            if (hpcd->OUT_ep[ep_num].xfer_len == 0U)
+            {
+              /* Disable the endpoint RX interrupt */
+              DDL_USB_DisableEpRxInterrupt(USBx, (1U << ep_num));
+            }
           }
         }
       }
