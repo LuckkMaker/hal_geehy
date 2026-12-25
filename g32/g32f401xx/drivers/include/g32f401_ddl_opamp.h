@@ -2,8 +2,8 @@
   *
   * @file    g32f401_ddl_opamp.h
   * @brief   Header file of OPAMP DDL module.
-  * @version V1.0.0
-  * @date    2026-10-15
+  * @version V1.0.1
+  * @date    2026-12-07
   *
   * @attention
   *
@@ -71,8 +71,8 @@ extern "C" {
   */
 static const uint8_t OFFSET_TAB_UNITx[] =
 {
-  OPAMP_OPAMPCR_OPA1EN_Pos,                               /* 0: Unit 1  */
-  (OPAMP_OPAMPCR_OPA2EN_Pos-OPAMP_OPAMPCR_OPA1EN_Pos),    /* 1: Unit 2  */
+  OPAMP_CR_OPA1EN_Pos,                               /* 0: Unit 1  */
+  (OPAMP_CR_OPA2EN_Pos-OPAMP_CR_OPA1EN_Pos),    /* 1: Unit 2  */
 };
 
 /**
@@ -141,13 +141,13 @@ typedef struct
   * @{
   */
 #define DDL_OPAMP_SEL_GAIN_EXTERNAL      0x00000000U
-#define DDL_OPAMP_SEL_GAIN_1             (OPAMP_OPAMPCR_OPA1_SEL_GAIN_0)
-#define DDL_OPAMP_SEL_GAIN_4             (OPAMP_OPAMPCR_OPA1_SEL_GAIN_1)
-#define DDL_OPAMP_SEL_GAIN_6             (OPAMP_OPAMPCR_OPA1_SEL_GAIN_1 | OPAMP_OPAMPCR_OPA1_SEL_GAIN_0)
-#define DDL_OPAMP_SEL_GAIN_8             (OPAMP_OPAMPCR_OPA1_SEL_GAIN_2)
-#define DDL_OPAMP_SEL_GAIN_10            (OPAMP_OPAMPCR_OPA1_SEL_GAIN_2 | OPAMP_OPAMPCR_OPA1_SEL_GAIN_0)
-#define DDL_OPAMP_SEL_GAIN_12            (OPAMP_OPAMPCR_OPA1_SEL_GAIN_2 | OPAMP_OPAMPCR_OPA1_SEL_GAIN_1)
-#define DDL_OPAMP_SEL_GAIN_16            (OPAMP_OPAMPCR_OPA1_SEL_GAIN_2 | OPAMP_OPAMPCR_OPA1_SEL_GAIN_1 | OPAMP_OPAMPCR_OPA1_SEL_GAIN_0)
+#define DDL_OPAMP_SEL_GAIN_1             (OPAMP_CR_OPA1_SEL_GAIN_0)
+#define DDL_OPAMP_SEL_GAIN_4             (OPAMP_CR_OPA1_SEL_GAIN_1)
+#define DDL_OPAMP_SEL_GAIN_6             (OPAMP_CR_OPA1_SEL_GAIN_1 | OPAMP_CR_OPA1_SEL_GAIN_0)
+#define DDL_OPAMP_SEL_GAIN_8             (OPAMP_CR_OPA1_SEL_GAIN_2)
+#define DDL_OPAMP_SEL_GAIN_10            (OPAMP_CR_OPA1_SEL_GAIN_2 | OPAMP_CR_OPA1_SEL_GAIN_0)
+#define DDL_OPAMP_SEL_GAIN_12            (OPAMP_CR_OPA1_SEL_GAIN_2 | OPAMP_CR_OPA1_SEL_GAIN_1)
+#define DDL_OPAMP_SEL_GAIN_16            (OPAMP_CR_OPA1_SEL_GAIN_2 | OPAMP_CR_OPA1_SEL_GAIN_1 | OPAMP_CR_OPA1_SEL_GAIN_0)
 
 /**
   * @}
@@ -157,10 +157,10 @@ typedef struct
   * @{
   */
 #define DDL_OPAMP_VCM_0                  0x00000000U                                                     /*!< VCM not selected   */
-#define DDL_OPAMP_VCM_VDDA_0_5           (OPAMP_OPAMPCR_OPA_SEL_MUX_2)                                   /*!< VCM = 0.5*VDDA           */
-#define DDL_OPAMP_VCM_VDDA_0_25          (OPAMP_OPAMPCR_OPA_SEL_MUX_2 | OPAMP_OPAMPCR_OPA_SEL_MUX_0)     /*!< VCM = 0.25*VDDA          */
-#define DDL_OPAMP_VCM_VBG                (OPAMP_OPAMPCR_OPA_SEL_MUX_2 | OPAMP_OPAMPCR_OPA_SEL_MUX_1)     /*!< VCM = VBG                */
-#define DDL_OPAMP_VCM_VBG_0_25           (OPAMP_OPAMPCR_OPA_SEL_MUX)                                     /*!< VCM = 0.25*VBG            */
+#define DDL_OPAMP_VCM_VDDA_0_5           (OPAMP_CR_OPA_SEL_MUX_2)                                   /*!< VCM = 0.5*VDDA           */
+#define DDL_OPAMP_VCM_VDDA_0_25          (OPAMP_CR_OPA_SEL_MUX_2 | OPAMP_CR_OPA_SEL_MUX_0)     /*!< VCM = 0.25*VDDA          */
+#define DDL_OPAMP_VCM_VBG                (OPAMP_CR_OPA_SEL_MUX_2 | OPAMP_CR_OPA_SEL_MUX_1)     /*!< VCM = VBG                */
+#define DDL_OPAMP_VCM_VBG_0_25           (OPAMP_CR_OPA_SEL_MUX)                                     /*!< VCM = 0.25*VBG            */
 
 /**
   * @}
@@ -170,7 +170,7 @@ typedef struct
   * @{
   */
 #define DDL_OPAMP_INCTRL_DISABLE         0x00000000U                     /*!< Disable input-to-PAD switch */
-#define DDL_OPAMP_INCTRL_ENABLE          OPAMP_OPAMPCR_OPA1_IN_CTRL     /*!< Enable input-to-PAD switch (UNIT_1 bit, shifted by Unit) */
+#define DDL_OPAMP_INCTRL_ENABLE          OPAMP_CR_OPA1_IN_CTRL     /*!< Enable input-to-PAD switch (UNIT_1 bit, shifted by Unit) */
 /**
   * @}
   */
@@ -179,7 +179,7 @@ typedef struct
   * @{
   */
 #define DDL_OPAMP_OUTCTRL_DISABLE        0x00000000U                     /*!< Disable output-to-PAD switch */
-#define DDL_OPAMP_OUTCTRL_ENABLE         OPAMP_OPAMPCR_OPA1_OUT_CTRL    /*!< Enable output-to-PAD switch (UNIT_1 bit, shifted by Unit) */
+#define DDL_OPAMP_OUTCTRL_ENABLE         OPAMP_CR_OPA1_OUT_CTRL    /*!< Enable output-to-PAD switch (UNIT_1 bit, shifted by Unit) */
 /**
   * @}
   */
@@ -238,7 +238,7 @@ typedef struct
   */
 __STATIC_INLINE void DDL_OPAMP_Enable(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
 {
-  SET_BIT(OPAMPx->OPAMPCR, (OPAMP_OPAMPCR_OPA1EN << OFFSET_TAB_UNITx[Unit]));
+  SET_BIT(OPAMPx->CR, (OPAMP_CR_OPA1EN << OFFSET_TAB_UNITx[Unit]));
 }
 
 /**
@@ -251,7 +251,7 @@ __STATIC_INLINE void DDL_OPAMP_Enable(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
   */
 __STATIC_INLINE void DDL_OPAMP_Disable(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
 {
-  CLEAR_BIT(OPAMPx->OPAMPCR, (OPAMP_OPAMPCR_OPA1EN << OFFSET_TAB_UNITx[Unit]));
+  CLEAR_BIT(OPAMPx->CR, (OPAMP_CR_OPA1EN << OFFSET_TAB_UNITx[Unit]));
 }
 
 /**
@@ -264,7 +264,7 @@ __STATIC_INLINE void DDL_OPAMP_Disable(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
   */
 __STATIC_INLINE uint32_t DDL_OPAMP_IsEnabled(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
 {
-  return (READ_BIT(OPAMPx->OPAMPCR, (OPAMP_OPAMPCR_OPA1EN << OFFSET_TAB_UNITx[Unit])) == (OPAMP_OPAMPCR_OPA1EN << OFFSET_TAB_UNITx[Unit]));
+  return (READ_BIT(OPAMPx->CR, (OPAMP_CR_OPA1EN << OFFSET_TAB_UNITx[Unit])) == (OPAMP_CR_OPA1EN << OFFSET_TAB_UNITx[Unit]));
 }
 
 /**
@@ -286,7 +286,7 @@ __STATIC_INLINE uint32_t DDL_OPAMP_IsEnabled(OPAMP_TypeDef * OPAMPx, uint32_t Un
   */
 __STATIC_INLINE void DDL_OPAMP_SetGain(OPAMP_TypeDef * OPAMPx, uint32_t Unit, uint32_t Gain)
 {
-  MODIFY_REG(OPAMPx->OPAMPCR, (OPAMP_OPAMPCR_OPA1_SEL_GAIN << OFFSET_TAB_UNITx[Unit]), (Gain << OFFSET_TAB_UNITx[Unit]));
+  MODIFY_REG(OPAMPx->CR, (OPAMP_CR_OPA1_SEL_GAIN << OFFSET_TAB_UNITx[Unit]), (Gain << OFFSET_TAB_UNITx[Unit]));
 }
 
 /**
@@ -307,7 +307,7 @@ __STATIC_INLINE void DDL_OPAMP_SetGain(OPAMP_TypeDef * OPAMPx, uint32_t Unit, ui
   */
 __STATIC_INLINE uint32_t DDL_OPAMP_GetGain(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
 {
-  return (READ_BIT(OPAMPx->OPAMPCR, (OPAMP_OPAMPCR_OPA1_SEL_GAIN << OFFSET_TAB_UNITx[Unit])) >> OFFSET_TAB_UNITx[Unit]);
+  return (READ_BIT(OPAMPx->CR, (OPAMP_CR_OPA1_SEL_GAIN << OFFSET_TAB_UNITx[Unit])) >> OFFSET_TAB_UNITx[Unit]);
 }
 
 /**
@@ -320,7 +320,7 @@ __STATIC_INLINE uint32_t DDL_OPAMP_GetGain(OPAMP_TypeDef * OPAMPx, uint32_t Unit
   */
 __STATIC_INLINE void DDL_OPAMP_EnableInputControl(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
 {
-  SET_BIT(OPAMPx->OPAMPCR, (OPAMP_OPAMPCR_OPA1_IN_CTRL << OFFSET_TAB_UNITx[Unit]));
+  SET_BIT(OPAMPx->CR, (OPAMP_CR_OPA1_IN_CTRL << OFFSET_TAB_UNITx[Unit]));
 }
 
 /**
@@ -333,7 +333,7 @@ __STATIC_INLINE void DDL_OPAMP_EnableInputControl(OPAMP_TypeDef * OPAMPx, uint32
   */
 __STATIC_INLINE void DDL_OPAMP_DisableInputControl(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
 {
-  CLEAR_BIT(OPAMPx->OPAMPCR, (OPAMP_OPAMPCR_OPA1_IN_CTRL << OFFSET_TAB_UNITx[Unit]));
+  CLEAR_BIT(OPAMPx->CR, (OPAMP_CR_OPA1_IN_CTRL << OFFSET_TAB_UNITx[Unit]));
 }
 
 /**
@@ -346,7 +346,7 @@ __STATIC_INLINE void DDL_OPAMP_DisableInputControl(OPAMP_TypeDef * OPAMPx, uint3
   */
 __STATIC_INLINE uint32_t DDL_OPAMP_IsEnabledInputControl(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
 {
-  return (READ_BIT(OPAMPx->OPAMPCR, (OPAMP_OPAMPCR_OPA1_IN_CTRL << OFFSET_TAB_UNITx[Unit])) == (OPAMP_OPAMPCR_OPA1_IN_CTRL << OFFSET_TAB_UNITx[Unit]));
+  return (READ_BIT(OPAMPx->CR, (OPAMP_CR_OPA1_IN_CTRL << OFFSET_TAB_UNITx[Unit])) == (OPAMP_CR_OPA1_IN_CTRL << OFFSET_TAB_UNITx[Unit]));
 }
 
 /**
@@ -359,7 +359,7 @@ __STATIC_INLINE uint32_t DDL_OPAMP_IsEnabledInputControl(OPAMP_TypeDef * OPAMPx,
   */
 __STATIC_INLINE void DDL_OPAMP_EnableOutputControl(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
 {
-  SET_BIT(OPAMPx->OPAMPCR, (OPAMP_OPAMPCR_OPA1_OUT_CTRL << OFFSET_TAB_UNITx[Unit]));
+  SET_BIT(OPAMPx->CR, (OPAMP_CR_OPA1_OUT_CTRL << OFFSET_TAB_UNITx[Unit]));
 }
 
 /**
@@ -372,7 +372,7 @@ __STATIC_INLINE void DDL_OPAMP_EnableOutputControl(OPAMP_TypeDef * OPAMPx, uint3
   */
 __STATIC_INLINE void DDL_OPAMP_DisableOutputControl(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
 {
-  CLEAR_BIT(OPAMPx->OPAMPCR, (OPAMP_OPAMPCR_OPA1_OUT_CTRL << OFFSET_TAB_UNITx[Unit]));
+  CLEAR_BIT(OPAMPx->CR, (OPAMP_CR_OPA1_OUT_CTRL << OFFSET_TAB_UNITx[Unit]));
 }
 
 /**
@@ -385,7 +385,7 @@ __STATIC_INLINE void DDL_OPAMP_DisableOutputControl(OPAMP_TypeDef * OPAMPx, uint
   */
 __STATIC_INLINE uint32_t DDL_OPAMP_IsEnabledOutputControl(OPAMP_TypeDef * OPAMPx, uint32_t Unit)
 {
-  return (READ_BIT(OPAMPx->OPAMPCR, (OPAMP_OPAMPCR_OPA1_OUT_CTRL << OFFSET_TAB_UNITx[Unit])) == (OPAMP_OPAMPCR_OPA1_OUT_CTRL << OFFSET_TAB_UNITx[Unit]));
+  return (READ_BIT(OPAMPx->CR, (OPAMP_CR_OPA1_OUT_CTRL << OFFSET_TAB_UNITx[Unit])) == (OPAMP_CR_OPA1_OUT_CTRL << OFFSET_TAB_UNITx[Unit]));
 }
 
 /**
@@ -401,7 +401,7 @@ __STATIC_INLINE uint32_t DDL_OPAMP_IsEnabledOutputControl(OPAMP_TypeDef * OPAMPx
   */
 __STATIC_INLINE void DDL_OPAMP_SetVCM(OPAMP_TypeDef * OPAMPx, uint32_t Vcm)
 {
-  MODIFY_REG(OPAMPx->OPAMPCR, OPAMP_OPAMPCR_OPA_SEL_MUX, Vcm);
+  MODIFY_REG(OPAMPx->CR, OPAMP_CR_OPA_SEL_MUX, Vcm);
 }
 
 /**
@@ -416,7 +416,7 @@ __STATIC_INLINE void DDL_OPAMP_SetVCM(OPAMP_TypeDef * OPAMPx, uint32_t Vcm)
   */
 __STATIC_INLINE uint32_t DDL_OPAMP_GetVCM(OPAMP_TypeDef * OPAMPx)
 {
-  return (READ_BIT(OPAMPx->OPAMPCR, OPAMP_OPAMPCR_OPA_SEL_MUX));
+  return (READ_BIT(OPAMPx->CR, OPAMP_CR_OPA_SEL_MUX));
 }
 
 #if defined(USE_FULL_DDL_DRIVER)

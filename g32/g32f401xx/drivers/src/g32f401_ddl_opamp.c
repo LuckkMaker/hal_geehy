@@ -2,8 +2,8 @@
   *
   * @file    g32f401_ddl_opamp.c
   * @brief   OPAMP DDL module driver.
-  * @version V1.0.0
-  * @date    2026-10-15
+  * @version V1.0.1
+  * @date    2026-12-07
   *
   * @attention
   *
@@ -161,9 +161,9 @@ ErrorStatus DDL_OPAMP_Init(OPAMP_TypeDef *OPAMPx, DDL_OPAMP_InitTypeDef *OPAMP_I
 
   offset = OFFSET_TAB_UNITx[OPAMP_InitStruct->Unit];
 
-  MODIFY_REG(OPAMPx->OPAMPCR,
-             ((OPAMP_OPAMPCR_OPA1_SEL_GAIN | OPAMP_OPAMPCR_OPA1_IN_CTRL | OPAMP_OPAMPCR_OPA1_OUT_CTRL) << offset) |
-             OPAMP_OPAMPCR_OPA_SEL_MUX,
+  MODIFY_REG(OPAMPx->CR,
+             ((OPAMP_CR_OPA1_SEL_GAIN | OPAMP_CR_OPA1_IN_CTRL | OPAMP_CR_OPA1_OUT_CTRL) << offset) |
+             OPAMP_CR_OPA_SEL_MUX,
              ((OPAMP_InitStruct->GainSelect | OPAMP_InitStruct->InputControl | OPAMP_InitStruct->OutputControl) << offset) |
              OPAMP_InitStruct->VCMSelect);
 

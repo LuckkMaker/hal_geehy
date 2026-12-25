@@ -3,8 +3,8 @@
   *
   * @file    g32f401_ddl_gtmr.h
   * @brief   Header file of GTMR DDL module.
-  * @version V1.0.1
-  * @date    2026-11-25
+  * @version V1.0.2
+  * @date    2026-12-17
   *
   * @attention
   *
@@ -2624,7 +2624,7 @@ __STATIC_INLINE uint32_t DDL_GTMR_IC_GetPolarity(GTMR_TypeDef *GTMRx, uint32_t C
 __STATIC_INLINE void DDL_GTMR_IC_ClearCaptureEventPolarity(GTMR_TypeDef *GTMRx, uint32_t Channel)
 {
   uint8_t iChannel = GTMR_GET_CAPTURE_EVENT_CHANNEL_INDEX(Channel);
-  CLEAR_BIT(GTMRx->CAPSR, GTMR_CAPSR_CAP0_STATUS << iChannel);
+  WRITE_REG(GTMRx->CAPSR, ~(GTMR_CAPSR_CAP0_STATUS << iChannel));
 }
 
 /**

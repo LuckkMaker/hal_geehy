@@ -2,8 +2,8 @@
   *
   * @file    g32f401_ddl_utils.c
   * @brief   UTILS DDL module driver.
-  * @version V1.0.0
-  * @date    2026-10-15
+  * @version V1.0.1
+  * @date    2026-12-17
   *
   * @attention
   *
@@ -405,6 +405,9 @@ ErrorStatus DDL_PLL_ConfigSystemClock_HSE(uint32_t HSEFrequency, uint32_t HSEByp
   /* Check if one of the PLL is enabled */
   if(UTILS_PLL_IsBusy() == SUCCESS)
   {
+    /* Unlock RCC registers */
+    DDL_RCC_REG_Unlock();
+
     /* Enable HSE if not enabled */
     if(DDL_RCC_HSE_IsReady() != 1U)
     {
@@ -424,6 +427,7 @@ ErrorStatus DDL_PLL_ConfigSystemClock_HSE(uint32_t HSEFrequency, uint32_t HSEByp
       {
         /* Wait for HSE ready */
       }
+
     }
 
     /* Configure PLL */
@@ -431,6 +435,8 @@ ErrorStatus DDL_PLL_ConfigSystemClock_HSE(uint32_t HSEFrequency, uint32_t HSEByp
 
     /* Enable PLL and switch system clock to PLL */
     status = UTILS_EnablePLLAndSwitchSystem(pllfreq, UTILS_ClkInitStruct);
+    /* Lock RCC registers */
+    DDL_RCC_REG_Lock();
   }
   else
   {
@@ -530,15 +536,15 @@ static ErrorStatus UTILS_EnablePLLAndSwitchSystem(uint32_t SYSCLK_Frequency, DDL
 
     /* Sysclk activation on the main PLL */
     DDL_RCC_SetAHBPrescaler(UTILS_ClkInitStruct->AHBCLKDivider);
+    /* Set APB1 & APB2 prescaler*/
+    DDL_RCC_SetAPB1Prescaler(UTILS_ClkInitStruct->APB1CLKDivider);
+    DDL_RCC_SetAPB2Prescaler(UTILS_ClkInitStruct->APB2CLKDivider);
+
     DDL_RCC_SetSysClkSource(DDL_RCC_SYS_CLKSOURCE_PLL);
     while (DDL_RCC_GetSysClkSource() != DDL_RCC_SYS_CLKSOURCE_STATUS_PLL)
     {
       /* Wait for system clock switch to PLL */
     }
-
-    /* Set APB1 & APB2 prescaler*/
-    DDL_RCC_SetAPB1Prescaler(UTILS_ClkInitStruct->APB1CLKDivider);
-    DDL_RCC_SetAPB2Prescaler(UTILS_ClkInitStruct->APB2CLKDivider);
   }
 
   /* Decreasing the number of wait states because of lower CPU frequency */

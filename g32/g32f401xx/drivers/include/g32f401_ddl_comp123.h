@@ -3,8 +3,8 @@
   *
   * @file    g32f401_ddl_comp123.h
   * @brief   Header file of COMP123 DDL module.
-  * @version V1.0.1
-  * @date    2026-11-25
+  * @version V1.0.2
+  * @date    2026-12-07
   *
   * @attention
   *
@@ -236,7 +236,7 @@ typedef struct
  * @{
  */
 #define DDL_COMP123_COMMON_INPUT_PLUS_EXTERNAL    (0x00000000UL)
-#define DDL_COMP123_COMMON_INPUT_PLUS_INTERNAL    (COMP123_VP_SEL_COMP123_VP_EN)
+#define DDL_COMP123_COMMON_INPUT_PLUS_INTERNAL    (COMP123_VP_SEL_VP_EN)
 /**
  * @}
  */
@@ -1043,7 +1043,7 @@ __STATIC_INLINE uint32_t DDL_COMP123_IsLocked(COMP123_TypeDef *COMP123x, uint32_
  */
 __STATIC_INLINE void DDL_COMP123_SetCommonInputPlus(COMP123_TypeDef *COMP123x_COMMON, uint32_t InputPlus)
 {
-    MODIFY_REG(COMP123x_COMMON->COMP123_VP_SEL, COMP123_VP_SEL_COMP123_VP_EN, InputPlus);
+    MODIFY_REG(COMP123x_COMMON->VP_SEL, COMP123_VP_SEL_VP_EN, InputPlus);
 }
 
 /**
@@ -1055,7 +1055,7 @@ __STATIC_INLINE void DDL_COMP123_SetCommonInputPlus(COMP123_TypeDef *COMP123x_CO
  */
 __STATIC_INLINE uint32_t DDL_COMP123_GetCommonInputPlus(COMP123_TypeDef *COMP123x_COMMON)
 {
-    return (uint32_t)(READ_BIT(COMP123x_COMMON->COMP123_VP_SEL, COMP123_VP_SEL_COMP123_VP_EN));
+    return (uint32_t)(READ_BIT(COMP123x_COMMON->VP_SEL, COMP123_VP_SEL_VP_EN));
 }
 
 #if defined(USE_FULL_DDL_DRIVER)

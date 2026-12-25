@@ -2,8 +2,8 @@
   *
   * @file    g32f401_ddl_syscfg.h
   * @brief   Header file of SYSCFG DDL module.
-  * @version V1.0.0
-  * @date    2026-10-15
+  * @version V1.0.1
+  * @date    2026-12-17
   *
   * @attention
   *
@@ -79,8 +79,7 @@ extern "C" {
   * @{
   */
 #define DDL_SYSCFG_REMAP_KEY1                         (0x55AA0000UL)
-#define DDL_SYSCFG_REMAP_KEY2                         (0x0000AA00UL)
-#define DDL_SYSCFG_REMAP_KEY_ALL                      (DDL_SYSCFG_REMAP_KEY1 | DDL_SYSCFG_REMAP_KEY2)
+#define DDL_SYSCFG_REMAP_KEY_ALL                      (DDL_SYSCFG_REMAP_KEY1)
 /**
   * @}
   */

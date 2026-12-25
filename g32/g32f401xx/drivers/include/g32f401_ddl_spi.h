@@ -2,8 +2,8 @@
   *
   * @file    g32f401_ddl_spi.h
   * @brief   Header file of SPI DDL module.
-  * @version V1.0.0
-  * @date    2026-10-15
+  * @version V1.0.1
+  * @date    2026-12-17
   *
   * @attention
   *
@@ -981,7 +981,7 @@ __STATIC_INLINE uint32_t DDL_SPI_GetTxFIFOLevel(SPI_TypeDef* SPIx)
   */
 __STATIC_INLINE void DDL_SPI_ClearFlag_CRCERR(SPI_TypeDef *SPIx)
 {
-  CLEAR_BIT(SPIx->STS, SPI_STS_CRCEFLG);
+  WRITE_REG(SPIx->STS, ~SPI_STS_CRCEFLG);
 }
 
 /**

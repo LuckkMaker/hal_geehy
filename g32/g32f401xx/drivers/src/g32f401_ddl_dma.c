@@ -2,8 +2,8 @@
   *
   * @file    g32f401_ddl_dma.c
   * @brief   DMA DDL module driver.
-  * @version V1.0.0
-  * @date    2026-10-15
+  * @version V1.0.1
+  * @date    2026-12-17
   *
   * @attention
   *
@@ -104,7 +104,9 @@
   (((__VALUE__) == DDL_DMA_PRIORITY_LOW) || \
    ((__VALUE__) == DDL_DMA_PRIORITY_HIGH))
 
-#define IS_DDL_DMA_PERIPHERALS(PERIPHERALS)  ((PERIPHERALS) <= 0x33U)
+#define IS_DDL_DMA_PERIPHERALS(PERIPHERALS)  (((PERIPHERALS) <= 0x33U) && \
+                                              ((PERIPHERALS) != 0x0BU) && \
+                                              ((PERIPHERALS) != 0x0CU))
 /**
   * @}
   */

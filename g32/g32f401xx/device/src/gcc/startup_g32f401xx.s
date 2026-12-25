@@ -36,7 +36,7 @@
   .fpu softvfp
   .thumb
 
-.global  g_apm32_Vectors
+.global  g_Vectors
 .global  Default_Handler
 
 /* start address for the initialization values of the .data section.
@@ -103,11 +103,11 @@ Infinite_Loop:
   .size  Default_Handler, .-Default_Handler
 // The minimal vector table for a cortex-m4.
    .section  .isr_vector,"a",%progbits
-  .type  g_g32_Vectors, %object
-  .size  g_g32_Vectors, .-g_g32_Vectors
+  .type  g_Vectors, %object
+  .size  g_Vectors, .-g_Vectors
 
 // Vector Table Mapped to Address 0 at Reset
-g_g32_Vectors:
+g_Vectors:
 
   .word  _end_stack                         // Top of Stack
   .word  Reset_Handler                      // Reset Handler

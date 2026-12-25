@@ -4,9 +4,9 @@
  *
  * @brief       CMSIS G32F401xx Device Peripheral Access Layer Header File.
  *
- * @version     V1.0.0
+ * @version     V1.0.1
  *
- * @date        2025-07-29
+ * @date        2026-12-07
  *
  * @attention
  *
@@ -644,7 +644,7 @@ typedef struct
   __IO uint32_t  INC;                          /*!< (@ 0x00000004) Interrupt Clear Register                                   */
   __IO uint32_t  CF[3];                        /*!< (@ 0x00000008) Configuration Register                                     */
   __IO uint32_t  UNLOCK[3];                    /*!< (@ 0x00000014) Unlock Register                                            */
-  __IO uint32_t  COMP123_VP_SEL;               /*!< (@ 0x00000020) VP Select Register                                         */
+  __IO uint32_t  VP_SEL;                       /*!< (@ 0x00000020) VP Select Register                                         */
 } COMP123_TypeDef;
 
 
@@ -658,7 +658,7 @@ typedef struct
   */
 
 typedef struct {                               /*!< (@ 0x40011400) OPAMP Structure                                            */
-  __IO uint32_t  OPAMPCR;                      /*!< (@ 0x00000000) OPAMP control register                                     */
+  __IO uint32_t  CR;                           /*!< (@ 0x00000000) OPAMP control register                                     */
 } OPAMP_TypeDef;
 
 
@@ -6068,52 +6068,52 @@ typedef struct {                               /*!< (@ 0x40010400) EINT Structur
 #define COMP123_UNLOCK_UNLOCK                           COMP123_UNLOCK_UNLOCK_Msk
 
 /* ==========================================  Bit definition for COMP123_VP_SEL register  ========================================== */
-#define COMP123_VP_SEL_COMP123_VP_EN_Pos                (0U)                                        /*!< Comparator 1/2/3 Internal/External Virtual Midpoint Selection Signals */
-#define COMP123_VP_SEL_COMP123_VP_EN_Msk                (0x1UL << COMP123_VP_SEL_COMP123_VP_EN_Pos)  /*!< 0x00000001 */
-#define COMP123_VP_SEL_COMP123_VP_EN                    COMP123_VP_SEL_COMP123_VP_EN_Msk
+#define COMP123_VP_SEL_VP_EN_Pos                        (0U)                                        /*!< Comparator 1/2/3 Internal/External Virtual Midpoint Selection Signals */
+#define COMP123_VP_SEL_VP_EN_Msk                        (0x1UL << COMP123_VP_SEL_VP_EN_Pos)  /*!< 0x00000001 */
+#define COMP123_VP_SEL_VP_EN                            COMP123_VP_SEL_VP_EN_Msk
 
 
 
 /* ================================================================================================================================== */
 /* ============================================================  OPAMP  ============================================================= */
 /* ================================================================================================================================== */
-/* ==========================================  Bit definition for OPAMP_OPAMPCR register  =========================================== */
-#define OPAMP_OPAMPCR_OPA1EN_Pos                        (0U)                                        /*!< OPA1 enable */
-#define OPAMP_OPAMPCR_OPA1EN_Msk                        (0x1UL << OPAMP_OPAMPCR_OPA1EN_Pos)         /*!< 0x00000001 */
-#define OPAMP_OPAMPCR_OPA1EN                            OPAMP_OPAMPCR_OPA1EN_Msk
-#define OPAMP_OPAMPCR_OPA1_SEL_GAIN_Pos                 (1U)                                        /*!< OPA1 Gain selection signal */
-#define OPAMP_OPAMPCR_OPA1_SEL_GAIN_0                   (0x1UL << OPAMP_OPAMPCR_OPA1_SEL_GAIN_Pos)  /*!< 0x00000002 */
-#define OPAMP_OPAMPCR_OPA1_SEL_GAIN_1                   (0x2UL << OPAMP_OPAMPCR_OPA1_SEL_GAIN_Pos)  /*!< 0x00000004 */
-#define OPAMP_OPAMPCR_OPA1_SEL_GAIN_2                   (0x4UL << OPAMP_OPAMPCR_OPA1_SEL_GAIN_Pos)  /*!< 0x00000008 */
-#define OPAMP_OPAMPCR_OPA1_SEL_GAIN_Msk                 (0x7UL << OPAMP_OPAMPCR_OPA1_SEL_GAIN_Pos)  /*!< 0x0000000E */
-#define OPAMP_OPAMPCR_OPA1_SEL_GAIN                     OPAMP_OPAMPCR_OPA1_SEL_GAIN_Msk
-#define OPAMP_OPAMPCR_OPA1_IN_CTRL_Pos                  (4U)                                        /*!< OPA1 input control signal */
-#define OPAMP_OPAMPCR_OPA1_IN_CTRL_Msk                  (0x1UL << OPAMP_OPAMPCR_OPA1_IN_CTRL_Pos)   /*!< 0x00000010 */
-#define OPAMP_OPAMPCR_OPA1_IN_CTRL                      OPAMP_OPAMPCR_OPA1_IN_CTRL_Msk
-#define OPAMP_OPAMPCR_OPA1_OUT_CTRL_Pos                 (5U)                                        /*!< OPA1 output control signal */
-#define OPAMP_OPAMPCR_OPA1_OUT_CTRL_Msk                 (0x1UL << OPAMP_OPAMPCR_OPA1_OUT_CTRL_Pos)  /*!< 0x00000020 */
-#define OPAMP_OPAMPCR_OPA1_OUT_CTRL                     OPAMP_OPAMPCR_OPA1_OUT_CTRL_Msk
-#define OPAMP_OPAMPCR_OPA2EN_Pos                        (11U)                                       /*!< OPA2 enable */
-#define OPAMP_OPAMPCR_OPA2EN_Msk                        (0x1UL << OPAMP_OPAMPCR_OPA2EN_Pos)         /*!< 0x00000800 */
-#define OPAMP_OPAMPCR_OPA2EN                            OPAMP_OPAMPCR_OPA2EN_Msk
-#define OPAMP_OPAMPCR_OPA2_SEL_GAIN_Pos                 (12U)                                       /*!< OPA2 Gain selection signal */
-#define OPAMP_OPAMPCR_OPA2_SEL_GAIN_0                   (0x1UL << OPAMP_OPAMPCR_OPA2_SEL_GAIN_Pos)  /*!< 0x00001000 */
-#define OPAMP_OPAMPCR_OPA2_SEL_GAIN_1                   (0x2UL << OPAMP_OPAMPCR_OPA2_SEL_GAIN_Pos)  /*!< 0x00002000 */
-#define OPAMP_OPAMPCR_OPA2_SEL_GAIN_2                   (0x4UL << OPAMP_OPAMPCR_OPA2_SEL_GAIN_Pos)  /*!< 0x00004000 */
-#define OPAMP_OPAMPCR_OPA2_SEL_GAIN_Msk                 (0x7UL << OPAMP_OPAMPCR_OPA2_SEL_GAIN_Pos)  /*!< 0x00007000 */
-#define OPAMP_OPAMPCR_OPA2_SEL_GAIN                     OPAMP_OPAMPCR_OPA2_SEL_GAIN_Msk
-#define OPAMP_OPAMPCR_OPA2_IN_CTRL_Pos                  (15U)                                       /*!< OPA2 input control signal */
-#define OPAMP_OPAMPCR_OPA2_IN_CTRL_Msk                  (0x1UL << OPAMP_OPAMPCR_OPA2_IN_CTRL_Pos)   /*!< 0x00008000 */
-#define OPAMP_OPAMPCR_OPA2_IN_CTRL                      OPAMP_OPAMPCR_OPA2_IN_CTRL_Msk
-#define OPAMP_OPAMPCR_OPA2_OUT_CTRL_Pos                 (16U)                                       /*!< OPA2 output control signal */
-#define OPAMP_OPAMPCR_OPA2_OUT_CTRL_Msk                 (0x1UL << OPAMP_OPAMPCR_OPA2_OUT_CTRL_Pos)  /*!< 0x00010000 */
-#define OPAMP_OPAMPCR_OPA2_OUT_CTRL                     OPAMP_OPAMPCR_OPA2_OUT_CTRL_Msk
-#define OPAMP_OPAMPCR_OPA_SEL_MUX_Pos                   (21U)                                       /*!< Internal Common-mode Voltage Selection Signal for OPAMP 1/2 */
-#define OPAMP_OPAMPCR_OPA_SEL_MUX_0                     (0x1UL << OPAMP_OPAMPCR_OPA_SEL_MUX_Pos)    /*!< 0x00200000 */
-#define OPAMP_OPAMPCR_OPA_SEL_MUX_1                     (0x2UL << OPAMP_OPAMPCR_OPA_SEL_MUX_Pos)    /*!< 0x00400000 */
-#define OPAMP_OPAMPCR_OPA_SEL_MUX_2                     (0x4UL << OPAMP_OPAMPCR_OPA_SEL_MUX_Pos)    /*!< 0x00800000 */
-#define OPAMP_OPAMPCR_OPA_SEL_MUX_Msk                   (0x7UL << OPAMP_OPAMPCR_OPA_SEL_MUX_Pos)    /*!< 0x00E00000 */
-#define OPAMP_OPAMPCR_OPA_SEL_MUX                       OPAMP_OPAMPCR_OPA_SEL_MUX_Msk
+/* ==========================================  Bit definition for OPAMP_CR register  =========================================== */
+#define OPAMP_CR_OPA1EN_Pos                             (0U)                                        /*!< OPA1 enable */
+#define OPAMP_CR_OPA1EN_Msk                             (0x1UL << OPAMP_CR_OPA1EN_Pos)         /*!< 0x00000001 */
+#define OPAMP_CR_OPA1EN                                 OPAMP_CR_OPA1EN_Msk
+#define OPAMP_CR_OPA1_SEL_GAIN_Pos                      (1U)                                        /*!< OPA1 Gain selection signal */
+#define OPAMP_CR_OPA1_SEL_GAIN_0                        (0x1UL << OPAMP_CR_OPA1_SEL_GAIN_Pos)  /*!< 0x00000002 */
+#define OPAMP_CR_OPA1_SEL_GAIN_1                        (0x2UL << OPAMP_CR_OPA1_SEL_GAIN_Pos)  /*!< 0x00000004 */
+#define OPAMP_CR_OPA1_SEL_GAIN_2                        (0x4UL << OPAMP_CR_OPA1_SEL_GAIN_Pos)  /*!< 0x00000008 */
+#define OPAMP_CR_OPA1_SEL_GAIN_Msk                      (0x7UL << OPAMP_CR_OPA1_SEL_GAIN_Pos)  /*!< 0x0000000E */
+#define OPAMP_CR_OPA1_SEL_GAIN                          OPAMP_CR_OPA1_SEL_GAIN_Msk
+#define OPAMP_CR_OPA1_IN_CTRL_Pos                       (4U)                                        /*!< OPA1 input control signal */
+#define OPAMP_CR_OPA1_IN_CTRL_Msk                       (0x1UL << OPAMP_CR_OPA1_IN_CTRL_Pos)   /*!< 0x00000010 */
+#define OPAMP_CR_OPA1_IN_CTRL                           OPAMP_CR_OPA1_IN_CTRL_Msk
+#define OPAMP_CR_OPA1_OUT_CTRL_Pos                      (5U)                                        /*!< OPA1 output control signal */
+#define OPAMP_CR_OPA1_OUT_CTRL_Msk                      (0x1UL << OPAMP_CR_OPA1_OUT_CTRL_Pos)  /*!< 0x00000020 */
+#define OPAMP_CR_OPA1_OUT_CTRL                          OPAMP_CR_OPA1_OUT_CTRL_Msk
+#define OPAMP_CR_OPA2EN_Pos                             (11U)                                       /*!< OPA2 enable */
+#define OPAMP_CR_OPA2EN_Msk                             (0x1UL << OPAMP_CR_OPA2EN_Pos)         /*!< 0x00000800 */
+#define OPAMP_CR_OPA2EN                                 OPAMP_CR_OPA2EN_Msk
+#define OPAMP_CR_OPA2_SEL_GAIN_Pos                      (12U)                                       /*!< OPA2 Gain selection signal */
+#define OPAMP_CR_OPA2_SEL_GAIN_0                        (0x1UL << OPAMP_CR_OPA2_SEL_GAIN_Pos)  /*!< 0x00001000 */
+#define OPAMP_CR_OPA2_SEL_GAIN_1                        (0x2UL << OPAMP_CR_OPA2_SEL_GAIN_Pos)  /*!< 0x00002000 */
+#define OPAMP_CR_OPA2_SEL_GAIN_2                        (0x4UL << OPAMP_CR_OPA2_SEL_GAIN_Pos)  /*!< 0x00004000 */
+#define OPAMP_CR_OPA2_SEL_GAIN_Msk                      (0x7UL << OPAMP_CR_OPA2_SEL_GAIN_Pos)  /*!< 0x00007000 */
+#define OPAMP_CR_OPA2_SEL_GAIN                          OPAMP_CR_OPA2_SEL_GAIN_Msk
+#define OPAMP_CR_OPA2_IN_CTRL_Pos                       (15U)                                       /*!< OPA2 input control signal */
+#define OPAMP_CR_OPA2_IN_CTRL_Msk                       (0x1UL << OPAMP_CR_OPA2_IN_CTRL_Pos)   /*!< 0x00008000 */
+#define OPAMP_CR_OPA2_IN_CTRL                           OPAMP_CR_OPA2_IN_CTRL_Msk
+#define OPAMP_CR_OPA2_OUT_CTRL_Pos                      (16U)                                       /*!< OPA2 output control signal */
+#define OPAMP_CR_OPA2_OUT_CTRL_Msk                      (0x1UL << OPAMP_CR_OPA2_OUT_CTRL_Pos)  /*!< 0x00010000 */
+#define OPAMP_CR_OPA2_OUT_CTRL                          OPAMP_CR_OPA2_OUT_CTRL_Msk
+#define OPAMP_CR_OPA_SEL_MUX_Pos                        (21U)                                       /*!< Internal Common-mode Voltage Selection Signal for OPAMP 1/2 */
+#define OPAMP_CR_OPA_SEL_MUX_0                          (0x1UL << OPAMP_CR_OPA_SEL_MUX_Pos)    /*!< 0x00200000 */
+#define OPAMP_CR_OPA_SEL_MUX_1                          (0x2UL << OPAMP_CR_OPA_SEL_MUX_Pos)    /*!< 0x00400000 */
+#define OPAMP_CR_OPA_SEL_MUX_2                          (0x4UL << OPAMP_CR_OPA_SEL_MUX_Pos)    /*!< 0x00800000 */
+#define OPAMP_CR_OPA_SEL_MUX_Msk                        (0x7UL << OPAMP_CR_OPA_SEL_MUX_Pos)    /*!< 0x00E00000 */
+#define OPAMP_CR_OPA_SEL_MUX                            OPAMP_CR_OPA_SEL_MUX_Msk
 
 
 /* ================================================================================================================================== */
